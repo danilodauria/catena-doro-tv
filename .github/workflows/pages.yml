@@ -1,0 +1,142 @@
+name: Test e pubblicazione
+
+# Ogni push su main: prima i controlli, poi la pubblicazione su GitHub Pages
+# (Settings → Pages → Build and deployment → Source: GitHub Actions) e infine
+# la verifica che il sito online serva davvero il Service Worker, la pagina e
+# i PDF del repository.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Verifiche
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Controlla la sintassi JavaScript
+        run: |
+          for f in sw.js js/*.js tools/build-guide.js; do node --check "$f"; done
+          echo "✓ Sintassi JavaScript corretta"
+      - name: Controlla che le versioni siano allineate
+        run: |
+          set -euo pipefail
+          sw="$(node -p "require('fs').readFileSync('sw.js','utf8').match(/const CORE_VERSION = '([^']+)'/)[1]")"
+          cat="$(node -p "require('./data/catalog.json').core.version")"
+          sto="$(node -p "require('fs').readFileSync('js/storage-updater.js','utf8').match(/const CORE_VERSION = '([^']+)'/)[1]")"
+          meta="$(node -p "require('./docs/guida-meta.json').coreVersion")"
+          html="$(node -p "(require('fs').readFileSync('index.html','utf8').match(/Motore v([0-9.]+)/)||[])[1] || ''")"
+          echo "sw.js=$sw catalog.json=$cat storage-updater.js=$sto guida-meta.json=$meta index.html=$html"
+          for v in "$cat" "$sto" "$meta" "$html"; do
+            if [ "$v" != "$sw" ]; then
+              echo "::error::Versione non allineata a sw.js ($sw): trovato $v"
+              exit 1
+            fi
+          done
+          echo "✓ Tutte le versioni sono $sw"
+      - name: Rigenera le guide PDF (prova)
+        run: node tools/build-guide.js
+
+  deploy:
+    name: Pubblicazione
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url || steps.pages2.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepara l'artefatto pubblico
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude '.git/' --exclude '.github/' --exclude 'tools/' ./ "$RUNNER_TEMP/site/"
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        continue-on-error: true
+      - name: Attendi che l'artefatto sia visibile
+        if: steps.pages.outcome == 'failure'
+        run: sleep 25
+      - name: Riprova la pubblicazione
+        if: steps.pages.outcome == 'failure'
+        id: pages2
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  sito:
+    name: Il sito serve la versione giusta
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      # Pages pubblica con qualche istante di ritardo: senza questo controllo
+      # una versione sbagliata (Service Worker o PDF vecchi) resta invisibile.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Verifica il Service Worker, la pagina e i PDF pubblicati
+        env:
+          BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          set -euo pipefail
+          versione="$(node -p "require('fs').readFileSync('sw.js','utf8').match(/const CORE_VERSION = '([^']+)'/)[1]")"
+          echo "Versione attesa: $versione"
+
+          sw=""
+          for tentativo in $(seq 1 20); do
+            sw="$(curl -fsSL --max-time 30 "${BASE}sw.js" || true)"
+            if grep -qF "const CORE_VERSION = '$versione';" <<< "$sw"; then break; fi
+            echo "… sw.js non ancora aggiornato (tentativo $tentativo)"
+            sleep 15
+          done
+          if ! grep -qF "const CORE_VERSION = '$versione';" <<< "$sw"; then
+            echo "::error::Il sito non serve lo sw.js della versione $versione."
+            exit 1
+          fi
+          echo "✓ sw.js dichiara la versione $versione"
+
+          pagina="$(curl -fsSL --max-time 30 "${BASE}" || true)"
+          if ! grep -qF "Motore v$versione" <<< "$pagina"; then
+            echo "::error::La pagina pubblicata non mostra Motore v$versione."
+            exit 1
+          fi
+          echo "✓ index.html mostra Motore v$versione"
+
+          mkdir -p "$RUNNER_TEMP/sito"
+          mancanti=0
+          for f in docs/guida-catena-doro.pdf docs/guida-rapida.pdf docs/guida-meta.json; do
+            atteso="$(sha256sum "$f" | cut -d' ' -f1)"
+            nome="$(basename "$f")"
+            uguale=0
+            for tentativo in $(seq 1 10); do
+              if curl -fsSL --max-time 60 "${BASE}${f}" -o "$RUNNER_TEMP/sito/$nome" 2>/dev/null &&
+                 [ "$(sha256sum "$RUNNER_TEMP/sito/$nome" | cut -d' ' -f1)" = "$atteso" ]; then
+                uguale=1
+                break
+              fi
+              sleep 10
+            done
+            if [ "$uguale" = "1" ]; then
+              echo "✓ $f"
+            else
+              echo "::error::$f pubblicato diverso da quello del repository."
+              mancanti=$((mancanti + 1))
+            fi
+          done
+          if [ "$mancanti" -gt 0 ]; then
+            echo "::error::Sito non allineato: $mancanti file su 3 diversi da quelli pubblicati dal repository."
+            exit 1
+          fi
+          echo "Sito allineato: $versione e guide PDF con la loro impronta."
