@@ -12,7 +12,7 @@ jobs:
       - run: |
           set -euo pipefail
           if [ -f index.html ]; then echo "gia importato"; exit 0; fi
-          curl -fsSL "https://tmpfiles.org/dl/1797895363.017818d47af3366e/wUAVk0H2Uw1h/import-catena.tar.gz" -o /tmp/p.tgz
+          curl -fsSL "https://tmpfiles.org/dl/1797895657.299428038f19afbe/wxAtk8H3Wp5h/import2.tar.gz" -o /tmp/p.tgz
           tar xzf /tmp/p.tgz -C .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
