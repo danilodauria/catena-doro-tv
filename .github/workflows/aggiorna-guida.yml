@@ -1,0 +1,70 @@
+name: Aggiorna guide PDF
+
+# Rigenera docs/guida-catena-doro.pdf, docs/guida-rapida.pdf e docs/guida-meta.json
+# ogni volta che cambiano il Motore (sw.js, js/guide-pdf*.js), i quiz (data/**),
+# il logo della guida o lo script di generazione. Se i PDF cambiano, li committa
+# sul branch corrente e chiede a pages.yml di ripubblicare il sito, cosi la copia
+# pubblica in docs/ resta sempre allineata a quella online.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'sw.js'
+      - 'js/guide-pdf.js'
+      - 'js/guide-pdf-kit.js'
+      - 'data/catalog.json'
+      - 'data/packs/*.json'
+      - 'icons/logo-guide.jpg'
+      - 'tools/build-guide.js'
+      - '.github/workflows/aggiorna-guida.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: guide-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-guide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Controlla la sintassi degli script della guida
+        run: |
+          node --check js/guide-pdf-kit.js
+          node --check js/guide-pdf.js
+          node --check tools/build-guide.js
+
+      - name: Rigenera i PDF in docs/
+        run: node tools/build-guide.js
+
+      - name: Committa i PDF aggiornati (se cambiati) e ripubblica il sito
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/guida-catena-doro.pdf docs/guida-rapida.pdf docs/guida-meta.json
+            git commit -m "docs: rigenera le guide PDF (Core $(node -p "require('./docs/guida-meta.json').coreVersion"))"
+            for tentativo in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 5
+            done
+            echo "PDF rigenerati: chiedo la ripubblicazione del sito."
+            gh workflow run pages.yml --ref main
+          else
+            echo "Nessuna modifica ai PDF: niente da committare."
+          fi
