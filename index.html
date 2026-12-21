@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CATENA D'ORO · TV Party Edition</title>
+  <meta name="description" content="Quiz multiplayer da salotto offline: TV come conduttore, smartphone come telecomando. 5 fasi, 4 pacchetti quiz, guide PDF sempre aggiornate.">
+  <meta name="theme-color" content="#070b18">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Catena d'Oro">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-role="home">
+  <div id="bg-fx" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- =====================================================================
+       Barra superiore: logo, stato rete, audio, installa, guida, offline
+       =================================================================== -->
+  <header class="topbar" role="banner">
+    <button class="brand" id="brand-home" type="button" aria-label="Torna alla schermata iniziale">
+      <img class="brand__logo" src="./icons/icon-192.png" alt="Logo Catena d'Oro" width="46" height="46">
+      <span class="brand__text">
+        <strong>Catena d'Oro</strong>
+        <small>TV Party Edition</small>
+      </span>
+    </button>
+
+    <div class="topbar__status" role="group" aria-label="Stato e strumenti">
+      <span class="pill" id="pill-online" data-state="offline" title="Stato della connessione">
+        <span id="pill-online-text">Offline</span>
+      </span>
+      <button class="pill pill--btn pill--muted" id="pill-audio" type="button" title="Audio: tocca per attivare o silenziare">
+        <span id="pill-audio-text">Audio spento</span>
+      </button>
+      <button class="pill pill--btn pill--muted" id="pill-neura" type="button" aria-pressed="false" title="Neura è la conduttrice virtuale opzionale: battute e voce, tutto offline">
+        <span id="pill-neura-text">Neura: spenta</span>
+      </button>
+      <button class="pill pill--btn" id="btn-install" type="button" hidden>Installa app</button>
+      <button class="pill pill--btn" id="btn-guide-open" type="button">Guida PDF</button>
+      <button class="pill pill--btn" id="btn-offline-open" type="button">Gestione Offline</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ===================================================================
+         Schermata di avvio
+         ================================================================= -->
+    <section class="screen" id="screen-boot" aria-live="polite">
+      <div class="boot">
+        <img class="boot__logo" src="./icons/icon-192.png" alt="" width="110" height="110">
+        <div class="boot__spinner" aria-hidden="true"></div>
+        <p>Preparazione del palco…</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Home: scelta del ruolo
+         ================================================================= -->
+    <section class="screen" id="screen-home" hidden aria-labelledby="home-title">
+      <div class="hero">
+        <img class="hero__logo" src="./icons/icon-192.png" alt="Logo Catena d'Oro: catena dorata e stella" width="132" height="132">
+        <div>
+          <p class="eyebrow">Quiz multiplayer da salotto · 100% offline</p>
+          <h1 id="home-title">Catena d'Oro</h1>
+        </div>
+        <p class="hero__sub">La TV fa da conduttore, gli smartphone sono i pulsantiari della squadra. Cinque fasi ispirate ai grandi show, pacchetti quiz sempre aggiornabili e un libretto PDF sempre pronto da leggere o stampare.</p>
+        <div class="hero__meta">
+          <span class="badge">5 fasi di gioco</span>
+          <span class="badge badge--green">Adatto a tutti · 3+</span>
+          <span class="badge badge--blue">Nessun account</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.4.5</span>
+        </div>
+      </div>
+
+      <div class="role-grid" role="group" aria-label="Scegli come usare il gioco">
+        <button class="role-card" id="btn-role-host" type="button">
+          <span class="role-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <h2>TV · Conduttore</h2>
+          <p>Apri il gioco sul televisore o sul computer collegato alla TV: qui compaiono protagonisti, ruota, pacchi e classifica. È lo schermo condiviso da tutta la stanza.</p>
+          <span class="role-card__cta">Apri la regia TV →</span>
+        </button>
+
+        <button class="role-card" id="btn-role-controller" type="button">
+          <span class="role-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          </span>
+          <h2>Smartphone · Telecomando</h2>
+          <p>Ogni giocatore usa il proprio telefono come pulsantiera: bottoni colorati, tastiera per le lettere e schermo privato per non farsi spiare le risposte.</p>
+          <span class="role-card__cta">Collega il telecomando →</span>
+        </button>
+
+        <button class="role-card" id="btn-role-table" type="button">
+          <span class="role-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v9M19 10v9M8 6h8M12 3v3"/><circle cx="12" cy="14" r="2.4"/></svg>
+          </span>
+          <h2>Tavolo unico</h2>
+          <p>Un solo dispositivo per tutti: la TV mostra la domanda e i giocatori si passano il telefono o rispondono a voce. Ideale per partire in un attimo, anche senza Wi-Fi.</p>
+          <span class="role-card__cta">Gioca sul tavolo unico →</span>
+        </button>
+      </div>
+
+      <div class="features" aria-label="Punti di forza">
+        <span class="feature-chip"><strong>0</strong> server richiesti</span>
+        <span class="feature-chip"><strong>4</strong> pacchetti quiz pronti</span>
+        <span class="feature-chip"><strong>5</strong> fasi di gioco</span>
+        <span class="feature-chip"><strong>PDF</strong> guida auto-aggiornante</span>
+        <span class="feature-chip"><strong>Neura</strong> conduttrice virtuale (opzionale)</span>
+        <span class="feature-chip"><strong>Offline</strong> dopo il primo avvio</span>
+      </div>
+
+      <div class="home-actions">
+        <button class="btn btn--primary btn--big" id="btn-home-guide" type="button">Apri il libretto PDF</button>
+        <button class="btn btn--ghost" id="btn-home-offline" type="button">Pacchetti e aggiornamenti</button>
+      </div>
+
+      <div class="age-note">
+        <span class="age-badge" aria-hidden="true"><strong>3+</strong><span>PEGI</span></span>
+        <p>Classificazione indicativa: <strong>gioco adatto a tutti, equivalente PEGI 3</strong>. Nessuna violenza, nessun linguaggio offensivo, nessuna simulazione di gioco d'azzardo con denaro. Il libretto PDF riporta i riferimenti di legge e spiega perché il gioco è adatto anche ai più piccoli.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Schermata HOST (TV): sala d'attesa
+         ================================================================= -->
+    <section class="screen screen--host" id="screen-host" hidden aria-labelledby="host-title">
+      <div class="screen__head">
+        <div>
+          <p class="eyebrow">Schermo condiviso · Regia TV</p>
+          <h1 id="host-title">Sala d'attesa</h1>
+        </div>
+        <div class="row">
+          <button class="btn btn--ghost btn--sm" id="host-btn-guide" type="button">Libretto PDF</button>
+          <button class="btn btn--ghost btn--sm" id="host-btn-offline" type="button">Gestione Offline</button>
+          <button class="btn btn--ghost btn--sm" id="host-btn-home" type="button">Cambia ruolo</button>
+        </div>
+      </div>
+
+      <div id="host-lobby" class="stage">
+        <div class="neura-bar" data-neura hidden>
+          <span class="neura-avatar" aria-hidden="true">N</span>
+          <div class="neura-bar__text"><strong>Neura</strong><span data-neura-text></span></div>
+        </div>
+        <div class="panel panel--hero room-panel">
+          <div class="room-panel__main">
+            <p class="eyebrow">Sala d'attesa · Codice stanza</p>
+            <div class="room-code" id="host-room-code" aria-label="Codice stanza">····</div>
+            <p class="panel__text" style="margin-bottom: 6px;">I giocatori aprono il gioco sul telefono, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono); senza internet resta la modalità <strong>Tavolo unico</strong>.</p>
+            <div class="row">
+              <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
+              <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.5</span>
+            </div>
+          </div>
+          <div class="room-panel__side">
+            <p class="eyebrow">Giocatori collegati (<span id="host-players-count">0</span>)</p>
+            <ul class="players-list" id="host-players" aria-live="polite"></ul>
+            <button class="btn btn--primary btn--big" id="btn-start-game" type="button" disabled>Inizia la partita</button>
+            <p class="fineprint" id="host-start-hint" style="margin-top: 8px;"></p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Pacchetti quiz installati</h2>
+              <button class="btn btn--ghost btn--sm" id="host-packs-manage" type="button">Gestisci</button>
+            </div>
+            <div class="pack-list" id="host-packs" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Prova l'audio</h2>
+              <span class="badge badge--green">Web Audio · nessun MP3 obbligatorio</span>
+            </div>
+            <div class="audio-widget">
+              <label for="host-audio-select">Brano di prova</label>
+              <select id="host-audio-select"></select>
+              <div class="audio-widget__row">
+                <button class="btn btn--primary btn--sm" id="host-audio-play" type="button">Riproduci</button>
+                <button class="btn btn--ghost btn--sm" id="host-audio-stop" type="button">Ferma</button>
+                <span class="audio-widget__status" id="host-audio-status" aria-live="polite"></span>
+              </div>
+              <p class="fineprint">I brani musicali del pacchetto «Il Giradischi d'Oro» sono melodie originali sintetizzate in tempo reale: funzionano anche senza connessione e non richiedono file audio. Se installi MP3 tuoi (con i diritti necessari) compaiono in questo elenco.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--flat">
+          <div class="panel__head">
+            <h2>Le 5 fasi del gioco</h2>
+            <span class="badge badge--muted">Panoramica</span>
+          </div>
+          <div class="features" style="justify-content: flex-start; margin-bottom: 0;">
+            <span class="feature-chip"><strong>1</strong> La Ruota</span>
+            <span class="feature-chip"><strong>2</strong> L'Intesa a Catena</span>
+            <span class="feature-chip"><strong>3</strong> I Pacchi</span>
+            <span class="feature-chip"><strong>4</strong> L'Ultima Ghigliottina</span>
+            <span class="feature-chip"><strong>5</strong> Il Giradischi d'Oro</span>
+          </div>
+          <p class="fineprint" style="margin-top: 10px;">Regole complete, esempi visivi e consigli per il conduttore: apri il <strong>Libretto di istruzioni completo</strong> dal pannello Guida PDF.</p>
+        </div>
+      </div>
+
+      <div id="host-game" hidden>
+        <div class="neura-bar" data-neura hidden>
+          <span class="neura-avatar" aria-hidden="true">N</span>
+          <div class="neura-bar__text"><strong>Neura</strong><span data-neura-text></span></div>
+        </div>
+        <div class="game-stage" id="game-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Schermata CONTROLLER (telefono): ingresso in partita
+         ================================================================= -->
+    <section class="screen screen--controller" id="screen-controller" hidden aria-labelledby="controller-title">
+      <div class="screen__head">
+        <div>
+          <p class="eyebrow">Il tuo smartphone · Telecomando</p>
+          <h1 id="controller-title">Entra in partita</h1>
+        </div>
+        <div class="row">
+          <button class="btn btn--ghost btn--sm" id="ctrl-leave" type="button" hidden>Esci dalla stanza</button>
+          <button class="btn btn--ghost btn--sm" id="ctrl-btn-home" type="button">Cambia ruolo</button>
+        </div>
+      </div>
+
+      <div id="controller-lobby">
+      <div class="grid-2">
+        <form class="panel" id="form-join" novalidate>
+          <div class="controller-form">
+            <label for="join-code">Codice stanza (4 caratteri)</label>
+            <input class="field-input" id="join-code" name="join-code" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" pattern="[A-Z0-9]{4}" placeholder="ABCD" aria-describedby="join-help">
+          </div>
+          <div class="controller-form">
+            <label for="join-name">Il tuo nome o squadra</label>
+            <input class="field-input" id="join-name" name="join-name" type="text" autocomplete="nickname" maxlength="16" placeholder="Es. Giulia">
+          </div>
+          <button class="btn btn--primary btn--big" id="btn-join" type="submit" style="width: 100%;">Collegati alla TV</button>
+          <p class="fineprint" id="join-help" style="margin-top: 10px;">Scrivi il codice di 4 lettere che vedi sulla TV della sala d'attesa e il tuo nome. Il telefono si collega direttamente alla TV: nessun account, nessun dato personale.</p>
+        </form>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h2>Cosa farai sul telefono</h2>
+          </div>
+          <div class="audio-widget">
+            <div class="features" style="justify-content: flex-start;">
+              <span class="feature-chip"><span class="tag" style="background:#e0483f;color:#fff;">A</span> Rosso</span>
+              <span class="feature-chip"><span class="tag" style="background:#2f7cf6;color:#fff;">B</span> Blu</span>
+              <span class="feature-chip"><span class="tag" style="background:#f5c518;color:#141414;">C</span> Giallo</span>
+              <span class="feature-chip"><span class="tag" style="background:#2ecc71;color:#06210f;">D</span> Verde</span>
+            </div>
+            <p class="panel__text" style="margin-bottom: 0;">Quattro pulsanti colorati per le risposte multiple, una tastiera a lettere per la Ghigliottina, il pulsante «Passa» per l'Intesa a Catena e uno schermo privato: le risposte scelte non compaiono sulla TV finché non è il momento di rivelarle.</p>
+            <div class="age-note" style="justify-content: flex-start; text-align: left; margin-top: 6px;">
+              <span class="age-badge" aria-hidden="true"><strong>3+</strong><span>PEGI</span></span>
+              <p>Adatto a tutti: nessun dato personale richiesto, nessun acquisto, nessuna pubblicità.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="controller-game" hidden>
+        <p class="fineprint" id="ctrl-conn-status" aria-live="polite" style="margin-bottom: 10px;"></p>
+        <div id="ctrl-stage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Schermata TAVOLO UNICO
+         ================================================================= -->
+    <section class="screen screen--table" id="screen-table" hidden aria-labelledby="table-title">
+      <div class="screen__head">
+        <div>
+          <p class="eyebrow">Un solo dispositivo per tutti</p>
+          <h1 id="table-title">Tavolo unico</h1>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="table-btn-home" type="button">Cambia ruolo</button>
+      </div>
+
+      <div id="table-lobby">
+        <div class="panel panel--hero">
+          <p class="eyebrow">Modalità passo-passo</p>
+          <h2 style="color: var(--gold); font-size: clamp(1.3rem, 2.2vw, 1.9rem); margin-bottom: 8px;">Giocate tutti insieme su questo schermo</h2>
+          <p class="panel__text" id="table-note">La modalità Tavolo unico è pensata per giocare in gruppo su un solo dispositivo, senza telefoni né rete: la TV mostra la fase, i comandi compaiono qui sotto per ogni squadra e i giocatori si passano il dispositivo o rispondono a voce. Basta almeno un pacchetto quiz installato.</p>
+          <div class="table-setup">
+            <div class="controller-form">
+              <label for="table-p1">Nome squadra 1</label>
+              <input class="field-input" id="table-p1" type="text" maxlength="16" value="Squadra 1" autocomplete="off">
+            </div>
+            <div class="controller-form">
+              <label for="table-p2">Nome squadra 2</label>
+              <input class="field-input" id="table-p2" type="text" maxlength="16" value="Squadra 2" autocomplete="off">
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn--primary btn--big" id="btn-table-start" type="button">Inizia la partita</button>
+            <button class="btn btn--ghost" id="table-btn-offline" type="button">Installa i pacchetti quiz</button>
+            <button class="btn btn--ghost" id="table-btn-guide" type="button">Leggi il libretto PDF</button>
+          </div>
+          <p class="fineprint" id="table-hint" style="margin-top: 8px;"></p>
+        </div>
+      </div>
+
+      <div id="table-game" hidden>
+        <div class="neura-bar" data-neura hidden>
+          <span class="neura-avatar" aria-hidden="true">N</span>
+          <div class="neura-bar__text"><strong>Neura</strong><span data-neura-text></span></div>
+        </div>
+        <div class="game-stage" id="table-stage" aria-live="polite"></div>
+        <div class="table-controls" id="table-controls"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.5</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span>
+      <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
+      <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
+      <span>Adatto a tutti · 3+</span>
+    </span>
+  </footer>
+
+  <!-- =====================================================================
+       Modale: Gestione Offline (aggiornamenti, pacchetti, audio, spazio)
+       ================================================================= -->
+  <div class="modal" id="modal-offline" role="dialog" aria-modal="true" aria-labelledby="offline-title" hidden>
+    <div class="modal__backdrop" data-close="offline"></div>
+    <div class="modal__panel" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Aggiornamenti granulari</p>
+          <h2 id="offline-title">Gestione Offline</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="offline" aria-label="Chiudi la gestione offline">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="panel panel--flat" style="margin-bottom: 0;">
+          <div class="panel__head">
+            <h2>Stato del gioco</h2>
+            <button class="btn btn--primary btn--sm" id="btn-check-updates" type="button">Controlla aggiornamenti</button>
+          </div>
+          <div class="offline-status">
+            <div class="stat">
+              <div class="stat__label">Motore</div>
+              <div class="stat__value" id="st-core">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Service Worker</div>
+              <div class="stat__value" id="st-sw">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Catalogo</div>
+              <div class="stat__value" id="st-catalog">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat__label">Memoria usata</div>
+              <div class="stat__value" id="st-storage">—</div>
+            </div>
+          </div>
+          <div class="row" id="row-core-update" style="margin-top: 12px;" hidden>
+            <button class="btn btn--primary btn--sm" id="btn-core-update" type="button">Aggiorna il Motore</button>
+            <span class="fineprint" id="core-update-note"></span>
+          </div>
+          <p class="fineprint" id="offline-msg" aria-live="polite" style="margin-top: 10px;">Gli aggiornamenti del Motore sono separati da quelli dei singoli quiz: puoi scaricare solo i pacchetti che ti servono e rimuoverli quando vuoi per liberare spazio.</p>
+        </div>
+
+        <div>
+          <div class="panel__head">
+            <h2>Pacchetti quiz</h2>
+            <span class="badge badge--muted" id="offline-packs-count">—</span>
+          </div>
+          <div id="offline-packs" aria-live="polite"></div>
+        </div>
+
+        <div class="panel panel--flat" style="margin-bottom: 0;">
+          <div class="panel__head">
+            <h2>Importa un quiz da file (anche MP3 propri)</h2>
+          </div>
+          <div class="import-grid">
+            <div class="file-field">
+              <label for="import-json">File del pacchetto (.json)</label>
+              <input id="import-json" type="file" accept=".json,application/json">
+            </div>
+            <div class="file-field">
+              <label for="import-audio">File audio del pacchetto (.mp3, .ogg, .wav, .m4a, .aac, .webm) — facoltativo</label>
+              <input id="import-audio" type="file" accept=".mp3,.ogg,.wav,.m4a,.aac,.webm,audio/*" multiple>
+              <span class="file-hint">I file audio vengono abbinati per nome al campo «assets» del pacchetto (es. audio/brano.mp3). Carica solo brani tuoi o che hai il diritto di usare.</span>
+            </div>
+            <div class="row">
+              <button class="btn btn--ghost btn--sm" id="btn-import" type="button">Importa nel dispositivo</button>
+              <span class="import-log" id="import-log" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--flat" style="margin-bottom: 0;">
+          <div class="panel__head">
+            <h2>Audio e suoni</h2>
+            <span class="badge badge--muted" id="offline-audio-state">—</span>
+          </div>
+          <div class="slider-row">
+            <label for="offline-volume" class="fineprint" style="min-width: 64px;">Volume</label>
+            <input id="offline-volume" type="range" min="0" max="100" step="5" value="80" aria-label="Volume generale">
+            <button class="btn btn--ghost btn--sm" id="offline-mute" type="button">Silenzia</button>
+          </div>
+          <p class="fineprint" style="margin: 8px 0 10px;">Tocca un effetto per ascoltarlo. I suoni sono sintetizzati dal browser (Web Audio API): nessun file scaricato.</p>
+          <div class="sfx-grid">
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="click">Clic</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="select">Seleziona</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="correct">Risposta giusta</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="wrong">Risposta sbagliata</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="tick">Ticchettio</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="buzz">Tempo scaduto</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="cash">Pacchi</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-sfx="win">Vittoria</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale: Guida PDF (libretto completo + guida rapida, auto-aggiornanti)
+       ================================================================= -->
+  <div class="modal modal--guide" id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+    <div class="modal__backdrop" data-close="guide"></div>
+    <div class="modal__panel" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Libretto di istruzioni · sempre aggiornato</p>
+          <h2 id="guide-title">Guida PDF di Catena d'Oro</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="guide" aria-label="Chiudi il pannello della guida">✕</button>
+      </div>
+      <div class="modal__body">
+        <p class="panel__text" style="margin-bottom: 0;">La guida viene composta direttamente dai dati del gioco (versione del Motore, catalogo e pacchetti installati) e si <strong>rigenera da sola</strong> appena installi o aggiorni un quiz o aggiorni il programma. Puoi vederla nel browser, scaricarla per stamparla o aprirla con qualunque lettore PDF.</p>
+
+        <div class="guide-status" id="guide-status" data-state="idle" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="guide-status-text">Preparazione della guida…</span>
+          <span>·</span>
+          <span>Motore <strong id="guide-core">—</strong></span>
+          <span>·</span>
+          <span>Generata il <strong id="guide-generated">—</strong></span>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card" data-variant="completa">
+            <div class="guide-card__head">
+              <span class="guide-card__icon" aria-hidden="true">PDF</span>
+              <div>
+                <h3>Libretto di istruzioni completo</h3>
+                <span class="tag">Circa 21 pagine</span>
+              </div>
+            </div>
+            <p>Tutto il gioco spiegato passo passo: installazione su TV e telefono, ruoli, le 5 fasi con esempi visivi, punteggi, musica, uso offline, classificazione per età, creazione pacchetti e soluzione dei problemi.</p>
+            <p class="guide-card__meta" data-guide-meta="completa">In preparazione…</p>
+            <div class="guide-card__actions">
+              <button class="btn btn--primary btn--sm" type="button" data-guide-action="open" data-variant="completa">Apri e visiona</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-guide-action="download" data-variant="completa">Scarica PDF</button>
+            </div>
+          </article>
+
+          <article class="guide-card" data-variant="rapida">
+            <div class="guide-card__head">
+              <span class="guide-card__icon" aria-hidden="true">PDF</span>
+              <div>
+                <h3>Guida rapida</h3>
+                <span class="tag">Circa 3 pagine</span>
+              </div>
+            </div>
+            <p>Un riassunto da tenere accanto alla TV: preparazione in 2 minuti, schema delle 5 fasi, regole in breve, punteggi e consigli per il conduttore. Perfetta da stampare in formato fronte-retro.</p>
+            <p class="guide-card__meta" data-guide-meta="rapida">In preparazione…</p>
+            <div class="guide-card__actions">
+              <button class="btn btn--primary btn--sm" type="button" data-guide-action="open" data-variant="rapida">Apri e visiona</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-guide-action="download" data-variant="rapida">Scarica PDF</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--ghost btn--sm" id="btn-guide-regen" type="button">Rigenera ora</button>
+          <a class="btn btn--ghost btn--sm" href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Copia pubblica del libretto</a>
+          <a class="btn btn--ghost btn--sm" href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Copia pubblica rapida</a>
+        </div>
+
+        <div class="age-panel">
+          <span class="age-badge" aria-hidden="true"><strong>3+</strong><span>PEGI</span></span>
+          <div class="age-panel__text">
+            <h3>Classificazione: gioco adatto a tutti · equivalente PEGI 3 / 3+</h3>
+            <p>Catena d'Oro non contiene violenza, linguaggio offensivo, scene spaventose né simulazioni di gioco d'azzardo con denaro. È un quiz di cultura, spettacolo e musica, adatto a tutte le età. La dicitura è un'autodichiarazione basata sui contenuti: il libretto spiega il sistema PEGI e le linee guida AGCOM, e perché la fascia prevista per legge per contenuti come questo è «3+» (adatto a tutti).</p>
+          </div>
+        </div>
+
+        <p class="fineprint">Suggerimento per la stampa: nel lettore PDF scegli A4, orientamento verticale e «Adatta alla pagina»; il libretto è impaginato con margini da 16 mm e numeri di pagina. La guida viene salvata in IndexedDB e rigenerata in automatico solo quando cambiano Motore o pacchetti.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="./js/audio-engine.js" defer></script>
+  <script src="./js/storage-updater.js" defer></script>
+  <script src="./js/guide-pdf-kit.js" defer></script>
+  <script src="./js/guide-pdf.js" defer></script>
+  <script src="./js/neura.js" defer></script>
+  <script src="./js/game-engine.js" defer></script>
+  <script src="./js/network.js" defer></script>
+  <script src="./js/game-ui.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

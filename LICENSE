@@ -1,0 +1,55 @@
+MIT License
+
+Copyright (c) 2026 Catena d'Oro: TV Party Edition — Danilo D'Auria e contributori
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+LICENZA DUAL — DATI E CONTENUTI DEI QUIZ
+===============================================================================
+
+Questo progetto usa una licenza duale:
+
+1. CODICE (HTML, CSS, JavaScript, Service Worker, manifest, icone e script)
+   -> MIT License (testo sopra).
+
+2. DATI E CONTENUTI DEI QUIZ (tutti i file JSON in data/, compresi
+   data/catalog.json e data/packs/*.json)
+   -> Creative Commons Attribuzione-Condividi allo stesso modo 4.0
+      Internazionale (CC BY-SA 4.0).
+
+   Testo integrale della licenza:
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode.it
+   Riepilogo leggibile:
+   https://creativecommons.org/licenses/by-sa/4.0/deed.it
+
+   In sintesi: puoi copiare, modificare e ridistribuire i pacchetti quiz, anche
+   per scopi commerciali, a condizione di citare "Catena d'Oro: TV Party
+   Edition" come fonte e di distribuire le opere derivate con la stessa
+   licenza CC BY-SA 4.0.
+
+   Eventuali file audio aggiunti a un pacchetto (ad esempio MP3 in
+   data/packs/audio/) seguono la licenza indicata nel campo "licenzaAudio"
+   del pacchetto stesso. Il pacchetto musicale ufficiale contiene solo melodie
+   originali sintetizzate nel JSON.
+
+I nomi dei format televisivi citati (L'Eredità, Affari Tuoi, La Ruota della
+Fortuna, Reazione a Catena) appartengono ai rispettivi titolari. Questo
+progetto è un gioco amatoriale indipendente e non è affiliato, sponsorizzato
+o approvato da tali titolari.

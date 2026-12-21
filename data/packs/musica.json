@@ -1,0 +1,2979 @@
+{
+  "schema": 1,
+  "id": "musica",
+  "name": "Pacchetto Musicale: Il Giradischi d'Oro",
+  "version": "1.0.0",
+  "releasedAt": "2026-12-21",
+  "license": "CC BY-SA 4.0",
+  "licenzaAudio": "Solo melodie originali sintetizzate nel file JSON (nessun file audio esterno). Eventuali MP3 aggiunti dall'utente restano sotto la licenza scelta dall'utente.",
+  "language": "it-IT",
+  "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 20 brani originali sintetizzati con la Web Audio API (ANNI '60-'10), da indovinare per titolo, artista o anno e da collocare sulla linea del tempo.",
+  "noteLegali": "Tutti i brani di questo pacchetto sono composizioni originali create per il gioco: titoli, artisti, melodie e generi sono inventati e nessuna melodia riproduce opere protette da diritto d'autore. Le melodie sono suonate dal vivo dal browser con la Web Audio API (nessun file audio protetto). Per aggiungere musica tua in MP3, vedi il README alla sezione 'Musica MP3 personalizzata'.",
+  "assets": [],
+  "fasi": {
+    "musica": [
+      {
+        "id": "musica-01",
+        "titolo": "Sfida Anni '60: Jukebox al bar",
+        "decennio": "Anni '60",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-01-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Cuore di Carta",
+            "artista": "I Fratelli Lampo",
+            "anno": 1962,
+            "genere": "Beat",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 126,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Fiori nel Vento",
+              "Cuore di Carta",
+              "La Ragazza del Molo",
+              "Baciami al Jukebox"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-01-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Baciami al Jukebox",
+            "artista": "Le Gemelle Tuono",
+            "anno": 1965,
+            "genere": "Doo-wop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 108,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "F4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "F4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "F2",
+                  4
+                ],
+                [
+                  "Bb2",
+                  4
+                ],
+                [
+                  "F2",
+                  4
+                ],
+                [
+                  "C3",
+                  4
+                ]
+              ]
+            },
+            "opzioni": [
+              "1969",
+              "1962",
+              "1965",
+              "1967"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-01-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "La Ragazza del Molo",
+            "artista": "I Marinai del Nord",
+            "anno": 1967,
+            "genere": "Beat",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 132,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "G4",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "I Girasoli Elettrici",
+              "Le Gemelle Tuono",
+              "I Marinai del Nord",
+              "I Fratelli Lampo"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-01-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Fiori nel Vento",
+            "artista": "I Girasoli Elettrici",
+            "anno": 1969,
+            "genere": "Pop psichedelico",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 112,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "E4",
+                  1
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  4
+                ],
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "C3",
+                  4
+                ],
+                [
+                  "E3",
+                  4
+                ]
+              ]
+            },
+            "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          }
+        ]
+      },
+      {
+        "id": "musica-02",
+        "titolo": "Sfida Anni '70: Luci in pista",
+        "decennio": "Anni '70",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-02-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Balla con Me Stasera",
+            "artista": "I Cavalieri del Jukebox",
+            "anno": 1972,
+            "genere": "Disco",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 116,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Specchi in Pista",
+              "Luci Violette",
+              "Balla con Me Stasera",
+              "Notte di Velluto"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-02-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Notte di Velluto",
+            "artista": "The Velvet Pines",
+            "anno": 1977,
+            "genere": "Funk",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 104,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "E4",
+                  1
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "R",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "E2",
+                  4
+                ],
+                [
+                  "E2",
+                  4
+                ],
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "A2",
+                  4
+                ]
+              ]
+            },
+            "opzioni": [
+              "1975",
+              "1979",
+              "1972",
+              "1977"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-02-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Specchi in Pista",
+            "artista": "Ornella e i Saturni",
+            "anno": 1975,
+            "genere": "Disco",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 120,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "The Velvet Pines",
+              "Ornella e i Saturni",
+              "I Tarantolati",
+              "I Cavalieri del Jukebox"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-02-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Luci Violette",
+            "artista": "I Tarantolati",
+            "anno": 1979,
+            "genere": "Disco",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 122,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ]
+              ]
+            },
+            "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          }
+        ]
+      },
+      {
+        "id": "musica-03",
+        "titolo": "Sfida Anni '80: Neon e sintetizzatori",
+        "decennio": "Anni '80",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-03-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Neon di Vetro",
+            "artista": "Madame Cléo",
+            "anno": 1982,
+            "genere": "Synth-pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 118,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  1
+                ],
+                [
+                  "Bb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "Ab2",
+                  2
+                ],
+                [
+                  "Ab2",
+                  2
+                ],
+                [
+                  "Eb3",
+                  2
+                ],
+                [
+                  "Eb3",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Raggi Laser",
+              "Danza nel Buio",
+              "Neon di Vetro",
+              "Telefono Cuore"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-03-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Danza nel Buio",
+            "artista": "Cassette Blu",
+            "anno": 1989,
+            "genere": "New wave",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 112,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "C#5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "B2",
+                  2
+                ],
+                [
+                  "B2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F#2",
+                  2
+                ],
+                [
+                  "F#2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "1986",
+              "1982",
+              "1989",
+              "1984"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-03-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Telefono Cuore",
+            "artista": "Radio Girasole",
+            "anno": 1984,
+            "genere": "Italo disco",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 124,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  1
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "B2",
+                  2
+                ],
+                [
+                  "B2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Blue Comet 5",
+              "Madame Cléo",
+              "Cassette Blu",
+              "Radio Girasole"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-03-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Raggi Laser",
+            "artista": "Blue Comet 5",
+            "anno": 1986,
+            "genere": "Synth-pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 128,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "E5",
+                  0.25
+                ],
+                [
+                  "E5",
+                  0.25
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "D6",
+                  0.5
+                ],
+                [
+                  "C6",
+                  1
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F#5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            },
+            "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          }
+        ]
+      },
+      {
+        "id": "musica-04",
+        "titolo": "Sfida Anni '90: La pista è tua",
+        "decennio": "Anni '90",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-04-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Mondo Arcobaleno",
+            "artista": "Dolce Vita Sound",
+            "anno": 1992,
+            "genere": "Dance",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 132,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  0.5
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Voglia di Volare",
+              "Millennio",
+              "Sali sul Treno",
+              "Mondo Arcobaleno"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-04-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Sali sul Treno",
+            "artista": "I Dischi Rotti",
+            "anno": 1995,
+            "genere": "Eurodance",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 136,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "1997",
+              "1999",
+              "1992",
+              "1995"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-04-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Millennio",
+            "artista": "Studio 9",
+            "anno": 1999,
+            "genere": "Eurodance",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 138,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "D6",
+                  0.5
+                ],
+                [
+                  "C6",
+                  1
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  0.5
+                ],
+                [
+                  "B5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "E2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "B2",
+                  2
+                ],
+                [
+                  "B2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Studio 9",
+              "Marta Nova",
+              "Dolce Vita Sound",
+              "I Dischi Rotti"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-04-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Voglia di Volare",
+            "artista": "Marta Nova",
+            "anno": 1997,
+            "genere": "Pop dance",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 124,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "G4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "C3",
+                  4
+                ],
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "D3",
+                  4
+                ]
+              ]
+            },
+            "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          }
+        ]
+      },
+      {
+        "id": "musica-05",
+        "titolo": "Sfida Anni 2000-2010: Il nuovo millennio",
+        "decennio": "Anni 2000-2010",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-05-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Schermo Tascabile",
+            "artista": "Giada & The Satellites",
+            "anno": 2002,
+            "genere": "Pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 108,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  1
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "D4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  4
+                ],
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "D3",
+                  4
+                ],
+                [
+                  "A2",
+                  4
+                ]
+              ]
+            },
+            "opzioni": [
+              "Cometa",
+              "Schermo Tascabile",
+              "Selfie al Tramonto",
+              "Batteria Scarica"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-05-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Batteria Scarica",
+            "artista": "Le Note di Carta",
+            "anno": 2010,
+            "genere": "Elettropop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 120,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "2006",
+              "2002",
+              "2015",
+              "2010"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-05-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Cometa",
+            "artista": "Zeno & i Satelliti",
+            "anno": 2006,
+            "genere": "Pop rock",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 118,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G#5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "F#5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ],
+                [
+                  "E3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Neon 2000",
+              "Giada & The Satellites",
+              "Le Note di Carta",
+              "Zeno & i Satelliti"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-05-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Selfie al Tramonto",
+            "artista": "Neon 2000",
+            "anno": 2015,
+            "genere": "Dance pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 114,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "F4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "F4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ]
+              ]
+            },
+            "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          }
+        ]
+      }
+    ]
+  }
+}

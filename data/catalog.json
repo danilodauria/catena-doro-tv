@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-21",
+  "core": {
+    "id": "core",
+    "name": "Motore di Gioco (Core App)",
+    "version": "1.4.5",
+    "releasedAt": "2026-12-21",
+    "serviceWorker": "./sw.js",
+    "notes": "Guida e README aggiornati: prova del collegamento online tra due dispositivi reali e procedura di pubblicazione su GitHub Pages con i controlli online di Service Worker e guide PDF. PDF rigenerati."
+  },
+  "guides": {
+    "completa": {
+      "title": "Libretto di istruzioni completo",
+      "file": "./docs/guida-catena-doro.pdf",
+      "meta": "./docs/guida-meta.json"
+    },
+    "rapida": {
+      "title": "Guida rapida",
+      "file": "./docs/guida-rapida.pdf"
+    }
+  },
+  "packs": [
+    {
+      "id": "base",
+      "name": "Pacchetto Base",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-21",
+      "file": "./data/packs/base.json",
+      "bytes": 21288,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "proverbi",
+        "quotidiano",
+        "famiglia"
+      ],
+      "description": "Il pacchetto di partenza: proverbi, modi di dire, parole di uso quotidiano, pacchi e ghigliottine per ogni serata."
+    },
+    {
+      "id": "cinema-tv",
+      "name": "Cinema & TV",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-21",
+      "file": "./data/packs/cinema-tv.json",
+      "bytes": 21517,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "cinema",
+        "televisione",
+        "spettacolo"
+      ],
+      "description": "Film, programmi TV, generi, festival e parole del set: un pacchetto per chi vive di schermo grande e piccolo."
+    },
+    {
+      "id": "cultura",
+      "name": "Cultura Generale",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-21",
+      "file": "./data/packs/cultura.json",
+      "bytes": 21557,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "scuola",
+        "storia",
+        "scienza",
+        "arte"
+      ],
+      "description": "Letteratura, scienza, storia, arte e geografia: il pacchetto per le serate da veri secchioni."
+    },
+    {
+      "id": "musica",
+      "name": "Pacchetto Musicale: Il Giradischi d'Oro",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-21",
+      "file": "./data/packs/musica.json",
+      "bytes": 65286,
+      "minCoreVersion": "1.1.0",
+      "license": "CC BY-SA 4.0",
+      "assets": [],
+      "sets": {
+        "musica": 5
+      },
+      "tags": [
+        "musica",
+        "anni 60-2010",
+        "ascolto",
+        "linea del tempo"
+      ],
+      "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 20 brani originali sintetizzati con la Web Audio API (anni '60-'10), da indovinare per titolo, artista o anno e da collocare sulla linea del tempo."
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "id": "cinema-tv",
+  "name": "Cinema & TV",
+  "version": "1.0.0",
+  "releasedAt": "2026-12-21",
+  "license": "CC BY-SA 4.0",
+  "language": "it-IT",
+  "description": "Film, programmi TV, generi, festival e parole del set: un pacchetto per chi vive di schermo grande e piccolo.",
+  "fasi": {
+    "ruota": [
+      {
+        "id": "ruota-cinema-tv-01",
+        "categoria": "Titolo di film",
+        "frase": "LA VITA È BELLA",
+        "suggerimento": "Film di Roberto Benigni premiato con tre Oscar.",
+        "punti_consonante": 250,
+        "costo_vocale": 125
+      },
+      {
+        "id": "ruota-cinema-tv-02",
+        "categoria": "Titolo di film",
+        "frase": "IL GATTOPARDO",
+        "suggerimento": "Capolavoro di Luchino Visconti con Burt Lancaster e Claudia Cardinale.",
+        "punti_consonante": 300,
+        "costo_vocale": 150
+      },
+      {
+        "id": "ruota-cinema-tv-03",
+        "categoria": "Programma TV",
+        "frase": "C'È POSTA PER TE",
+        "suggerimento": "Storie e incontri in prima serata su Canale 5, condotti da Maria De Filippi.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      },
+      {
+        "id": "ruota-cinema-tv-04",
+        "categoria": "Programma TV",
+        "frase": "REAZIONE A CATENA",
+        "suggerimento": "Quiz di parole in onda su Rai 1, famoso per la catena di indizi.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-cinema-tv-05",
+        "categoria": "Titolo di film",
+        "frase": "INDOVINA CHI VIENE A CENA",
+        "suggerimento": "Commedia del 1967 con Spencer Tracy e Katharine Hepburn.",
+        "punti_consonante": 300,
+        "costo_vocale": 150
+      }
+    ],
+    "catena": [
+      {
+        "id": "catena-cinema-tv-01",
+        "titolo": "Film leggendari",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "TITANIC",
+            "categoria": "Film",
+            "indizio": "Il film di James Cameron con la nave e l'iceberg.",
+            "vietate": ["nave", "iceberg", "Cameron"]
+          },
+          {
+            "parola": "ROCKY",
+            "categoria": "Film",
+            "indizio": "Il pugile interpretato da Sylvester Stallone.",
+            "vietate": ["pugile", "Stallone", "boxe"]
+          },
+          {
+            "parola": "SHREK",
+            "categoria": "Film d'animazione",
+            "indizio": "L'orco verde amico di Ciuchino e della principessa Fiona.",
+            "vietate": ["orco", "verde", "Ciuchino"]
+          }
+        ]
+      },
+      {
+        "id": "catena-cinema-tv-02",
+        "titolo": "Programmi del cuore",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "AMICI",
+            "categoria": "Programma TV",
+            "indizio": "Talent show di Maria De Filippi con la scuola più famosa d'Italia.",
+            "vietate": ["talent", "Maria De Filippi", "scuola"]
+          },
+          {
+            "parola": "BALLANDO",
+            "categoria": "Programma TV",
+            "indizio": "Ballando con le stelle, il sabato sera su Rai 1.",
+            "vietate": ["ballo", "stelle", "sabato"]
+          },
+          {
+            "parola": "PASSAPAROLA",
+            "categoria": "Programma TV",
+            "indizio": "Quiz a catena in cui si chiamano le lettere per completare le parole.",
+            "vietate": ["quiz", "lettere", "tabellone"]
+          }
+        ]
+      },
+      {
+        "id": "catena-cinema-tv-03",
+        "titolo": "Generi del cinema",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "FANTASCIENZA",
+            "categoria": "Genere",
+            "indizio": "Il genere di Guerre Stellari e di Blade Runner.",
+            "vietate": ["spazio", "Guerre Stellari", "robot"]
+          },
+          {
+            "parola": "WESTERN",
+            "categoria": "Genere",
+            "indizio": "Il genere con pistoleri, cavalli e il deserto del Far West.",
+            "vietate": ["pistoleri", "cavalli", "deserto"]
+          },
+          {
+            "parola": "CARTOON",
+            "categoria": "Genere",
+            "indizio": "Film animati per bambini, con disegni colorati.",
+            "vietate": ["animato", "disegni", "bambini"]
+          }
+        ]
+      },
+      {
+        "id": "catena-cinema-tv-04",
+        "titolo": "Luoghi da Oscar",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "HOLLYWOOD",
+            "categoria": "Cinema",
+            "indizio": "Il quartiere di Los Angeles con la Walk of Fame e la scritta sulle colline.",
+            "vietate": ["Los Angeles", "Walk of Fame", "stelle"]
+          },
+          {
+            "parola": "CANNES",
+            "categoria": "Cinema",
+            "indizio": "Il festival del cinema sulla Costa Azzurra, con la Palma d'Oro.",
+            "vietate": ["Francia", "festival", "palma"]
+          },
+          {
+            "parola": "VENEZIA",
+            "categoria": "Cinema",
+            "indizio": "La Mostra del cinema affacciata sulla laguna, con il Leone d'Oro.",
+            "vietate": ["laguna", "mostra", "leone"]
+          }
+        ]
+      },
+      {
+        "id": "catena-cinema-tv-05",
+        "titolo": "Parole del set",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "REGISTA",
+            "categoria": "Cinema",
+            "indizio": "La persona che dirige il film e dà indicazioni agli attori.",
+            "vietate": ["dirige", "film", "cinepresa"]
+          },
+          {
+            "parola": "SCENEGGIATURA",
+            "categoria": "Cinema",
+            "indizio": "Il testo del film con scene e dialoghi.",
+            "vietate": ["testo", "dialoghi", "scene"]
+          },
+          {
+            "parola": "MONTAGGIO",
+            "categoria": "Cinema",
+            "indizio": "La fase di taglio e assemblaggio delle scene girate.",
+            "vietate": ["taglio", "scene", "assemblaggio"]
+          }
+        ]
+      }
+    ],
+    "pacchi": [
+      {
+        "id": "pacchi-cinema-tv-01",
+        "titolo": "Pacchi in sala",
+        "pacchi": [
+          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Pop corn grande"},
+          {"numero": 2, "tipo": "bonus", "punti": 3, "descrizione": "Bibita ghiacciata"},
+          {"numero": 3, "tipo": "malus", "punti": 4, "descrizione": "Posto in prima fila, collo dolente"},
+          {"numero": 4, "tipo": "bonus", "punti": 8, "descrizione": "Locandina autografata"},
+          {"numero": 5, "tipo": "malus", "punti": 2, "descrizione": "Cellulare acceso in sala"},
+          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Trailer in anteprima"},
+          {"numero": 7, "tipo": "malus", "punti": 5, "descrizione": "Aria condizionata spenta"},
+          {"numero": 8, "tipo": "bonus", "punti": 9, "descrizione": "Red carpet con le star"},
+          {"numero": 9, "tipo": "bonus", "punti": 4, "descrizione": "Foto con la maschera di scena"},
+          {"numero": 10, "tipo": "malus", "punti": 3, "descrizione": "Pavimento appiccicoso"}
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cinema-tv-01-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Colpo di scena: 9 punti se accetti, 4 in meno se rifiuti. Cosa decidi?",
+            "accetta": {"tipo": "aggiungi", "valore": 9, "bersaglio": "squadra"},
+            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+          },
+          {
+            "id": "pacchi-cinema-tv-01-offerta-2",
+            "titolo": "Pop corn per tutti",
+            "testo": "Tutte le squadre ricevono 3 punti. Se rifiutate, ne perdete 2. Sì?",
+            "accetta": {"tipo": "aggiungi", "valore": 3, "bersaglio": "tutte"},
+            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+          },
+          {
+            "id": "pacchi-cinema-tv-01-offerta-3",
+            "titolo": "Cambio di programma",
+            "testo": "Cambi programmazione e prendi 5 punti alla squadra in testa. Firmi?",
+            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
+            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cinema-tv-02",
+        "titolo": "Dietro le quinte",
+        "pacchi": [
+          {"numero": 1, "tipo": "bonus", "punti": 6, "descrizione": "Ciak, si gira!"},
+          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Battuta sbagliata, si ricomincia"},
+          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Costume di scena su misura"},
+          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Trucco perfetto"},
+          {"numero": 5, "tipo": "malus", "punti": 5, "descrizione": "Giornata di pioggia sul set"},
+          {"numero": 6, "tipo": "bonus", "punti": 3, "descrizione": "Comprimari entusiasti"},
+          {"numero": 7, "tipo": "bonus", "punti": 10, "descrizione": "Provino superato"},
+          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Copione bagnato"},
+          {"numero": 9, "tipo": "bonus", "punti": 5, "descrizione": "Pausa caffè sul set"},
+          {"numero": 10, "tipo": "malus", "punti": 4, "descrizione": "Telecamera scarica"}
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cinema-tv-02-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Provino a sorpresa: 8 punti se lo fai, 4 in meno se lo rifiuti. Proviamo?",
+            "accetta": {"tipo": "aggiungi", "valore": 8, "bersaglio": "squadra"},
+            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+          },
+          {
+            "id": "pacchi-cinema-tv-02-offerta-2",
+            "titolo": "Pausa caffè",
+            "testo": "Pausa caffè per tutte le squadre: 4 punti a testa. Se rifiutate, 2 in meno a testa. Va bene?",
+            "accetta": {"tipo": "aggiungi", "valore": 4, "bersaglio": "tutte"},
+            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+          },
+          {
+            "id": "pacchi-cinema-tv-02-offerta-3",
+            "titolo": "Cameo illustre",
+            "testo": "Un cameo a sorpresa ti porta 6 punti della squadra in testa. Lo accetti?",
+            "accetta": {"tipo": "trasferisci", "valore": 6, "bersaglio": "leader_avversario"},
+            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cinema-tv-03",
+        "titolo": "Premi e festival",
+        "pacchi": [
+          {"numero": 1, "tipo": "bonus", "punti": 7, "descrizione": "Leone d'oro alla carriera"},
+          {"numero": 2, "tipo": "bonus", "punti": 4, "descrizione": "Premio della critica"},
+          {"numero": 3, "tipo": "malus", "punti": 3, "descrizione": "Recensione feroce"},
+          {"numero": 4, "tipo": "bonus", "punti": 9, "descrizione": "Statua dell'Oscar sul camino"},
+          {"numero": 5, "tipo": "malus", "punti": 5, "descrizione": "Discorso di ringraziamento infinito"},
+          {"numero": 6, "tipo": "bonus", "punti": 2, "descrizione": "Selfie sul tappeto rosso"},
+          {"numero": 7, "tipo": "bonus", "punti": 6, "descrizione": "Premio del pubblico"},
+          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Cravatta sbagliata alla premiazione"},
+          {"numero": 9, "tipo": "bonus", "punti": 8, "descrizione": "Festival internazionale"},
+          {"numero": 10, "tipo": "malus", "punti": 4, "descrizione": "Conferenza stampa disastrosa"}
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cinema-tv-03-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Premio della giuria: 10 punti se lo accetti, 5 in meno se lo rifiuti. Che fai?",
+            "accetta": {"tipo": "aggiungi", "valore": 10, "bersaglio": "squadra"},
+            "rifiuta": {"tipo": "sottrai", "valore": 5, "bersaglio": "squadra"}
+          },
+          {
+            "id": "pacchi-cinema-tv-03-offerta-2",
+            "titolo": "Tappeto rosso",
+            "testo": "Tutte le squadre sfilano sul tappeto rosso: 2 punti a testa. Se rifiutate, 3 in meno a testa. Sfiliamo?",
+            "accetta": {"tipo": "aggiungi", "valore": 2, "bersaglio": "tutte"},
+            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "tutte"}
+          },
+          {
+            "id": "pacchi-cinema-tv-03-offerta-3",
+            "titolo": "Premio contestato",
+            "testo": "Un premio contestato ti frutta 4 punti tolti alla squadra in testa. Lo ritiri?",
+            "accetta": {"tipo": "trasferisci", "valore": 4, "bersaglio": "leader_avversario"},
+            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cinema-tv-04",
+        "titolo": "Salotto televisivo",
+        "pacchi": [
+          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Telecomando universale funzionante"},
+          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Pubblicità infinita"},
+          {"numero": 3, "tipo": "bonus", "punti": 7, "descrizione": "Abbonamento alla piattaforma"},
+          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Serie TV completa da vedere"},
+          {"numero": 5, "tipo": "malus", "punti": 4, "descrizione": "Segnale perso sul più bello"},
+          {"numero": 6, "tipo": "bonus", "punti": 9, "descrizione": "Maratona notturna"},
+          {"numero": 7, "tipo": "bonus", "punti": 3, "descrizione": "Documentario appassionante"},
+          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Antenna storta"},
+          {"numero": 9, "tipo": "bonus", "punti": 6, "descrizione": "Finale a sorpresa"},
+          {"numero": 10, "tipo": "malus", "punti": 5, "descrizione": "Telecomando senza pile"}
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cinema-tv-04-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Offerta lampo: 8 punti se accetti, 3 in meno se rifiuti. Decidi ora!",
+            "accetta": {"tipo": "aggiungi", "valore": 8, "bersaglio": "squadra"},
+            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "squadra"}
+          },
+          {
+            "id": "pacchi-cinema-tv-04-offerta-2",
+            "titolo": "Abbonamento condiviso",
+            "testo": "Abbonamento per tutte le squadre: 4 punti a testa. Se rifiutate, 2 in meno a testa. Affare fatto?",
+            "accetta": {"tipo": "aggiungi", "valore": 4, "bersaglio": "tutte"},
+            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+          },
+          {
+            "id": "pacchi-cinema-tv-04-offerta-3",
+            "titolo": "Zapping",
+            "testo": "Con un colpo di zapping prendi 5 punti alla squadra in testa. Lo fai?",
+            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
+            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cinema-tv-05",
+        "titolo": "Backstage del quiz",
+        "pacchi": [
+          {"numero": 1, "tipo": "bonus", "punti": 8, "descrizione": "Risposta esatta al primo colpo"},
+          {"numero": 2, "tipo": "bonus", "punti": 4, "descrizione": "Pubblico in delirio"},
+          {"numero": 3, "tipo": "malus", "punti": 5, "descrizione": "Campanello premuto in ritardo"},
+          {"numero": 4, "tipo": "bonus", "punti": 6, "descrizione": "Jolly in tasca"},
+          {"numero": 5, "tipo": "malus", "punti": 2, "descrizione": "Lettera sbagliata"},
+          {"numero": 6, "tipo": "bonus", "punti": 10, "descrizione": "Montepremi maggiorato"},
+          {"numero": 7, "tipo": "bonus", "punti": 3, "descrizione": "Sigla indovinata"},
+          {"numero": 8, "tipo": "malus", "punti": 3, "descrizione": "Buzzer inceppato"},
+          {"numero": 9, "tipo": "bonus", "punti": 7, "descrizione": "Domanda finale azzeccata"},
+          {"numero": 10, "tipo": "malus", "punti": 4, "descrizione": "Tempo scaduto sul più bello"}
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cinema-tv-05-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Jolly del Dottore: 9 punti se lo usi, 5 in meno se lo lasci nel taschino. Che fai?",
+            "accetta": {"tipo": "aggiungi", "valore": 9, "bersaglio": "squadra"},
+            "rifiuta": {"tipo": "sottrai", "valore": 5, "bersaglio": "squadra"}
+          },
+          {
+            "id": "pacchi-cinema-tv-05-offerta-2",
+            "titolo": "Pubblico generoso",
+            "testo": "Il pubblico regala 3 punti a tutte le squadre. Se rifiutate, il pubblico si arrabbia e ne toglie 2 a testa. Applausi?",
+            "accetta": {"tipo": "aggiungi", "valore": 3, "bersaglio": "tutte"},
+            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+          },
+          {
+            "id": "pacchi-cinema-tv-05-offerta-3",
+            "titolo": "Domanda di riserva",
+            "testo": "Una domanda di riserva vale 6 punti presi alla squadra in testa. La giochi?",
+            "accetta": {"tipo": "trasferisci", "valore": 6, "bersaglio": "leader_avversario"},
+            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+          }
+        ]
+      }
+    ],
+    "ghigliottina": [
+      {
+        "id": "ghigliottina-cinema-tv-01",
+        "titolo": "Ghigliottina: grande schermo",
+        "montepremi": 100,
+        "coppie": [
+          {"numero": 1, "blu": "MUTO", "rosso": "SQUILLANTE", "corretta": "blu"},
+          {"numero": 2, "blu": "RUMOROSO", "rosso": "SONORO", "corretta": "rosso"},
+          {"numero": 3, "blu": "AUTORE", "rosso": "ATTORE", "corretta": "blu"},
+          {"numero": 4, "blu": "STRANIERO", "rosso": "ITALIANO", "corretta": "rosso"},
+          {"numero": 5, "blu": "APERTO", "rosso": "CHIUSO", "corretta": "blu"}
+        ],
+        "indizi": ["MUTO", "SONORO", "AUTORE", "ITALIANO", "APERTO"],
+        "soluzione_finale": "CINEMA",
+        "nota": "Le cinque parole si legano a CINEMA: cinema muto, cinema sonoro, cinema d'autore, cinema italiano, cinema all'aperto."
+      },
+      {
+        "id": "ghigliottina-cinema-tv-02",
+        "titolo": "Ghigliottina: in onda",
+        "montepremi": 100,
+        "coppie": [
+          {"numero": 1, "blu": "CAVO", "rosso": "LARGO", "corretta": "blu"},
+          {"numero": 2, "blu": "TELEFONICO", "rosso": "SATELLITARE", "corretta": "rosso"},
+          {"numero": 3, "blu": "DIGITALE", "rosso": "CARTACEA", "corretta": "blu"},
+          {"numero": 4, "blu": "PUBBLICA", "rosso": "SEGRETA", "corretta": "blu"},
+          {"numero": 5, "blu": "COMUNE", "rosso": "PRIVATA", "corretta": "rosso"}
+        ],
+        "indizi": ["CAVO", "SATELLITARE", "DIGITALE", "PUBBLICA", "PRIVATA"],
+        "soluzione_finale": "TELEVISIONE",
+        "nota": "Le cinque parole si legano a TELEVISIONE: televisione via cavo, satellitare, digitale, pubblica, privata."
+      },
+      {
+        "id": "ghigliottina-cinema-tv-03",
+        "titolo": "Ghigliottina: si gira",
+        "montepremi": 150,
+        "coppie": [
+          {"numero": 1, "blu": "AZIONE", "rosso": "TRAZIONE", "corretta": "blu"},
+          {"numero": 2, "blu": "DOLORE", "rosso": "HORROR", "corretta": "rosso"},
+          {"numero": 3, "blu": "COMMEDIA", "rosso": "TRAGEDIA", "corretta": "blu"},
+          {"numero": 4, "blu": "PARLATO", "rosso": "MUTO", "corretta": "rosso"},
+          {"numero": 5, "blu": "SONORO", "rosso": "SILENZIOSO", "corretta": "blu"}
+        ],
+        "indizi": ["AZIONE", "HORROR", "COMMEDIA", "MUTO", "SONORO"],
+        "soluzione_finale": "FILM",
+        "nota": "Le cinque parole si legano a FILM: film d'azione, film horror, film commedia, film muto, film sonoro."
+      },
+      {
+        "id": "ghigliottina-cinema-tv-04",
+        "titolo": "Ghigliottina: episodi",
+        "montepremi": 150,
+        "coppie": [
+          {"numero": 1, "blu": "TV", "rosso": "RADIO", "corretta": "blu"},
+          {"numero": 2, "blu": "LIMITATA", "rosso": "ILLIMITATA", "corretta": "blu"},
+          {"numero": 3, "blu": "FERMA", "rosso": "ANIMATA", "corretta": "rosso"},
+          {"numero": 4, "blu": "TELEVISIVA", "rosso": "CINEMATOGRAFICA", "corretta": "blu"},
+          {"numero": 5, "blu": "POLIZIESCA", "rosso": "BALNEARE", "corretta": "blu"}
+        ],
+        "indizi": ["TV", "LIMITATA", "ANIMATA", "TELEVISIVA", "POLIZIESCA"],
+        "soluzione_finale": "SERIE",
+        "nota": "Le cinque parole si legano a SERIE: serie TV, serie limitata, serie animata, serie televisiva, serie poliziesca."
+      },
+      {
+        "id": "ghigliottina-cinema-tv-05",
+        "titolo": "Ghigliottina: sipario",
+        "montepremi": 200,
+        "coppie": [
+          {"numero": 1, "blu": "POSA", "rosso": "SOGNO", "corretta": "blu"},
+          {"numero": 2, "blu": "LATINO", "rosso": "GRECO", "corretta": "rosso"},
+          {"numero": 3, "blu": "ROMANO", "rosso": "SPAZIALE", "corretta": "blu"},
+          {"numero": 4, "blu": "OPERA", "rosso": "BALLO", "corretta": "blu"},
+          {"numero": 5, "blu": "COMUNALE", "rosso": "SUBACQUEO", "corretta": "blu"}
+        ],
+        "indizi": ["POSA", "GRECO", "ROMANO", "OPERA", "COMUNALE"],
+        "soluzione_finale": "TEATRO",
+        "nota": "Le cinque parole si legano a TEATRO: teatro di posa, teatro greco, teatro romano, teatro dell'opera, teatro comunale."
+      }
+    ]
+  }
+}

@@ -1,0 +1,2056 @@
+/* ============================================================================
+ *  CATENA D'ORO: TV Party Edition — js/app.js
+ *  ---------------------------------------------------------------------------
+ *  Interfaccia dello STEP 2:
+ *   - scelta del ruolo (TV Host, Telecomando, Tavolo unico)
+ *   - sala d'attesa TV con pacchetti installati e prova audio
+ *   - pannello "Gestione Offline": aggiornamenti del Motore e dei pacchetti,
+ *     import locale di quiz/MP3, volume, effetti sonori, spazio usato
+ *   - pannello "Guida PDF": libretto completo e guida rapida generati al volo
+ *     e rigenerati in automatico quando cambiano Motore o pacchetti
+ *  Il collegamento in rete e il motore di gioco arrivano con lo STEP 3.
+ *  Licenza: MIT (vedi LICENSE)
+ * ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const Audio = window.CatenaAudio;
+  const Storage = window.CatenaStorage;
+  const Guide = window.CatenaGuide;
+  const Net = window.CatenaNetwork;
+  const Game = window.CatenaGame;
+  const GameUi = window.CatenaGameUi;
+  const Neura = window.CatenaNeura;
+  const AUTHOR = "Danilo D'Auria";
+  const EDITION = "CATENA D'ORO: TV Party Edition";
+
+  const PHASE_LABELS = {
+    ruota: 'La Ruota',
+    catena: "L'Intesa a Catena",
+    pacchi: 'I Pacchi',
+    ghigliottina: "L'Ultima Ghigliottina",
+    musica: "Il Giradischi d'Oro"
+  };
+
+  const ROLE_SCREENS = {
+    home: 'screen-home',
+    host: 'screen-host',
+    controller: 'screen-controller',
+    table: 'screen-table'
+  };
+
+  const state = {
+    role: 'home',
+    catalog: null,
+    records: [],
+    catalogError: null,
+    sw: null,
+    updateReport: null,
+    installing: {},
+    offlineOpen: false,
+    guideOpen: false,
+    audioHandle: null,
+    audioPlayingLabel: '',
+    audioOptions: [],
+    booted: false,
+    hostNet: null,
+    hostNetStatus: null,
+    hostPlayers: [],
+    hostCounters: { playerSeq: 0 },
+    hostSession: null,
+    client: null,
+    clientState: null,
+    clientPrivate: null,
+    clientKey: null,
+    tableSession: null
+  };
+
+  /* --------------------------------------------------------------------------
+   *  Utility DOM
+   * ------------------------------------------------------------------------ */
+
+  function $(selector, root) {
+    return (root || document).querySelector(selector);
+  }
+
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+
+  function escapeHtml(value) {
+    return String(value === undefined || value === null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatBytes(bytes) {
+    if (Storage && typeof Storage.formatBytes === 'function') {
+      return Storage.formatBytes(bytes);
+    }
+    return String(bytes) + ' B';
+  }
+
+  function formatDate(value) {
+    if (!value) {
+      return '—';
+    }
+    const date = new Date(value);
+    if (isNaN(date.getTime())) {
+      return String(value);
+    }
+    try {
+      return date.toLocaleString('it-IT', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    } catch (error) {
+      return date.toISOString();
+    }
+  }
+
+  function toast(message, type) {
+    const host = $('#toasts');
+    if (!host) {
+      return;
+    }
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' toast--' + type : '');
+    el.setAttribute('role', 'status');
+    el.textContent = message;
+    host.appendChild(el);
+    setTimeout(function () {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(function () {
+        if (el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      }, 280);
+    }, 4200);
+  }
+
+  function sfx(name) {
+    if (Audio) {
+      try {
+        Audio.playSfx(name);
+      } catch (error) {
+        /* ignora */
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Navigazione tra schermate e ruoli
+   * ------------------------------------------------------------------------ */
+
+  function roleFromUrl() {
+    try {
+      const role = new URLSearchParams(window.location.search).get('role');
+      return ROLE_SCREENS[role] ? role : 'home';
+    } catch (error) {
+      return 'home';
+    }
+  }
+
+  function updateUrlRole(role) {
+    try {
+      const url = new URL(window.location.href);
+      if (role === 'home') {
+        url.searchParams.delete('role');
+      } else {
+        url.searchParams.set('role', role);
+      }
+      window.history.replaceState({ role: role }, '', url.pathname + url.search + url.hash);
+    } catch (error) {
+      /* ignora */
+    }
+  }
+
+  function showRole(role) {
+    if (!ROLE_SCREENS[role]) {
+      role = 'home';
+    }
+    state.role = role;
+    document.body.setAttribute('data-role', role);
+    $$('.screen').forEach(function (screen) {
+      screen.hidden = screen.id !== ROLE_SCREENS[role];
+    });
+    const active = document.getElementById(ROLE_SCREENS[role]);
+    if (active) {
+      active.classList.add('is-active');
+    }
+    updateUrlRole(role);
+    if (role !== 'controller' && state.client) {
+      /* Uscendo dal ruolo telecomando si lascia la stanza (la TV rimuove il giocatore). */
+      try {
+        state.client.leave();
+      } catch (error) {
+        /* ignora */
+      }
+      state.client = null;
+      resetClientView();
+    }
+    if (role === 'host') {
+      renderHostPacks();
+      buildHostAudioOptions();
+      ensureHostLobby();
+    } else if (state.hostNet || state.hostSession) {
+      closeHost();
+    }
+    if (role === 'table') {
+      prepareTableLobby();
+    } else if (state.tableSession) {
+      closeTable();
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Stato di rete, audio e installazione
+   * ------------------------------------------------------------------------ */
+
+  function renderOnlinePill() {
+    const pill = $('#pill-online');
+    const text = $('#pill-online-text');
+    if (!pill || !text) {
+      return;
+    }
+    const online = navigator.onLine !== false;
+    pill.setAttribute('data-state', online ? 'online' : 'offline');
+    text.textContent = online ? 'Online' : 'Offline';
+    pill.title = online ? 'Connesso: puoi controllare aggiornamenti e scaricare quiz' : 'Offline: il gioco funziona con i contenuti già installati';
+  }
+
+  function renderAudioPill() {
+    const stateAudio = Audio ? Audio.getState() : null;
+    const pill = $('#pill-audio');
+    const text = $('#pill-audio-text');
+    if (!pill || !text) {
+      return;
+    }
+    if (!stateAudio || !stateAudio.supported) {
+      text.textContent = 'Audio non supportato';
+      pill.classList.remove('pill--on');
+      pill.classList.add('pill--muted');
+      return;
+    }
+    if (stateAudio.muted) {
+      text.textContent = 'Audio mutato';
+      pill.classList.remove('pill--on');
+      pill.classList.add('pill--muted');
+    } else if (!stateAudio.unlocked) {
+      text.textContent = 'Audio: tocca per attivare';
+      pill.classList.remove('pill--on');
+      pill.classList.add('pill--muted');
+    } else {
+      text.textContent = 'Audio attivo ' + Math.round(stateAudio.volume * 100) + '%';
+      pill.classList.add('pill--on');
+      pill.classList.remove('pill--muted');
+    }
+    const muteBtn = $('#offline-mute');
+    if (muteBtn) {
+      muteBtn.textContent = stateAudio.muted ? 'Riattiva audio' : 'Silenzia';
+    }
+    const volume = $('#offline-volume');
+    if (volume && document.activeElement !== volume) {
+      volume.value = String(Math.round(stateAudio.volume * 100));
+    }
+    const audioState = $('#offline-audio-state');
+    if (audioState) {
+      audioState.textContent = stateAudio.supported
+        ? (stateAudio.unlocked ? 'Attivo' : 'Da sbloccare con un tocco') + (stateAudio.muted ? ' · mutato' : '')
+        : 'Non supportato';
+    }
+  }
+
+  function setupInstallPrompt() {
+    const button = $('#btn-install');
+    if (!button) {
+      return;
+    }
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.__catenaInstallPrompt = event;
+      button.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      window.__catenaInstallPrompt = null;
+      button.hidden = true;
+      toast("App installata: ora puoi aprirla anche senza connessione.", 'success');
+    });
+    button.addEventListener('click', function () {
+      const prompt = window.__catenaInstallPrompt;
+      if (!prompt) {
+        button.hidden = true;
+        return;
+      }
+      prompt.prompt();
+      if (prompt.userChoice && typeof prompt.userChoice.then === 'function') {
+        prompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            button.hidden = true;
+          }
+          window.__catenaInstallPrompt = null;
+        });
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Dati: catalogo e pacchetti
+   * ------------------------------------------------------------------------ */
+
+  async function loadData() {
+    try {
+      state.catalog = await Storage.fetchCatalog();
+      state.catalogError = null;
+    } catch (error) {
+      state.catalogError = error && error.message ? error.message : String(error);
+    }
+    try {
+      state.records = await Storage.getPackRecords();
+    } catch (error) {
+      state.records = [];
+    }
+    renderVersions();
+    renderHostPacks();
+    buildHostAudioOptions();
+    if (state.offlineOpen) {
+      await renderOfflinePanel();
+    }
+  }
+
+  function installedCoreVersion() {
+    return Storage.CORE_VERSION || '1.4.5';
+  }
+
+  function renderVersions() {
+    const version = installedCoreVersion();
+    const label = 'Motore v' + version;
+    ['#home-core-version', '#host-core-badge', '#footer-version'].forEach(function (selector) {
+      const el = $(selector);
+      if (el) {
+        el.textContent = label;
+      }
+    });
+    /* Riga di credito fissa e automatica: nome progetto, Motore, autore, licenze */
+    const author = $('#footer-author');
+    if (author) {
+      author.textContent = AUTHOR;
+    }
+    const credit = $('#footer-credit');
+    if (credit) {
+      credit.textContent = EDITION + ' · ' + label + ' · di ' + AUTHOR + ' · cod. MIT · quiz CC BY-SA 4.0';
+    }
+  }
+
+  function packPhaseLabels(pack) {
+    if (!pack || !pack.fasi) {
+      return [];
+    }
+    return Object.keys(pack.fasi).map(function (key) {
+      return PHASE_LABELS[key] || key;
+    });
+  }
+
+  function packSetCount(pack) {
+    if (!pack || !pack.fasi) {
+      return 0;
+    }
+    return Object.keys(pack.fasi).reduce(function (total, key) {
+      return total + (Array.isArray(pack.fasi[key]) ? pack.fasi[key].length : 0);
+    }, 0);
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Schermata HOST: pacchetti e prova audio
+   * ------------------------------------------------------------------------ */
+
+  function renderHostPacks() {
+    const host = $('#host-packs');
+    if (!host) {
+      return;
+    }
+    const records = state.records || [];
+    if (!records.length) {
+      host.innerHTML =
+        '<div class="empty-state">' +
+        '<p>Nessun pacchetto quiz installato su questo dispositivo. Apri <strong>Gestione Offline</strong> e scarica i pacchetti gratuiti (Base, Cinema &amp; TV, Cultura Generale, Musicale): bastano pochi secondi.</p>' +
+        '<button class="btn btn--primary btn--sm" type="button" data-host-action="open-offline">Installa i pacchetti</button>' +
+        '</div>';
+      return;
+    }
+    host.innerHTML = records
+      .map(function (record) {
+        const phases = packPhaseLabels(record.data);
+        const sets = packSetCount(record.data);
+        const source = record.source === 'locale' ? 'Importato da file' : 'Catalogo';
+        return (
+          '<div class="pack-item">' +
+          '<div class="pack-item__main">' +
+          '<div class="pack-item__title">' +
+          escapeHtml(record.name || record.id) +
+          '<span class="badge badge--muted">v' + escapeHtml(record.version || '—') + '</span>' +
+          '<span class="badge badge--green">Pronto</span>' +
+          '</div>' +
+          '<div class="pack-item__meta">' +
+          escapeHtml(source) +
+          ' · ' + sets + ' set · ' +
+          phases.map(function (label) {
+            return '<span class="tag">' + escapeHtml(label) + '</span>';
+          }).join(' ') +
+          '</div>' +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function demoTraccia() {
+    return {
+      tipo: 'sintesi',
+      bpm: 108,
+      strumento: 'synth',
+      melodia: [
+        ['C5', 1], ['E5', 1], ['G5', 1], ['E5', 1],
+        ['A4', 1], ['C5', 1], ['E5', 1], ['D5', 1],
+        ['F5', 1], ['A5', 1], ['G5', 1], ['E5', 1],
+        ['C5', 1.5], ['E5', 0.5], ['G5', 1], ['C5', 1]
+      ],
+      basso: [
+        ['C3', 2], ['A2', 2], ['F2', 2], ['G2', 2],
+        ['C3', 2], ['A2', 2], ['F2', 2], ['G2', 2]
+      ]
+    };
+  }
+
+  function collectAudioOptions() {
+    const options = [
+      { key: 'demo', label: 'Melodia dimostrativa originale (sintetizzata)', traccia: demoTraccia() }
+    ];
+    (state.records || []).forEach(function (record) {
+      const pack = record.data;
+      if (!pack || !pack.fasi) {
+        return;
+      }
+      const musicaSets = Array.isArray(pack.fasi.musica) ? pack.fasi.musica : [];
+      musicaSets.forEach(function (set) {
+        (set.domande || []).forEach(function (domanda, qIndex) {
+          const traccia = domanda.traccia;
+          if (!traccia || traccia.tipo !== 'sintesi') {
+            return;
+          }
+          const titolo = traccia.titolo || domanda.titolo || 'Brano';
+          const artista = traccia.artista || domanda.artista || '';
+          options.push({
+            key: record.id + '|' + (set.id || '') + '|' + qIndex,
+            label: (set.decennio ? '[' + set.decennio + '] ' : '') + titolo + (artista ? ' — ' + artista : ''),
+            traccia: traccia
+          });
+        });
+      });
+      const assets = Array.isArray(pack.assets) ? pack.assets : [];
+      assets.forEach(function (asset) {
+        options.push({
+          key: 'audio|' + record.id + '|' + asset,
+          label: (record.name || record.id) + ' — ' + asset + ' (MP3 personale)',
+          traccia: { tipo: 'audio', file: asset, titolo: asset.split('/').pop() },
+          packId: record.id
+        });
+      });
+    });
+    return options;
+  }
+
+  function buildHostAudioOptions() {
+    const select = $('#host-audio-select');
+    if (!select) {
+      return;
+    }
+    const previous = select.value;
+    state.audioOptions = collectAudioOptions();
+    select.innerHTML = state.audioOptions
+      .map(function (option) {
+        return '<option value="' + escapeHtml(option.key) + '">' + escapeHtml(option.label) + '</option>';
+      })
+      .join('');
+    if (previous && state.audioOptions.some(function (option) { return option.key === previous; })) {
+      select.value = previous;
+    }
+  }
+
+  function stopHostAudio(message) {
+    if (state.audioHandle) {
+      try {
+        state.audioHandle.stop();
+      } catch (error) {
+        /* ignora */
+      }
+      state.audioHandle = null;
+    }
+    const status = $('#host-audio-status');
+    if (status) {
+      status.classList.remove('is-playing');
+      status.textContent = message || '';
+    }
+    state.audioPlayingLabel = '';
+  }
+
+  async function playSelectedAudio() {
+    const select = $('#host-audio-select');
+    const status = $('#host-audio-status');
+    if (!select || !status) {
+      return;
+    }
+    stopHostAudio('');
+    const option = state.audioOptions.find(function (item) {
+      return item.key === select.value;
+    });
+    if (!option) {
+      status.textContent = 'Scegli un brano dall\'elenco.';
+      return;
+    }
+    if (!Audio) {
+      status.textContent = 'Motore audio non disponibile.';
+      return;
+    }
+    await Audio.unlock();
+    const playOptions = {};
+    if (option.packId) {
+      playOptions.packId = option.packId;
+      playOptions.resolveAudio = function (file) {
+        return Storage.getAudioUrl(option.packId, file);
+      };
+    }
+    const handle = Audio.playTraccia(option.traccia, playOptions);
+    state.audioHandle = handle;
+    state.audioPlayingLabel = option.label;
+    status.classList.add('is-playing');
+    status.textContent = 'In riproduzione: ' + option.label;
+    handle.finished.then(function (result) {
+      if (state.audioHandle !== handle) {
+        return;
+      }
+      state.audioHandle = null;
+      status.classList.remove('is-playing');
+      if (result && result.ok) {
+        status.textContent = 'Fine del brano: ' + option.label;
+      } else {
+        status.textContent = 'Impossibile riprodurre il brano' + (result && result.error ? ': ' + result.error : '.');
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Modale Gestione Offline
+   * ------------------------------------------------------------------------ */
+
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) {
+      return;
+    }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    const panel = $('.modal__panel', modal);
+    if (panel) {
+      panel.focus({ preventScroll: true });
+    }
+    if (id === 'modal-offline') {
+      state.offlineOpen = true;
+      renderOfflinePanel();
+    }
+    if (id === 'modal-guide') {
+      state.guideOpen = true;
+      renderGuidePanel();
+      if (Guide) {
+        Guide.ensureFresh({}).then(renderGuidePanel);
+      }
+    }
+    sfx('nav');
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) {
+      return;
+    }
+    modal.hidden = true;
+    if (id === 'modal-offline') {
+      state.offlineOpen = false;
+    }
+    if (id === 'modal-guide') {
+      state.guideOpen = false;
+    }
+    const anyOpen = $$('.modal').some(function (item) {
+      return !item.hidden;
+    });
+    if (!anyOpen) {
+      document.body.classList.remove('modal-open');
+    }
+    sfx('click');
+  }
+
+  function catalogPackStatus(entry) {
+    const record = (state.records || []).find(function (item) {
+      return item.id === entry.id;
+    });
+    const coreVersion = installedCoreVersion();
+    if (entry.minCoreVersion && Storage.compareVersions(coreVersion, entry.minCoreVersion) < 0) {
+      return { key: 'incompatible', label: 'Richiede Motore ' + entry.minCoreVersion, record: record };
+    }
+    if (!record) {
+      return { key: 'missing', label: 'Non installato', record: null };
+    }
+    const delta = Storage.compareVersions(entry.version || '0.0.0', record.version || '0.0.0');
+    if (delta > 0) {
+      return { key: 'update', label: 'Aggiornamento disponibile', record: record };
+    }
+    return { key: 'installed', label: 'Installato', record: record };
+  }
+
+  function packMetaHtml(pack, entry, record) {
+    const items = [];
+    if (entry && entry.description) {
+      items.push(escapeHtml(entry.description));
+    } else if (pack && pack.description) {
+      items.push(escapeHtml(pack.description));
+    }
+    return items.join(' ');
+  }
+
+  function packFacetsHtml(pack, entry) {
+    const sets = entry && entry.sets ? entry.sets : null;
+    let html = '';
+    if (sets) {
+      html = Object.keys(sets)
+        .map(function (phase) {
+          return '<span class="tag">' + escapeHtml(PHASE_LABELS[phase] || phase) + ' · ' + escapeHtml(sets[phase]) + ' set</span>';
+        })
+        .join(' ');
+    } else if (pack) {
+      html = packPhaseLabels(pack)
+        .map(function (label) {
+          return '<span class="tag">' + escapeHtml(label) + '</span>';
+        })
+        .join(' ');
+    }
+    return html;
+  }
+
+  function renderOfflinePacks() {
+    const host = $('#offline-packs');
+    const count = $('#offline-packs-count');
+    if (!host) {
+      return;
+    }
+    const catalog = state.catalog;
+    const entries = catalog && Array.isArray(catalog.packs) ? catalog.packs : [];
+    const catalogIds = entries.map(function (entry) {
+      return entry.id;
+    });
+    const localPacks = (state.records || []).filter(function (record) {
+      return record.source === 'locale' || catalogIds.indexOf(record.id) === -1;
+    });
+
+    let html = '';
+    if (!entries.length) {
+      html +=
+        '<div class="empty-state">' +
+        '<p>Catalogo non disponibile' + (state.catalogError ? ': ' + escapeHtml(state.catalogError) : '') + '. Controlla la connessione e tocca «Controlla aggiornamenti».</p>' +
+        '</div>';
+    }
+
+    entries.forEach(function (entry) {
+      const status = catalogPackStatus(entry);
+      const record = status.record;
+      const busy = state.installing[entry.id];
+      const packData = record ? record.data : null;
+      const canInstall = status.key === 'missing' || status.key === 'update';
+      let actions = '';
+      if (status.key === 'missing') {
+        actions += '<button class="btn btn--primary btn--sm" type="button" data-pack-action="install" data-pack-id="' + escapeHtml(entry.id) + '"' + (busy ? ' disabled' : '') + '>Installa</button>';
+      } else if (status.key === 'update') {
+        actions += '<button class="btn btn--primary btn--sm" type="button" data-pack-action="install" data-pack-id="' + escapeHtml(entry.id) + '"' + (busy ? ' disabled' : '') + '>Aggiorna a v' + escapeHtml(entry.version) + '</button>';
+      } else if (status.key === 'installed') {
+        actions += '<button class="btn btn--ghost btn--sm" type="button" data-pack-action="install" data-pack-id="' + escapeHtml(entry.id) + '"' + (busy ? ' disabled' : '') + '>Reinstalla</button>';
+      }
+      if (record) {
+        actions += '<button class="btn btn--danger btn--sm" type="button" data-pack-action="remove" data-pack-id="' + escapeHtml(entry.id) + '"' + (busy ? ' disabled' : '') + '>Rimuovi</button>';
+      }
+
+      html +=
+        '<article class="offline-card" data-pack-card="' + escapeHtml(entry.id) + '">' +
+        '<div class="offline-card__main">' +
+        '<div class="offline-card__title">' +
+        '<h3>' + escapeHtml(entry.name || entry.id) + '</h3>' +
+        '<span class="badge badge--muted">v' + escapeHtml(entry.version || '—') + '</span>' +
+        (entry.license ? '<span class="tag">' + escapeHtml(entry.license) + '</span>' : '') +
+        '</div>' +
+        '<p class="offline-card__desc">' + packMetaHtml(packData, entry, record) + '</p>' +
+        '<ul class="offline-card__meta">' +
+        '<li>' + packFacetsHtml(packData, entry) + '</li>' +
+        '<li>Dimensione: ' + formatBytes(entry.bytes || (record && record.bytes) || 0) + '</li>' +
+        (record ? '<li>Installato: ' + formatDate(record.installedAt) + '</li>' : '') +
+        '</ul>' +
+        '</div>' +
+        '<div class="offline-card__side">' +
+        '<span class="status-badge" data-status="' + status.key + '">' + escapeHtml(status.label) + '</span>' +
+        '<div class="offline-card__actions">' + actions + '</div>' +
+        '</div>' +
+        (busy
+          ? '<div class="progress-row">' +
+            '<div class="progress progress--indeterminate"><div class="progress__bar"></div></div>' +
+            '<span class="progress-row__text">' + escapeHtml(busy) + '</span>' +
+            '</div>'
+          : '') +
+        '</article>';
+    });
+
+    localPacks.forEach(function (record) {
+      const busy = state.installing[record.id];
+      const assets = record.data && Array.isArray(record.data.assets) ? record.data.assets.length : 0;
+      html +=
+        '<article class="offline-card" data-pack-card="' + escapeHtml(record.id) + '">' +
+        '<div class="offline-card__main">' +
+        '<div class="offline-card__title">' +
+        '<h3>' + escapeHtml(record.name || record.id) + '</h3>' +
+        '<span class="badge badge--muted">v' + escapeHtml(record.version || '—') + '</span>' +
+        '<span class="badge badge--blue">Importato da file</span>' +
+        '</div>' +
+        '<p class="offline-card__desc">' + escapeHtml((record.data && record.data.description) || 'Pacchetto locale non presente nel catalogo.') + '</p>' +
+        '<ul class="offline-card__meta">' +
+        '<li>' + packFacetsHtml(record.data, null) + '</li>' +
+        '<li>File audio: ' + assets + '</li>' +
+        '<li>Importato: ' + formatDate(record.installedAt) + '</li>' +
+        '</ul>' +
+        '</div>' +
+        '<div class="offline-card__side">' +
+        '<span class="status-badge" data-status="local">Locale</span>' +
+        '<div class="offline-card__actions">' +
+        '<button class="btn btn--danger btn--sm" type="button" data-pack-action="remove" data-pack-id="' + escapeHtml(record.id) + '"' + (busy ? ' disabled' : '') + '>Rimuovi</button>' +
+        '</div>' +
+        '</div>' +
+        '</article>';
+    });
+
+    host.innerHTML = html;
+
+    if (count) {
+      const installedCount = (state.records || []).filter(function (record) {
+        return catalogIds.indexOf(record.id) !== -1;
+      }).length;
+      count.textContent = installedCount + ' / ' + entries.length + ' installati' + (localPacks.length ? ' · ' + localPacks.length + ' locali' : '');
+    }
+  }
+
+  async function renderOfflinePanel() {
+    const coreVersion = await Storage.getCoreVersion();
+    const sw = Storage.getSwState();
+    state.sw = sw;
+    const catalogCore = state.catalog && state.catalog.core ? state.catalog.core : null;
+    const stCore = $('#st-core');
+    if (stCore) {
+      stCore.textContent = 'v' + coreVersion;
+    }
+    const stSw = $('#st-sw');
+    if (stSw) {
+      stSw.textContent = sw.supported ? (sw.waiting ? 'Aggiornamento pronto' : 'Attivo') : 'Non supportato';
+    }
+    const stCatalog = $('#st-catalog');
+    if (stCatalog) {
+      stCatalog.textContent = state.catalog ? 'v' + (catalogCore ? catalogCore.version : '—') : 'Non disponibile';
+    }
+    const storageInfo = await Storage.getStorageInfo();
+    const stStorage = $('#st-storage');
+    if (stStorage) {
+      stStorage.textContent = storageInfo ? formatBytes(storageInfo.usage) + ' / ' + formatBytes(storageInfo.quota) : 'Non disponibile';
+    }
+    const rowCore = $('#row-core-update');
+    const coreButton = $('#btn-core-update');
+    const coreNote = $('#core-update-note');
+    const updateAvailable = Boolean(catalogCore && Storage.compareVersions(catalogCore.version, coreVersion) > 0);
+    if (rowCore && coreButton && coreNote) {
+      if (updateAvailable || sw.waiting) {
+        rowCore.hidden = false;
+        coreButton.disabled = !(updateAvailable || sw.waiting);
+        coreButton.textContent = sw.waiting ? 'Attiva il nuovo Motore' : 'Aggiorna il Motore a v' + catalogCore.version;
+        coreNote.textContent = (catalogCore && catalogCore.notes) || 'Nuova versione del Motore disponibile.';
+      } else {
+        rowCore.hidden = true;
+      }
+    }
+    renderOnlinePill();
+    renderOfflinePacks();
+    renderAudioPill();
+  }
+
+  function packEntryById(id) {
+    if (!state.catalog || !Array.isArray(state.catalog.packs)) {
+      return null;
+    }
+    return state.catalog.packs.find(function (entry) {
+      return entry.id === id;
+    }) || null;
+  }
+
+  async function installPackById(id) {
+    const entry = packEntryById(id);
+    if (!entry || state.installing[id]) {
+      return;
+    }
+    state.installing[id] = 'Preparazione del download…';
+    renderOfflinePacks();
+    sfx('click');
+    try {
+      await Storage.installPack(entry, function (progress) {
+        state.installing[id] = (progress && progress.message) || 'Download in corso…';
+        renderOfflinePacks();
+      });
+      delete state.installing[id];
+      await loadData();
+      toast('Pacchetto «' + (entry.name || entry.id) + '» installato: ora funziona anche offline.', 'success');
+      sfx('correct');
+      if (state.offlineOpen) {
+        await renderOfflinePanel();
+      }
+    } catch (error) {
+      delete state.installing[id];
+      renderOfflinePacks();
+      toast('Installazione non riuscita: ' + (error && error.message ? error.message : String(error)), 'error');
+      sfx('wrong');
+    }
+  }
+
+  async function removePackById(id) {
+    const record = (state.records || []).find(function (item) {
+      return item.id === id;
+    });
+    const name = record ? record.name || record.id : id;
+    if (!window.confirm('Rimuovere il pacchetto «' + name + '»? Potrai reinstallarlo dal catalogo se è un pacchetto ufficiale (i quiz importati da file andranno persi).')) {
+      return;
+    }
+    try {
+      await Storage.removePack(id);
+      await loadData();
+      toast('Pacchetto «' + name + '» rimosso: spazio liberato.', 'success');
+      if (state.role === 'host') {
+        stopHostAudio('');
+      }
+      if (state.offlineOpen) {
+        await renderOfflinePanel();
+      }
+    } catch (error) {
+      toast('Rimozione non riuscita: ' + (error && error.message ? error.message : String(error)), 'error');
+    }
+  }
+
+  async function checkUpdates() {
+    const button = $('#btn-check-updates');
+    const message = $('#offline-msg');
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Controllo in corso…';
+    }
+    if (message) {
+      message.textContent = 'Controllo del catalogo e del Motore…';
+    }
+    try {
+      const report = await Storage.checkForUpdates();
+      state.catalog = report.catalog;
+      state.updateReport = report;
+      state.records = await Storage.getPackRecords();
+      const updates = (report.catalog.packs || []).filter(function (entry) {
+        const status = catalogPackStatus(entry);
+        return status.key === 'update' || status.key === 'missing';
+      });
+      const coreNeeds = report.core.updateAvailable || report.core.waiting;
+      if (message) {
+        message.textContent = coreNeeds
+          ? 'Motore: nuova versione v' + report.core.available + ' disponibile. ' + report.core.notes
+          : 'Motore aggiornato (v' + report.core.installed + '). ' +
+            (updates.length
+              ? updates.length + ' pacchetti da installare o aggiornare.'
+              : 'Tutti i pacchetti del catalogo sono già aggiornati.');
+      }
+      toast(coreNeeds || updates.length ? 'Ci sono aggiornamenti disponibili.' : 'Tutto aggiornato: nessuna novità.', 'success');
+      if (state.offlineOpen) {
+        await renderOfflinePanel();
+      }
+    } catch (error) {
+      if (message) {
+        message.textContent = 'Controllo non riuscito: ' + (error && error.message ? error.message : String(error));
+      }
+      toast('Impossibile controllare gli aggiornamenti: ' + (error && error.message ? error.message : String(error)), 'error');
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Controlla aggiornamenti';
+      }
+    }
+  }
+
+  async function applyCoreUpdateFromUi() {
+    const button = $('#btn-core-update');
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Aggiornamento in corso…';
+    }
+    try {
+      await Storage.applyCoreUpdate();
+      toast('Nuovo Motore attivato: la pagina si ricarica.', 'success');
+    } catch (error) {
+      toast('Aggiornamento del Motore non riuscito: ' + (error && error.message ? error.message : String(error)), 'error');
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Riprova aggiornamento Motore';
+      }
+    }
+  }
+
+  async function importLocalFromUi() {
+    const jsonInput = $('#import-json');
+    const audioInput = $('#import-audio');
+    const log = $('#import-log');
+    const button = $('#btn-import');
+    const jsonFile = jsonInput && jsonInput.files && jsonInput.files[0];
+    if (!jsonFile) {
+      if (log) {
+        log.textContent = 'Seleziona prima il file JSON del pacchetto.';
+      }
+      toast('Seleziona il file JSON del pacchetto da importare.', 'error');
+      return;
+    }
+    if (button) {
+      button.disabled = true;
+    }
+    if (log) {
+      log.textContent = 'Importazione in corso…';
+    }
+    try {
+      const record = await Storage.importLocalPack({
+        jsonFile: jsonFile,
+        audioFiles: audioInput && audioInput.files ? Array.from(audioInput.files) : [],
+        onProgress: function (info) {
+          if (log) {
+            log.textContent = (info && info.message) || 'Importazione…';
+          }
+        }
+      });
+      await loadData();
+      if (jsonInput) {
+        jsonInput.value = '';
+      }
+      if (audioInput) {
+        audioInput.value = '';
+      }
+      if (log) {
+        log.textContent = 'Importato: ' + (record.name || record.id) + ' v' + record.version + '.';
+      }
+      toast('Pacchetto locale importato: disponibile anche offline.', 'success');
+      sfx('correct');
+      if (state.offlineOpen) {
+        await renderOfflinePanel();
+      }
+    } catch (error) {
+      const text = error && error.message ? error.message : String(error);
+      if (log) {
+        log.textContent = 'Errore: ' + text;
+      }
+      toast('Importazione non riuscita: ' + text, 'error');
+      sfx('wrong');
+    } finally {
+      if (button) {
+        button.disabled = false;
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Modale Guida PDF
+   * ------------------------------------------------------------------------ */
+
+  function renderGuidePanel() {
+    if (!Guide) {
+      return;
+    }
+    const info = Guide.getState ? Guide.getState() : null;
+    const statusBox = $('#guide-status');
+    const statusText = $('#guide-status-text');
+    const coreEl = $('#guide-core');
+    const generatedEl = $('#guide-generated');
+    if (!info) {
+      return;
+    }
+    if (statusBox) {
+      statusBox.setAttribute('data-state', info.status || 'idle');
+    }
+    if (statusText) {
+      if (info.status === 'ready') {
+        statusText.textContent = 'Guida aggiornata e pronta';
+      } else if (info.status === 'building' || info.busy) {
+        statusText.textContent = 'Composizione della guida in corso…';
+      } else if (info.status === 'error') {
+        statusText.textContent = 'Errore nella generazione: ' + (info.error || 'sconosciuto');
+      } else {
+        statusText.textContent = 'Preparazione della guida…';
+      }
+    }
+    if (coreEl) {
+      coreEl.textContent = 'v' + (info.coreVersion || installedCoreVersion());
+    }
+    if (generatedEl) {
+      generatedEl.textContent = info.generatedAt ? formatDate(info.generatedAt) : '—';
+    }
+    ['completa', 'rapida'].forEach(function (variant) {
+      const meta = $('[data-guide-meta="' + variant + '"]');
+      const variantInfo = info.variants ? info.variants[variant] : null;
+      if (meta) {
+        if (variantInfo) {
+          meta.textContent = variantInfo.pages + ' pagine · ' + formatBytes(variantInfo.bytes) + ' · pronta per visione, download e stampa';
+        } else if (info.status === 'error') {
+          meta.textContent = 'Non disponibile: ' + (info.error || 'errore');
+        } else {
+          meta.textContent = 'In preparazione…';
+        }
+      }
+      $$('[data-guide-action][data-variant="' + variant + '"]').forEach(function (button) {
+        button.disabled = !variantInfo;
+      });
+    });
+    const regen = $('#btn-guide-regen');
+    if (regen) {
+      regen.disabled = Boolean(info.busy);
+      regen.textContent = info.busy ? 'Rigenerazione in corso…' : 'Rigenera ora';
+    }
+  }
+
+  function guideAction(action, variant) {
+    if (!Guide) {
+      return;
+    }
+    const info = Guide.getState ? Guide.getState() : null;
+    if (!info || !info.variants || !info.variants[variant]) {
+      toast('La guida è ancora in preparazione: riprova tra un istante.', 'error');
+      return;
+    }
+    if (action === 'open') {
+      const opened = Guide.open(variant);
+      toast(opened ? 'Guida aperta in una nuova scheda: puoi leggerla o stamparla dal lettore PDF.' : 'Il browser ha bloccato la nuova scheda: scarico il PDF.', 'success');
+    } else if (action === 'download') {
+      const name = Guide.download(variant);
+      if (name) {
+        toast('Download avviato: ' + name + '.', 'success');
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Eventi dell'interfaccia
+   * ------------------------------------------------------------------------ */
+
+  function bindUi() {
+    $('#brand-home').addEventListener('click', function () {
+      sfx('click');
+      showRole('home');
+    });
+
+    $('#btn-role-host').addEventListener('click', function () {
+      sfx('select');
+      showRole('host');
+    });
+    $('#btn-role-controller').addEventListener('click', function () {
+      sfx('select');
+      showRole('controller');
+    });
+    $('#btn-role-table').addEventListener('click', function () {
+      sfx('select');
+      showRole('table');
+    });
+
+    $('#host-btn-home').addEventListener('click', function () {
+      stopHostAudio('');
+      sfx('click');
+      showRole('home');
+    });
+    $('#ctrl-btn-home').addEventListener('click', function () {
+      sfx('click');
+      showRole('home');
+    });
+    $('#table-btn-home').addEventListener('click', function () {
+      sfx('click');
+      showRole('home');
+    });
+
+    $('#host-btn-guide').addEventListener('click', function () {
+      openModal('modal-guide');
+    });
+    $('#host-btn-offline').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+    $('#host-packs-manage').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+    $('#table-btn-guide').addEventListener('click', function () {
+      openModal('modal-guide');
+    });
+    $('#table-btn-offline').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+    $('#btn-home-guide').addEventListener('click', function () {
+      openModal('modal-guide');
+    });
+    $('#btn-home-offline').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+    $('#btn-guide-open').addEventListener('click', function () {
+      openModal('modal-guide');
+    });
+    $('#btn-offline-open').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+
+    $('#modal-guide').addEventListener('click', function (event) {
+      if (event.target && event.target.getAttribute && event.target.getAttribute('data-close') === 'guide') {
+        closeModal('modal-guide');
+      }
+    });
+    $('#modal-offline').addEventListener('click', function (event) {
+      if (event.target && event.target.getAttribute && event.target.getAttribute('data-close') === 'offline') {
+        closeModal('modal-offline');
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        if (state.offlineOpen) {
+          closeModal('modal-offline');
+        } else if (state.guideOpen) {
+          closeModal('modal-guide');
+        }
+      }
+    });
+
+    /* Pulsanti della guida */
+    $$('[data-guide-action]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        guideAction(button.getAttribute('data-guide-action'), button.getAttribute('data-variant'));
+      });
+    });
+    $('#btn-guide-regen').addEventListener('click', function () {
+      if (Guide) {
+        sfx('click');
+        Guide.ensureFresh({ force: true }).then(function () {
+          renderGuidePanel();
+          toast('Guida rigenerata con i dati attuali.', 'success');
+        });
+      }
+    });
+
+    /* Pulsanti audio in alto */
+    $('#pill-audio').addEventListener('click', async function () {
+      if (!Audio) {
+        return;
+      }
+      const audioState = Audio.getState();
+      if (!audioState.unlocked) {
+        const ok = await Audio.unlock();
+        toast(ok ? 'Audio attivato.' : 'Questo browser non consente l\'audio.', ok ? 'success' : 'error');
+      } else {
+        Audio.toggleMute();
+      }
+      renderAudioPill();
+    });
+
+    /* Gestione Offline */
+    $('#btn-check-updates').addEventListener('click', checkUpdates);
+    $('#btn-core-update').addEventListener('click', applyCoreUpdateFromUi);
+    $('#btn-import').addEventListener('click', importLocalFromUi);
+
+    const packsHost = $('#offline-packs');
+    packsHost.addEventListener('click', function (event) {
+      const button = event.target && event.target.closest ? event.target.closest('[data-pack-action]') : null;
+      if (!button) {
+        return;
+      }
+      const action = button.getAttribute('data-pack-action');
+      const id = button.getAttribute('data-pack-id');
+      if (action === 'install') {
+        installPackById(id);
+      } else if (action === 'remove') {
+        removePackById(id);
+      }
+    });
+
+    const hostPacks = $('#host-packs');
+    hostPacks.addEventListener('click', function (event) {
+      const button = event.target && event.target.closest ? event.target.closest('[data-host-action="open-offline"]') : null;
+      if (button) {
+        openModal('modal-offline');
+      }
+    });
+
+    $('#offline-volume').addEventListener('input', function (event) {
+      if (Audio) {
+        Audio.setVolume(Number(event.target.value) / 100);
+        renderAudioPill();
+      }
+    });
+    $('#offline-mute').addEventListener('click', async function () {
+      if (!Audio) {
+        return;
+      }
+      const audioState = Audio.getState();
+      if (!audioState.unlocked && !audioState.muted) {
+        await Audio.unlock();
+      }
+      Audio.toggleMute();
+      renderAudioPill();
+    });
+    $$('[data-sfx]').forEach(function (button) {
+      button.addEventListener('click', async function () {
+        if (!Audio) {
+          return;
+        }
+        await Audio.unlock();
+        Audio.playSfx(button.getAttribute('data-sfx'));
+        renderAudioPill();
+      });
+    });
+
+    /* Prova audio nella sala d'attesa */
+    $('#host-audio-play').addEventListener('click', playSelectedAudio);
+    $('#host-audio-stop').addEventListener('click', function () {
+      stopHostAudio('Riproduzione fermata.');
+    });
+
+    $('#pill-neura').addEventListener('click', toggleNeura);
+
+    /* Nuovi pulsanti di gioco (STEP 3) */
+    $('#btn-start-game').addEventListener('click', function () {
+      sfx('click');
+      startHostGame();
+    });
+    $('#btn-table-start').addEventListener('click', function () {
+      sfx('click');
+      startTableGame();
+    });
+    $('#ctrl-leave').addEventListener('click', function () {
+      sfx('click');
+      leaveClient();
+    });
+
+    /* Form del telecomando */
+    const joinForm = $('#form-join');
+    joinForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const code = ($('#join-code').value || '').trim().toUpperCase();
+      const name = ($('#join-name').value || '').trim();
+      sfx('click');
+      if (!name) {
+        toast('Scrivi il tuo nome o quello della squadra.', 'error');
+        $('#join-name').focus();
+        return;
+      }
+      if (!/^[A-Z0-9]{4}$/.test(code)) {
+        toast('Il codice stanza ha 4 caratteri (lettere e numeri), per esempio ABCD.', 'error');
+        $('#join-code').focus();
+        return;
+      }
+      joinFromForm(code, name);
+    });
+    $('#join-code').addEventListener('input', function (event) {
+      event.target.value = String(event.target.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   *  NEURA — conduttrice virtuale opzionale (spenta di default)
+   * ------------------------------------------------------------------------ */
+
+  function renderNeuraPill() {
+    const pill = $('#pill-neura');
+    const text = $('#pill-neura-text');
+    if (!pill || !text || !Neura) {
+      return;
+    }
+    const info = Neura.getState();
+    text.textContent = info.enabled ? 'Neura: attiva' : 'Neura: spenta';
+    pill.classList.toggle('pill--on', info.enabled);
+    pill.classList.toggle('pill--muted', !info.enabled);
+    pill.setAttribute('aria-pressed', info.enabled ? 'true' : 'false');
+    pill.title = info.enabled
+      ? 'Neura è attiva: tocca per spegnerla'
+      : 'Neura è spenta: tocca per attivare la conduttrice virtuale (funziona offline)';
+  }
+
+  function currentNeuraState() {
+    if (state.hostSession) {
+      return state.hostSession.getPublicState();
+    }
+    if (state.tableSession) {
+      return state.tableSession.getPublicState();
+    }
+    if (state.clientState) {
+      return state.clientState;
+    }
+    return lobbyPublicState();
+  }
+
+  function hideNeuraBars() {
+    $$('[data-neura]').forEach(function (bar) {
+      bar.hidden = true;
+    });
+  }
+
+  function updateNeura(gameState) {
+    if (!Neura) {
+      hideNeuraBars();
+      return;
+    }
+    if (!Neura.isEnabled()) {
+      hideNeuraBars();
+      return;
+    }
+    const bars = $$('[data-neura]');
+    if (!bars.length) {
+      return;
+    }
+    const line = Neura.lineFor(gameState || currentNeuraState());
+    if (line) {
+      bars.forEach(function (bar) {
+        bar.hidden = false;
+        const target = $('[data-neura-text]', bar);
+        if (target) {
+          target.textContent = line.text;
+        }
+      });
+      Neura.say(line);
+    } else {
+      bars.forEach(function (bar) {
+        bar.hidden = false;
+      });
+    }
+  }
+
+  function toggleNeura() {
+    if (!Neura) {
+      return;
+    }
+    const info = Neura.toggle();
+    if (Audio) {
+      try {
+        Audio.unlock();
+      } catch (error) {
+        /* ignora */
+      }
+    }
+    if (info.enabled) {
+      Neura.reset();
+      updateNeura();
+      toast('Neura è la vostra conduttrice virtuale: legge le battute e, se il browser lo permette, le pronuncia. Tutto offline.', 'success');
+    } else {
+      Neura.stopSpeaking();
+      hideNeuraBars();
+      toast('Neura spenta: il gioco continua come prima.', 'success');
+    }
+    renderNeuraPill();
+    sfx('nav');
+  }
+
+  /* --------------------------------------------------------------------------
+   *  STEP 3 — Regia TV: stanza, ingresso giocatori, partita
+   * ------------------------------------------------------------------------ */
+
+  function packsForGame() {
+    return (state.records || [])
+      .map(function (record) {
+        return record.data;
+      })
+      .filter(function (pack) {
+        return pack && pack.fasi && Object.keys(pack.fasi).length > 0;
+      });
+  }
+
+  function lobbyPublicState() {
+    return {
+      phase: 'lobby',
+      phaseTitle: "Sala d'attesa",
+      phaseIndex: 0,
+      totalPhases: 0,
+      phases: [],
+      players: state.hostPlayers.map(function (p) {
+        return { id: p.playerId, name: p.name, score: 0 };
+      }),
+      turnPlayerId: null,
+      round: null,
+      event: null,
+      log: [],
+      timeline: [],
+      finished: false
+    };
+  }
+
+  function renderHostLobby() {
+    const net = state.hostNet;
+    const roomEl = $('#host-room-code');
+    if (roomEl) {
+      roomEl.textContent = net ? net.room : '····';
+    }
+    const netEl = $('#host-net-status');
+    if (netEl) {
+      if (!net) {
+        netEl.textContent = 'Rete non disponibile';
+      } else {
+        const st = state.hostNetStatus || (net.status ? net.status() : null) || {};
+        netEl.textContent = st.online
+          ? 'Rete: online + locale'
+          : st.local
+            ? 'Rete: solo locale (niente internet: telefoni reali non collegabili)'
+            : 'Rete: in attesa';
+      }
+    }
+    const badge = $('#host-room-badge');
+    if (badge) {
+      if (state.hostSession) {
+        badge.textContent = 'Partita in corso';
+      } else {
+        badge.textContent = state.hostPlayers.length ? 'In attesa di iniziare' : 'In attesa di giocatori';
+      }
+    }
+    const count = $('#host-players-count');
+    if (count) {
+      count.textContent = String(state.hostPlayers.length);
+    }
+    const list = $('#host-players');
+    if (list) {
+      list.innerHTML = state.hostPlayers.length
+        ? state.hostPlayers
+            .map(function (p) {
+              return '<li><span>' + escapeHtml(p.name) + '</span><span class="badge badge--green">collegato</span></li>';
+            })
+            .join('')
+        : '<li class="empty">Nessun giocatore ancora. I telefoni entrano con il codice qui a fianco.</li>';
+    }
+    const startBtn = $('#btn-start-game');
+    const hint = $('#host-start-hint');
+    const packs = packsForGame();
+    if (startBtn) {
+      startBtn.disabled = Boolean(state.hostSession) || !state.hostPlayers.length || !packs.length;
+      startBtn.textContent = state.hostSession ? 'Partita in corso' : 'Inizia la partita';
+    }
+    if (hint) {
+      if (!packs.length) {
+        hint.textContent = 'Nessun pacchetto quiz installato: apri Gestione Offline e scarica almeno il Pacchetto Base.';
+      } else if (!state.hostPlayers.length) {
+        hint.textContent = 'Serve almeno un giocatore collegato. In alternativa scegli la modalità Tavolo unico dalla Home.';
+      } else {
+        hint.textContent = packs.length + ' pacchetti pronti · ' + state.hostPlayers.length + ' giocator' + (state.hostPlayers.length === 1 ? 'e' : 'i') + ' · 5 fasi in gioco.';
+      }
+    }
+    if (!state.hostSession && state.role === 'host') {
+      updateNeura();
+    }
+  }
+
+  function broadcastHostLobby() {
+    if (!state.hostNet) {
+      return;
+    }
+    state.hostNet.broadcast(function (clientId) {
+      const entry = state.hostPlayers.find(function (p) {
+        return p.clientId === clientId;
+      });
+      if (!entry) {
+        return null;
+      }
+      if (state.hostSession) {
+        return {
+          public: state.hostSession.getPublicState(),
+          private: state.hostSession.getPrivateState(entry.playerId)
+        };
+      }
+      return { public: lobbyPublicState(), private: { playerId: entry.playerId } };
+    });
+  }
+
+  function ensureHostLobby() {
+    if (!Net) {
+      renderHostLobby();
+      return;
+    }
+    if (!state.hostNet) {
+      const room = Net.makeRoomCode();
+      state.hostPlayers = [];
+      state.hostCounters = { playerSeq: 0 };
+      try {
+        state.hostNet = Net.createHost({
+          room: room,
+          onJoin: handleHostJoin,
+          onAction: handleHostAction,
+          onLeave: handleHostLeave,
+          onStatus: function (status) {
+            state.hostNetStatus = status;
+            renderHostLobby();
+          }
+        });
+        state.hostNetStatus = state.hostNet.status ? state.hostNet.status() : null;
+      } catch (error) {
+        state.hostNet = null;
+      }
+    }
+    renderHostLobby();
+    broadcastHostLobby();
+  }
+
+  function handleHostJoin(info) {
+    if (!state.hostNet) {
+      return { ok: false, error: 'Stanza non attiva.' };
+    }
+    const existing = state.hostPlayers.find(function (p) {
+      return p.clientId === info.clientId;
+    });
+    if (existing) {
+      return {
+        ok: true,
+        playerId: existing.playerId,
+        name: existing.name,
+        room: state.hostNet.room,
+        players: state.hostPlayers.map(function (p) {
+          return { id: p.playerId, name: p.name };
+        })
+      };
+    }
+    if (state.hostPlayers.length >= 8) {
+      return { ok: false, error: 'La stanza è piena (massimo 8 giocatori).' };
+    }
+    const name = String(info.name || '').trim().slice(0, 16) || 'Giocatore ' + (state.hostCounters.playerSeq + 1);
+    const entry = { clientId: info.clientId, playerId: '', name: name };
+    if (state.hostSession) {
+      const added = state.hostSession.game.addLatePlayer(name);
+      entry.playerId = added.id;
+    } else {
+      state.hostCounters.playerSeq++;
+      entry.playerId = 'p' + state.hostCounters.playerSeq;
+    }
+    state.hostPlayers.push(entry);
+    renderHostLobby();
+    setTimeout(function () {
+      broadcastHostLobby();
+    }, 40);
+    return {
+      ok: true,
+      playerId: entry.playerId,
+      name: entry.name,
+      room: state.hostNet.room,
+      players: state.hostPlayers.map(function (p) {
+        return { id: p.playerId, name: p.name };
+      })
+    };
+  }
+
+  function handleHostAction(info) {
+    const entry = state.hostPlayers.find(function (p) {
+      return p.clientId === info.clientId;
+    });
+    if (!entry || !state.hostSession) {
+      return;
+    }
+    const result = state.hostSession.submit(entry.playerId, info.action);
+    if (result && !result.ok && state.hostNet) {
+      state.hostNet.send(info.clientId, 'feedback', { error: result.error || 'Mossa non valida.' });
+    }
+    broadcastHostLobby();
+  }
+
+  function handleHostLeave(info) {
+    if (!state.hostSession) {
+      state.hostPlayers = state.hostPlayers.filter(function (p) {
+        return p.clientId !== info.clientId;
+      });
+    }
+    renderHostLobby();
+    broadcastHostLobby();
+  }
+
+  function startHostGame() {
+    if (state.hostSession) {
+      return;
+    }
+    if (!Game || !GameUi) {
+      toast('Motore di gioco non disponibile.', 'error');
+      return;
+    }
+    const packs = packsForGame();
+    if (!packs.length) {
+      toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
+      openModal('modal-offline');
+      return;
+    }
+    if (!state.hostPlayers.length) {
+      toast('Serve almeno un giocatore collegato alla stanza.', 'error');
+      return;
+    }
+    stopHostAudio('');
+    let game;
+    try {
+      game = Game.createGame({
+        players: state.hostPlayers.map(function (p) {
+          return { id: p.playerId, name: p.name };
+        }),
+        packs: packs,
+        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff }
+      });
+    } catch (error) {
+      toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
+      return;
+    }
+    state.hostSession = GameUi.createSession({
+      mode: 'host',
+      game: game,
+      stageEl: $('#game-stage'),
+      storage: Storage,
+      onToast: toast,
+      onState: function (st) {
+        broadcastHostLobby();
+        updateNeura(st);
+      },
+      onEnded: function (publicState, reason) {
+        if (!reason) {
+          return;
+        }
+        if (reason === 'restart') {
+          state.hostSession = null;
+          startHostGame();
+        } else {
+          closeHostSession();
+          showRole('home');
+        }
+      }
+    });
+    $('#host-lobby').hidden = true;
+    $('#host-game').hidden = false;
+    renderHostLobby();
+    broadcastHostLobby();
+  }
+
+  function closeHostSession() {
+    if (state.hostSession) {
+      try {
+        state.hostSession.destroy();
+      } catch (error) {
+        /* ignora */
+      }
+      state.hostSession = null;
+    }
+    const lobby = $('#host-lobby');
+    const gameEl = $('#host-game');
+    if (lobby) {
+      lobby.hidden = false;
+    }
+    if (gameEl) {
+      gameEl.hidden = true;
+    }
+  }
+
+  function closeHost() {
+    closeHostSession();
+    if (state.hostNet) {
+      try {
+        state.hostNet.close();
+      } catch (error) {
+        /* ignora */
+      }
+      state.hostNet = null;
+    }
+    state.hostPlayers = [];
+    state.hostNetStatus = null;
+    renderHostLobby();
+  }
+
+  /* --------------------------------------------------------------------------
+   *  STEP 3 — Telecomando (telefono)
+   * ------------------------------------------------------------------------ */
+
+  function resetClientView() {
+    state.clientState = null;
+    state.clientPrivate = null;
+    state.clientKey = null;
+    const lobby = $('#controller-lobby');
+    const gameEl = $('#controller-game');
+    const leaveBtn = $('#ctrl-leave');
+    if (lobby) {
+      lobby.hidden = false;
+    }
+    if (gameEl) {
+      gameEl.hidden = true;
+    }
+    if (leaveBtn) {
+      leaveBtn.hidden = true;
+    }
+    const stage = $('#ctrl-stage');
+    if (stage) {
+      stage.innerHTML = '';
+    }
+  }
+
+  function renderClientState(data) {
+    if (!state.client || !data || !data.public) {
+      return;
+    }
+    const key = JSON.stringify(data.public, function (k, v) {
+      return k === 'remaining' || k === 'finalRemaining' ? 0 : v;
+    }) + '|' + JSON.stringify(data.private || {});
+    if (key === state.clientKey) {
+      return;
+    }
+    state.clientKey = key;
+    state.clientState = data.public;
+    state.clientPrivate = data.private || {};
+    const stage = $('#ctrl-stage');
+    if (stage && GameUi) {
+      stage.innerHTML = GameUi.renderControls(data.public, state.client.playerId, data.private || {});
+    }
+  }
+
+  async function joinFromForm(code, name) {
+    if (!Net) {
+      toast('Modulo di rete non disponibile.', 'error');
+      return;
+    }
+    if (state.client) {
+      try {
+        state.client.leave();
+      } catch (error) {
+        /* ignora */
+      }
+      state.client = null;
+    }
+    const button = $('#btn-join');
+    const status = $('#ctrl-conn-status');
+    const showConnected = function (roomCode, transport) {
+      if (status) {
+        status.textContent = 'Collegato alla TV · stanza ' + roomCode + ' · ' + (transport === 'online' ? 'rete online' : 'stessa rete locale');
+      }
+    };
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Collegamento in corso…';
+    }
+    try {
+      const client = await Net.joinRoom({
+        room: code,
+        name: name,
+        onState: renderClientState,
+        onFeedback: function (data) {
+          if (data && data.error) {
+            toast(data.error, 'error');
+            sfx('wrong');
+          }
+        },
+        onStatus: function (statusInfo) {
+          if (statusInfo && statusInfo.connected) {
+            showConnected(code, statusInfo.transport);
+          }
+        },
+        onClose: function (reason) {
+          toast(reason || 'Collegamento con la TV interrotto.', 'error');
+          state.client = null;
+          resetClientView();
+        }
+      });
+      state.client = client;
+      state.clientKey = null;
+      const lobby = $('#controller-lobby');
+      const gameEl = $('#controller-game');
+      const leaveBtn = $('#ctrl-leave');
+      if (lobby) {
+        lobby.hidden = true;
+      }
+      if (gameEl) {
+        gameEl.hidden = false;
+      }
+      if (leaveBtn) {
+        leaveBtn.hidden = false;
+      }
+      showConnected(code, client.transport);
+      const stage = $('#ctrl-stage');
+      if (stage && GameUi) {
+        stage.innerHTML = GameUi.renderControls(
+          {
+            phase: 'lobby',
+            phaseTitle: "Sala d'attesa",
+            players: [{ id: client.playerId, name: name, score: 0 }],
+            turnPlayerId: null,
+            round: null
+          },
+          client.playerId,
+          { playerId: client.playerId }
+        );
+      }
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('role', 'controller');
+        url.searchParams.set('room', code);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (error) {
+        /* ignora */
+      }
+      toast('Collegato alla stanza ' + code + '! Attendi che la TV inizi la partita.', 'success');
+    } catch (error) {
+      toast(error && error.message ? error.message : 'Collegamento non riuscito.', 'error');
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Collegati alla TV';
+      }
+    }
+  }
+
+  function leaveClient() {
+    if (state.client) {
+      try {
+        state.client.leave();
+      } catch (error) {
+        /* ignora */
+      }
+      state.client = null;
+    }
+    resetClientView();
+    toast('Sei uscito dalla stanza.', 'success');
+  }
+
+  /* --------------------------------------------------------------------------
+   *  STEP 3 — Tavolo unico
+   * ------------------------------------------------------------------------ */
+
+  function prepareTableLobby() {
+    const hint = $('#table-hint');
+    const button = $('#btn-table-start');
+    const packs = packsForGame();
+    if (hint) {
+      hint.textContent = packs.length
+        ? packs.length + ' pacchetti pronti: ' + packs.map(function (p) { return p.name || p.id; }).join(', ') + '.'
+        : 'Nessun pacchetto installato: apri Gestione Offline e scarica almeno il Pacchetto Base.';
+    }
+    if (button) {
+      button.disabled = !packs.length;
+    }
+    const lobby = $('#table-lobby');
+    const gameEl = $('#table-game');
+    if (lobby) {
+      lobby.hidden = false;
+    }
+    if (gameEl) {
+      gameEl.hidden = true;
+    }
+  }
+
+  function startTableGame() {
+    if (!Game || !GameUi) {
+      toast('Motore di gioco non disponibile.', 'error');
+      return;
+    }
+    const packs = packsForGame();
+    if (!packs.length) {
+      toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
+      openModal('modal-offline');
+      return;
+    }
+    if (state.tableSession) {
+      try {
+        state.tableSession.destroy();
+      } catch (error) {
+        /* ignora */
+      }
+      state.tableSession = null;
+    }
+    stopHostAudio('');
+    const n1 = (($('#table-p1') && $('#table-p1').value) || '').trim() || 'Squadra 1';
+    const n2 = (($('#table-p2') && $('#table-p2').value) || '').trim() || 'Squadra 2';
+    let game;
+    try {
+      game = Game.createGame({
+        players: [{ id: 'p1', name: n1 }, { id: 'p2', name: n2 }],
+        packs: packs,
+        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff }
+      });
+    } catch (error) {
+      toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
+      return;
+    }
+    state.tableSession = GameUi.createSession({
+      mode: 'table',
+      game: game,
+      stageEl: $('#table-stage'),
+      controlsEl: $('#table-controls'),
+      storage: Storage,
+      onToast: toast,
+      onState: function (st) {
+        updateNeura(st);
+      },
+      onEnded: function (publicState, reason) {
+        if (reason === 'restart') {
+          state.tableSession = null;
+          startTableGame();
+        } else if (reason === 'exit') {
+          closeTable();
+          prepareTableLobby();
+        }
+      }
+    });
+    const lobby = $('#table-lobby');
+    const gameEl = $('#table-game');
+    if (lobby) {
+      lobby.hidden = true;
+    }
+    if (gameEl) {
+      gameEl.hidden = false;
+    }
+  }
+
+  function closeTable() {
+    if (state.tableSession) {
+      try {
+        state.tableSession.destroy();
+      } catch (error) {
+        /* ignora */
+      }
+      state.tableSession = null;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Avvio
+   * ------------------------------------------------------------------------ */
+
+  async function boot() {
+    setupInstallPrompt();
+    bindUi();
+    if (GameUi) {
+      GameUi.bindTvActions($('#game-stage'), function (action) {
+        if (state.hostSession) {
+          state.hostSession.tvAction(action);
+        }
+      });
+      GameUi.bindControls($('#ctrl-stage'), function (playerId, action) {
+        if (state.client) {
+          state.client.send(action);
+        }
+      });
+      GameUi.bindControls($('#table-controls'), function (playerId, action) {
+        if (state.tableSession) {
+          state.tableSession.submit(playerId, action);
+        }
+      });
+      GameUi.bindTvActions($('#table-stage'), function (action) {
+        if (state.tableSession) {
+          state.tableSession.tvAction(action);
+        }
+      });
+    }
+    try {
+      const roomParam = new URLSearchParams(window.location.search).get('room');
+      const codeInput = $('#join-code');
+      if (roomParam && codeInput) {
+        codeInput.value = roomParam.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      }
+    } catch (error) {
+      /* ignora */
+    }
+
+    if (Audio) {
+      Audio.init();
+    }
+    if (Neura) {
+      Neura.init();
+    }
+    renderNeuraPill();
+    renderOnlinePill();
+    renderAudioPill();
+    renderVersions();
+
+    try {
+      await Storage.init();
+    } catch (error) {
+      /* il gioco resta utilizzabile anche senza Service Worker */
+    }
+
+    await loadData();
+
+    document.addEventListener('catena:packs-changed', function (event) {
+      const id = event.detail && event.detail.id;
+      if (id && state.installing[id]) {
+        return;
+      }
+      loadData().then(function () {
+        if (state.offlineOpen || state.guideOpen) {
+          renderGuidePanel();
+        }
+      });
+    });
+    document.addEventListener('catena:network-changed', function (event) {
+      renderOnlinePill();
+      if (event.detail && event.detail.online) {
+        loadData();
+      }
+    });
+    document.addEventListener('catena:audio-changed', function () {
+      renderAudioPill();
+    });
+    document.addEventListener('catena:sw-state', function () {
+      if (state.offlineOpen) {
+        renderOfflinePanel();
+      }
+    });
+    document.addEventListener('catena:guide-changed', function () {
+      renderGuidePanel();
+    });
+    document.addEventListener('catena:neura-changed', function () {
+      renderNeuraPill();
+      updateNeura();
+    });
+    window.addEventListener('popstate', function () {
+      const role = roleFromUrl();
+      if (role !== state.role) {
+        showRole(role);
+      }
+    });
+
+    state.booted = true;
+    showRole(roleFromUrl());
+
+    /* Guida PDF: generazione all'avvio (poi si aggiorna da sola sugli eventi) */
+    if (Guide) {
+      renderGuidePanel();
+      Guide.ensureFresh({}).then(function () {
+        renderGuidePanel();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* API minimale per debug e per lo STEP 3 */
+  window.CatenaApp = {
+    showRole: showRole,
+    toast: toast,
+    openModal: openModal,
+    closeModal: closeModal,
+    refresh: loadData,
+    getState: function () {
+      return state;
+    }
+  };
+})();
