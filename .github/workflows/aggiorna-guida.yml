@@ -3,7 +3,7 @@ name: Aggiorna guide PDF
 # Rigenera docs/guida-catena-doro.pdf, docs/guida-rapida.pdf e docs/guida-meta.json
 # ogni volta che cambiano il Motore (sw.js, js/guide-pdf*.js), i quiz (data/**),
 # il logo della guida o lo script di generazione. Se i PDF cambiano, li committa
-# sul branch corrente e chiede a pages.yml di ripubblicare il sito, cosi la copia
+# sul branch corrente e chiede a pages.yml di ripubblicare il sito, così la copia
 # pubblica in docs/ resta sempre allineata a quella online.
 on:
   push:
