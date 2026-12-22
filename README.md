@@ -47,7 +47,7 @@ classificazione un capitolo intero con i riferimenti normativi.
 ## Alberatura del repository
 
 ```
-catena-doro/
+catena-doro-tv/
 ├── index.html                  # [STEP 2] Schermo HOST, controller, modali Guida e Offline
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
@@ -104,7 +104,7 @@ Il gioco è pubblicato dal robot `.github/workflows/pages.yml` su GitHub Pages
 all'indirizzo:
 
 ```
-https://danilodauria.github.io/catena-doro/
+https://danilodauria.github.io/catena-doro-tv/
 ```
 
 Ogni push sul branch `main` fa partire tutto da solo:
