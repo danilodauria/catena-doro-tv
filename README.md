@@ -167,7 +167,9 @@ Due modi per giocare sulla TV:
 - **Con i telefoni (TV · Conduttore):** nella sala d'attesa TV compare un
   codice QR. Inquadrandolo con la fotocamera del telefono si apre il Telecomando
   con il link `?role=controller&room=CODICE` e il codice già scritto: basta
-  inserire il nome e premere **Collegati alla TV**. In alternativa i telefoni
+  inserire il nome e premere **Collegati alla TV**. Sotto il QR compare anche
+  lo stesso link in forma testuale, con il pulsante **Copia link**: chi non può
+  inquadrare il QR lo copia o lo apre direttamente dallo smartphone. In alternativa i telefoni
   entrano con il codice a 4 lettere. Serve internet per l'abbinamento e un
   browser TV con WebRTC/WebSocket. Il QR è generato offline dalla libreria
   locale `js/lean-qr.js` (MIT, ~7 kB, nessuna dipendenza; licenza in

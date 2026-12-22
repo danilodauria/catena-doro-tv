@@ -1534,6 +1534,10 @@
       sfx('select');
       showRole('table');
     });
+    const hostCopyLink = $('#host-room-copy');
+    if (hostCopyLink) {
+      hostCopyLink.addEventListener('click', copyRoomLink);
+    }
     $('#host-net-alert-table').addEventListener('click', function () {
       stopHostAudio('');
       sfx('select');
@@ -1894,6 +1898,7 @@
   }
 
   let hostQrRoom = '';
+  let hostLinkUrl = '';
 
   /* Link per il telefono: apre il Telecomando con il codice stanza già scritto. */
   function controllerJoinUrl(room) {
@@ -1910,6 +1915,77 @@
     }
   }
 
+  /* Link testuale sotto il QR: si copia o si apre sul telefono senza fotocamera. */
+  function showRoomLink(url) {
+    const box = $('#host-room-link-box');
+    const link = $('#host-room-link');
+    const copyBtn = $('#host-room-copy');
+    if (!box || !link) {
+      return;
+    }
+    if (!url) {
+      box.hidden = true;
+      hostLinkUrl = '';
+      return;
+    }
+    if (link.getAttribute('href') !== url) {
+      link.setAttribute('href', url);
+    }
+    if (link.textContent !== url) {
+      link.textContent = url;
+    }
+    if (copyBtn) {
+      copyBtn.disabled = false;
+    }
+    box.hidden = false;
+    hostLinkUrl = url;
+  }
+
+  function legacyCopyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function copyRoomLink() {
+    const url = hostLinkUrl;
+    if (!url) {
+      return;
+    }
+    const done = function () {
+      toast('Link copiato: incollalo sul telefono.', 'success');
+    };
+    const fail = function () {
+      toast('Copia non riuscita: seleziona il link e copialo a mano.', 'error');
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(done, function () {
+        if (legacyCopyText(url)) {
+          done();
+        } else {
+          fail();
+        }
+      });
+      return;
+    }
+    if (legacyCopyText(url)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
   /* Codice QR nella sala d'attesa TV (libreria locale lean-qr, funziona offline). */
   function renderHostQr(room) {
     const box = $('#host-qr-box');
@@ -1921,8 +1997,10 @@
     if (!/^[A-Z0-9]{1,12}$/.test(code)) {
       box.hidden = true;
       hostQrRoom = '';
+      showRoomLink('');
       return;
     }
+    showRoomLink(controllerJoinUrl(code));
     if (code === hostQrRoom && canvas.width > 1) {
       box.hidden = false;
       return;

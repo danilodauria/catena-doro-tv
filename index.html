@@ -168,8 +168,13 @@
                 <canvas id="host-qr" width="33" height="33" role="img" aria-label="Codice QR per entrare in sala come telecomando"></canvas>
                 <p class="room-qr__text">Inquadra il QR con la fotocamera del telefono:<br>apre il <strong>Telecomando</strong> con il codice già scritto.</p>
               </div>
+              <div class="room-link" id="host-room-link-box" hidden>
+                <span class="room-link__label">Senza fotocamera? Apri questo link sul telefono (o copialo):</span>
+                <a class="room-link__url" id="host-room-link" href="#" target="_blank" rel="noopener">…</a>
+                <button class="btn btn--sm" id="host-room-copy" type="button">Copia link</button>
+              </div>
             </div>
-            <p class="panel__text" style="margin-bottom: 6px;">I giocatori inquadrano il QR qui sopra con la fotocamera del telefono (oppure aprono il gioco, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice): si apre il Telecomando con il codice già scritto. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono). Se giochi direttamente sulla TV senza telefoni, premi <strong>Gioca su questa TV</strong>: si apre il <strong>Tavolo unico</strong>, guidato dal telecomando con frecce e OK.</p>
+            <p class="panel__text" style="margin-bottom: 6px;">I giocatori inquadrano il QR qui sopra con la fotocamera del telefono oppure aprono (o copiano) il link mostrato accanto al QR: si apre il Telecomando con il codice già scritto. In alternativa aprono il gioco, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono). Se giochi direttamente sulla TV senza telefoni, premi <strong>Gioca su questa TV</strong>: si apre il <strong>Tavolo unico</strong>, guidato dal telecomando con frecce e OK.</p>
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
