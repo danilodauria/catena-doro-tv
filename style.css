@@ -2572,3 +2572,168 @@ input[type="range"] {
     font-size: 1.3rem;
   }
 }
+
+/* ===========================================================================
+ *  Schermata «Collegati» a tutto schermo (TV, sala d'attesa)
+ * ========================================================================= */
+
+.connect-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 48px);
+  overflow: auto;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(247, 215, 106, 0.16), transparent 60%),
+    linear-gradient(180deg, #0a1024 0%, #070b18 100%);
+}
+
+.connect-screen[hidden] {
+  display: none;
+}
+
+.connect-screen.is-open {
+  animation: screen-in 0.25s ease;
+}
+
+.connect-screen__inner {
+  width: min(1180px, 100%);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 1.6vw, 22px);
+}
+
+.connect-screen__title {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 10px 40px rgba(247, 215, 106, 0.28);
+}
+
+.connect-screen__lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--cream);
+}
+
+.connect-screen__lead strong,
+.connect-screen__label {
+  color: var(--gold);
+}
+
+.connect-screen__label {
+  display: block;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.connect-screen__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 40px);
+}
+
+.connect-screen__code strong {
+  display: block;
+  font-size: clamp(4rem, 14vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  color: var(--gold);
+  text-shadow: 0 10px 46px rgba(247, 215, 106, 0.32);
+}
+
+.connect-screen__qr {
+  padding: 14px;
+  border-radius: 22px;
+}
+
+.connect-screen__qr[hidden] {
+  display: none;
+}
+
+.connect-screen__qr canvas {
+  display: block;
+  width: clamp(180px, 24vw, 320px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.connect-screen__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 12px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: rgba(7, 11, 24, 0.6);
+  border: 1px solid rgba(247, 215, 106, 0.25);
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+}
+
+.connect-screen__link[hidden] {
+  display: none;
+}
+
+.connect-screen__players {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.connect-screen__count strong {
+  display: block;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.connect-screen__names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.connect-screen__names:empty {
+  display: none;
+}
+
+.connect-screen__names li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(247, 215, 106, 0.32);
+  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+}
+
+.connect-screen__hint {
+  margin: 0;
+  max-width: 64ch;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  color: var(--muted);
+}

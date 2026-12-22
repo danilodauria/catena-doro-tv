@@ -18,7 +18,7 @@
   'use strict';
 
   /* DEVE combaciare con CORE_VERSION in sw.js e core.version in data/catalog.json */
-  const CORE_VERSION = '1.7.1';
+  const CORE_VERSION = '1.8.0';
 
   const DB_NAME = 'catena-doro-db';
   const DB_VERSION = 1;

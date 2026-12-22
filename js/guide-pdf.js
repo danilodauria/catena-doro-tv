@@ -476,6 +476,13 @@
       'Se il browser non permette lo schermo acceso, sul telefono compare un avviso: evita il blocco automatico nelle impostazioni o tocca lo schermo ogni tanto.',
       'Quando arriva una nuova domanda del Giradischi d\'Oro (un nuovo brano, una linea del tempo o una scheda Riconosci) il telefono vibra, suona un breve avviso e mostra per qualche secondo il riquadro dorato «Nuova domanda!». Offerte, scelte e turni senza domanda non fanno vibrare il telefono.'
     ]);
+    doc.heading('3.7 Schermata «Collegati» a tutto schermo sulla TV', 2);
+    doc.bullets([
+      'Nella sala d\'attesa TV il pulsante "Schermata «Collegati» a tutto schermo" apre una schermata grande, pensata per chi sta arrivando in sala: il codice stanza in caratteri giganti, il codice QR e il link diretto per il Telecomando.',
+      'La schermata mostra anche il numero di giocatori collegati e i loro nomi. Il numero si aggiorna da solo ogni volta che un telefono entra o esce dalla stanza.',
+      'Per aprire lo schermo intero del browser la schermata usa il pulsante premuto (serve un tocco o OK del telecomando). Se il browser non permette lo schermo intero, la schermata copre comunque tutta la pagina.',
+      'Per chiudere la schermata premi Esc o Indietro sul telecomando, oppure il pulsante "Chiudi". La schermata si chiude da sola quando inizia la partita o quando cambi ruolo.'
+    ]);
   }
 
   function sectionRuota(ctx) {
@@ -938,8 +945,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.7.1" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.7.1.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.8.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.8.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -949,9 +956,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.7.1" e Gestione Offline con Motore 1.7.1 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.8.0" e Gestione Offline con Motore 1.8.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.7.1 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.8.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1039,7 +1046,8 @@
       'Tastiera enigmistica: 21 consonanti e 5 vocali per la Ruota; campo di testo per la soluzione, la Parola Finale e i nomi.',
       'Schermata segreta: parola da suggerire o da indovinare visibile solo sul tuo telefono, nascosta sulla TV.',
       'Schermo sempre acceso (Screen Wake Lock): il telefono non si blocca mentre aspetti la domanda. Se il browser non lo permette compare un avviso.',
-      'Segnale di nuova domanda: quando arriva una nuova domanda del Giradischi d\'Oro il telefono vibra, suona un breve avviso e mostra il riquadro «Nuova domanda!». Offerte, scelte e turni senza domanda non vibrano.'
+      'Segnale di nuova domanda: quando arriva una nuova domanda del Giradischi d\'Oro il telefono vibra, suona un breve avviso e mostra il riquadro «Nuova domanda!». Offerte, scelte e turni senza domanda non vibrano.',
+      'Schermata «Collegati» sulla TV: in sala d\'attesa un pulsante apre a tutto schermo codice stanza, QR, link e numero di giocatori collegati. Esc o Indietro per chiudere; si chiude da sola quando parte la partita.'
     ]);
     doc.heading('4. Classificazione per eta e sicurezza', 2);
     const badgeSize = kit.drawAgeBadge(doc, doc.margin.left, doc.y + 2, 58);
@@ -1070,7 +1078,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.7.1';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.8.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1415,7 +1423,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.7.1') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.8.0') + '.pdf';
   }
 
   function openGuide(variant) {

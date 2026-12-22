@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.7.1 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.8.0 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,7 +18,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.7.1).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.8.0).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
 > fase e quello musicale `musica.json` con 10 sfide),
@@ -52,7 +52,7 @@ catena-doro-tv/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.7.1)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.8.0)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -138,9 +138,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.7.1» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.7.1». |
+| Versione | Il footer mostra «Motore v1.8.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.8.0». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.7.1` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.8.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -169,7 +169,11 @@ Due modi per giocare sulla TV:
   con il link `?role=controller&room=CODICE` e il codice già scritto: basta
   inserire il nome e premere **Collegati alla TV**. Sotto il QR compare anche
   lo stesso link in forma testuale, con il pulsante **Copia link**: chi non può
-  inquadrare il QR lo copia o lo apre direttamente dallo smartphone. In alternativa i telefoni
+  inquadrare il QR lo copia o lo apre direttamente dallo smartphone. Il pulsante
+  **Schermata «Collegati» a tutto schermo** apre sulla TV una schermata grande con
+  il codice, il QR, il link e il numero (e i nomi) dei giocatori collegati,
+  aggiornati mentre i telefoni entrano; si chiude con Esc/Indietro o da sola
+  quando parte la partita. In alternativa i telefoni
   entrano con il codice a 4 lettere. Serve internet per l'abbinamento e un
   browser TV con WebRTC/WebSocket. Il QR è generato offline dalla libreria
   locale `js/lean-qr.js` (MIT, ~7 kB, nessuna dipendenza; licenza in
@@ -410,12 +414,12 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.7.1` (include la fase musicale con la pagina
+Versione attuale del Core: `1.8.0` (include la fase musicale con la pagina
 Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
 collegamento online verificato e la Modalità TV con telecomando, schermo intero
 e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.7.1` → `1.7.2`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.8.0` → `1.8.1`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

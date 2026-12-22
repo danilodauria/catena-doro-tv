@@ -58,6 +58,8 @@
     hostNetStatus: null,
     hostPlayers: [],
     hostCounters: { playerSeq: 0 },
+    connectOpen: false,
+    connectWasFullscreen: false,
     hostSession: null,
     client: null,
     clientState: null,
@@ -192,6 +194,9 @@
       active.classList.add('is-active');
     }
     updateUrlRole(role);
+    if (state.connectOpen && role !== 'host') {
+      closeConnectScreen({ noFocus: true });
+    }
     if (role !== 'controller' && state.client) {
       /* Uscendo dal ruolo telecomando si lascia la stanza (la TV rimuove il giocatore). */
       try {
@@ -335,7 +340,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.7.1';
+    return Storage.CORE_VERSION || '1.8.0';
   }
 
   function renderVersions() {
@@ -1333,6 +1338,11 @@
 
   /* Tasto Indietro del telecomando: chiude il pannello o torna alla Home. */
   function remoteBack() {
+    if (state.connectOpen) {
+      sfx('click');
+      closeConnectScreen();
+      return true;
+    }
     const dialog = openDialog();
     if (dialog) {
       closeModal(dialog.id);
@@ -1448,6 +1458,15 @@
       if (!direction) {
         return;
       }
+      if (state.connectOpen) {
+        /* Con la schermata «Collegati» aperta il focus resta sul suo pulsante. */
+        const closeBtn = $('#host-connect-close');
+        if (closeBtn) {
+          closeBtn.focus({ preventScroll: true });
+        }
+        event.preventDefault();
+        return;
+      }
       const moved = moveFocus(direction);
       if (moved) {
         event.preventDefault();
@@ -1538,6 +1557,36 @@
       sfx('select');
       showRole('table');
     });
+    const connectBtn = $('#host-btn-connect');
+    if (connectBtn) {
+      connectBtn.addEventListener('click', function () {
+        sfx('select');
+        openConnectScreen();
+      });
+    }
+    const connectClose = $('#host-connect-close');
+    if (connectClose) {
+      connectClose.addEventListener('click', function () {
+        sfx('click');
+        closeConnectScreen();
+      });
+    }
+    function onConnectFullscreenChange() {
+      if (!state.connectOpen) {
+        return;
+      }
+      if (!connectFullscreenElement()) {
+        if (state.connectWasFullscreen) {
+          /* Il giocatore e uscito dallo schermo intero (per esempio con Esc): chiude anche la schermata. */
+          state.connectWasFullscreen = false;
+          closeConnectScreen();
+        }
+      } else if (connectFullscreenElement() === $('#host-connect')) {
+        state.connectWasFullscreen = true;
+      }
+    }
+    document.addEventListener('fullscreenchange', onConnectFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', onConnectFullscreenChange);
     const hostCopyLink = $('#host-room-copy');
     if (hostCopyLink) {
       hostCopyLink.addEventListener('click', copyRoomLink);
@@ -1602,6 +1651,11 @@
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
+        if (state.connectOpen) {
+          event.preventDefault();
+          closeConnectScreen();
+          return;
+        }
         if (state.offlineOpen) {
           closeModal('modal-offline');
         } else if (state.guideOpen) {
@@ -2008,35 +2062,178 @@
   function renderHostQr(room) {
     const box = $('#host-qr-box');
     const canvas = $('#host-qr');
+    const connectBox = $('#host-connect-qr-box');
+    const connectCanvas = $('#host-connect-qr');
     if (!box || !canvas) {
       return;
     }
+    const hideConnectLink = function () {
+      const cBox = $('#host-connect-link-box');
+      if (cBox) {
+        cBox.hidden = true;
+      }
+    };
     const code = String(room || '').toUpperCase();
     if (!/^[A-Z0-9]{1,12}$/.test(code)) {
       box.hidden = true;
+      if (connectBox) {
+        connectBox.hidden = true;
+      }
       hostQrRoom = '';
       showRoomLink('');
+      hideConnectLink();
       return;
     }
-    showRoomLink(controllerJoinUrl(code));
+    const url = controllerJoinUrl(code);
+    showRoomLink(url);
+    const cLinkBox = $('#host-connect-link-box');
+    const cLink = $('#host-connect-link');
+    if (cLinkBox && cLink) {
+      if (cLink.getAttribute('href') !== url) {
+        cLink.setAttribute('href', url);
+      }
+      if (cLink.textContent !== url) {
+        cLink.textContent = url;
+      }
+      cLinkBox.hidden = false;
+    }
     if (code === hostQrRoom && canvas.width > 1) {
       box.hidden = false;
+      if (connectBox && connectCanvas && connectCanvas.width > 1) {
+        connectBox.hidden = false;
+      }
       return;
     }
     const LeanQR = window.LeanQR;
     if (!LeanQR || typeof LeanQR.generate !== 'function') {
       box.hidden = true;
+      if (connectBox) {
+        connectBox.hidden = true;
+      }
       return;
     }
     try {
-      const qr = LeanQR.generate(controllerJoinUrl(code), 'M');
+      const qr = LeanQR.generate(url, 'M');
       qr.toCanvas(canvas, { on: [0, 0, 0], off: [255, 255, 255], pad: 4 });
       canvas.setAttribute('aria-label', 'Codice QR per entrare in sala come telecomando, stanza ' + code);
       box.hidden = false;
+      if (connectBox && connectCanvas) {
+        qr.toCanvas(connectCanvas, { on: [0, 0, 0], off: [255, 255, 255], pad: 4 });
+        connectCanvas.setAttribute('aria-label', 'Codice QR per entrare in sala come telecomando, stanza ' + code);
+        connectBox.hidden = false;
+      }
       hostQrRoom = code;
     } catch (error) {
       box.hidden = true;
+      if (connectBox) {
+        connectBox.hidden = true;
+      }
       hostQrRoom = '';
+    }
+  }
+
+  /* Schermata «Collegati» a tutto schermo sulla TV: codice, QR e giocatori collegati. */
+  function renderHostConnect() {
+    const net = state.hostNet;
+    const codeEl = $('#host-connect-code');
+    if (codeEl) {
+      codeEl.textContent = net && net.room ? net.room : '····';
+    }
+    const players = state.hostPlayers || [];
+    const countEl = $('#host-connect-count');
+    if (countEl) {
+      countEl.textContent = String(players.length);
+    }
+    const names = $('#host-connect-names');
+    if (names) {
+      names.innerHTML = players
+        .map(function (p) {
+          return '<li>' + escapeHtml(p.name) + '</li>';
+        })
+        .join('');
+    }
+    const hint = $('#host-connect-hint');
+    if (hint) {
+      const n = players.length;
+      if (!n) {
+        hint.textContent = 'Nessun giocatore ancora. I telefoni entrano con il codice qui sopra.';
+      } else if (n === 1) {
+        hint.textContent = '1 giocatore collegato. Quando sono tutti pronti, chiudi questa schermata e premi «Inizia la partita» sulla TV.';
+      } else {
+        hint.textContent = n + ' giocatori collegati. Quando sono tutti pronti, chiudi questa schermata e premi «Inizia la partita» sulla TV.';
+      }
+    }
+  }
+
+  function connectFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function openConnectScreen() {
+    const el = $('#host-connect');
+    if (!el) {
+      return;
+    }
+    renderHostLobby();
+    el.hidden = false;
+    el.classList.add('is-open');
+    state.connectOpen = true;
+    state.connectWasFullscreen = false;
+    renderHostConnect();
+    const request = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (request) {
+      try {
+        const started = request.call(el);
+        if (started && typeof started.then === 'function') {
+          started.then(function () {
+            if (state.connectOpen && connectFullscreenElement() === el) {
+              state.connectWasFullscreen = true;
+            }
+          }, function () {
+            /* il browser non permette lo schermo intero: la schermata resta a tutto schermo nella pagina */
+          });
+        }
+      } catch (error) {
+        /* il browser non permette lo schermo intero: la schermata resta a tutto schermo nella pagina */
+      }
+    }
+    const close = $('#host-connect-close');
+    if (close) {
+      close.__pointerFocus = false;
+      close.focus({ preventScroll: true });
+    }
+  }
+
+  function closeConnectScreen(options) {
+    const opts = options || {};
+    const el = $('#host-connect');
+    if (!el || el.hidden) {
+      state.connectOpen = false;
+      return;
+    }
+    el.hidden = true;
+    el.classList.remove('is-open');
+    state.connectOpen = false;
+    state.connectWasFullscreen = false;
+    if (connectFullscreenElement() === el) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try {
+          const done = exit.call(document);
+          if (done && typeof done.catch === 'function') {
+            done.catch(function () {});
+          }
+        } catch (error) {
+          /* ignora */
+        }
+      }
+    }
+    if (!opts.noFocus && state.role === 'host') {
+      const btn = $('#host-btn-connect');
+      if (btn && isVisibleElement(btn)) {
+        btn.__pointerFocus = false;
+        btn.focus({ preventScroll: true });
+      }
     }
   }
 
@@ -2105,6 +2302,7 @@
             .join('')
         : '<li class="empty">Nessun giocatore ancora. I telefoni entrano con il codice qui a fianco.</li>';
     }
+    renderHostConnect();
     const startBtn = $('#btn-start-game');
     const hint = $('#host-start-hint');
     const packs = packsForGame();
@@ -2266,6 +2464,9 @@
       return;
     }
     stopHostAudio('');
+    if (state.connectOpen) {
+      closeConnectScreen({ noFocus: true });
+    }
     let game;
     try {
       game = Game.createGame({
@@ -2328,6 +2529,9 @@
   }
 
   function closeHost() {
+    if (state.connectOpen) {
+      closeConnectScreen({ noFocus: true });
+    }
     closeHostSession();
     if (state.hostNet) {
       try {
