@@ -426,6 +426,35 @@ a {
   color: var(--muted);
 }
 
+.net-alert {
+  margin: 12px 0 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 99, 99, 0.55);
+  background: rgba(255, 99, 99, 0.12);
+  color: #ffe3e3;
+}
+
+.net-alert[hidden] {
+  display: none;
+}
+
+.net-alert__title {
+  font-weight: 800;
+  color: #ffd0d0;
+  margin-bottom: 6px;
+}
+
+.net-alert__text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.net-alert .btn {
+  margin-top: 4px;
+}
+
 .fineprint {
   font-size: 0.84rem;
   color: var(--muted);

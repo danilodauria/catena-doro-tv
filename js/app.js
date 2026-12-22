@@ -330,7 +330,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.4.6';
+    return Storage.CORE_VERSION || '1.4.7';
   }
 
   function renderVersions() {
@@ -1314,6 +1314,11 @@
       sfx('select');
       showRole('table');
     });
+    $('#host-net-alert-table').addEventListener('click', function () {
+      stopHostAudio('');
+      sfx('select');
+      showRole('table');
+    });
     $('#ctrl-btn-home').addEventListener('click', function () {
       sfx('click');
       showRole('home');
@@ -1637,10 +1642,33 @@
     if (roomEl) {
       roomEl.textContent = net ? net.room : '····';
     }
+    const caps = Net && typeof Net.hostCapabilities === 'function' ? Net.hostCapabilities() : null;
+    /* Avviso chiaro se il browser TV non ha WebRTC o WebSocket: i telefoni non si possono collegare. */
+    const alertEl = $('#host-net-alert');
+    if (alertEl) {
+      const missing = caps && caps.missing ? caps.missing : [];
+      if (missing.length) {
+        alertEl.hidden = false;
+        const reasonEl = $('#host-net-alert-reason');
+        if (reasonEl) {
+          if (missing.length === 2) {
+            reasonEl.textContent = 'Questo browser non supporta WebRTC e WebSocket. I telefoni non possono collegarsi alla TV.';
+          } else if (missing[0] === 'webrtc') {
+            reasonEl.textContent = 'Questo browser non supporta WebRTC. La TV non può aprire il canale diretto con i telefoni.';
+          } else {
+            reasonEl.textContent = 'Questo browser non supporta WebSocket. La TV non può raggiungere il servizio di abbinamento per i telefoni.';
+          }
+        }
+      } else {
+        alertEl.hidden = true;
+      }
+    }
     const netEl = $('#host-net-status');
     if (netEl) {
       if (!net) {
         netEl.textContent = 'Rete non disponibile';
+      } else if (caps && !caps.online) {
+        netEl.textContent = 'Rete: solo locale (telefoni non collegabili)';
       } else {
         const st = state.hostNetStatus || (net.status ? net.status() : null) || {};
         netEl.textContent = st.online

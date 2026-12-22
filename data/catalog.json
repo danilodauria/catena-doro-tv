@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.4.6",
-    "releasedAt": "2026-12-21",
+    "version": "1.4.7",
+    "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Modalità TV: il gioco si usa direttamente sul televisore con il telecomando (frecce per spostare il riquadro dorato, OK per confermare, Indietro/Esc per tornare). Aggiunti il pulsante Schermo intero e il pulsante «Gioca su questa TV» per passare al Tavolo unico senza telefoni. PDF rigenerati."
+    "notes": "Avviso chiaro nella sala d'attesa della TV quando il browser non permette il collegamento diretto con i telefoni (WebRTC o WebSocket mancante): mostra il motivo e il pulsante «Gioca su questa TV (Tavolo unico)». PDF rigenerati."
   },
   "guides": {
     "completa": {

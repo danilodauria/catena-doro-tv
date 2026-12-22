@@ -72,6 +72,19 @@
     return typeof global.WebSocket === 'function';
   }
 
+  /** Capacità del browser per la stanza online: WebRTC (canale diretto) e WebSocket (abbinamento). */
+  function hostCapabilities() {
+    const webrtc = hasWebRTC();
+    const websocket = hasWebSocket();
+    return {
+      webrtc: webrtc,
+      websocket: websocket,
+      broadcast: hasBroadcastChannel(),
+      online: webrtc && websocket,
+      missing: [!webrtc ? 'webrtc' : null, !websocket ? 'websocket' : null].filter(Boolean)
+    };
+  }
+
   function peerIdFor(room, suffix) {
     return PEER_PREFIX + String(room).toLowerCase() + '-' + suffix;
   }
@@ -986,6 +999,8 @@
     createHost: createHost,
     joinRoom: joinRoom,
     hasBroadcastChannel: hasBroadcastChannel,
-    hasWebRTC: hasWebRTC
+    hasWebRTC: hasWebRTC,
+    hasWebSocket: hasWebSocket,
+    hostCapabilities: hostCapabilities
   };
 })(typeof window !== 'undefined' ? window : this);
