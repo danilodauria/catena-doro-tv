@@ -63,6 +63,10 @@
     clientState: null,
     clientPrivate: null,
     clientKey: null,
+    clientPromptKey: '',
+    clientAlertTimer: null,
+    wakeLock: null,
+    wakeLockWanted: false,
     tableSession: null,
     lastFocus: null
   };
@@ -331,7 +335,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.6.0';
+    return Storage.CORE_VERSION || '1.7.0';
   }
 
   function renderVersions() {
@@ -1714,6 +1718,20 @@
       sfx('click');
       leaveClient();
     });
+    /* Riprova lo schermo acceso se il browser lo aveva sospeso. */
+    const ctrlStage = $('#ctrl-stage');
+    if (ctrlStage) {
+      ctrlStage.addEventListener('pointerdown', function () {
+        if (state.client && state.wakeLockWanted) {
+          requestWakeLock();
+        }
+      });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && state.client && state.wakeLockWanted) {
+        requestWakeLock();
+      }
+    });
 
     /* Form del telecomando */
     const joinForm = $('#form-join');
@@ -2328,10 +2346,166 @@
    *  STEP 3 — Telecomando (telefono)
    * ------------------------------------------------------------------------ */
 
+  /* Schermo sempre acceso (Screen Wake Lock) e segnale di nuova domanda. */
+  function wakeSupported() {
+    return Boolean(navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+  }
+
+  function showWakeNote(message) {
+    const note = $('#ctrl-wake-note');
+    if (!note) {
+      return;
+    }
+    note.textContent = message || '';
+    note.hidden = !message;
+  }
+
+  function releaseWakeLock() {
+    state.wakeLockWanted = false;
+    const sentinel = state.wakeLock;
+    state.wakeLock = null;
+    if (sentinel && typeof sentinel.release === 'function') {
+      try {
+        const done = sentinel.release();
+        if (done && done.catch) {
+          done.catch(function () {});
+        }
+      } catch (error) {
+        /* ignora */
+      }
+    }
+  }
+
+  async function requestWakeLock() {
+    if (!state.client || !state.wakeLockWanted) {
+      return;
+    }
+    if (!wakeSupported()) {
+      showWakeNote('Questo browser non può tenere lo schermo acceso: evita il blocco schermo mentre giochi.');
+      return;
+    }
+    if (document.visibilityState && document.visibilityState !== 'visible') {
+      return;
+    }
+    if (state.wakeLock && !state.wakeLock.released) {
+      return;
+    }
+    try {
+      const sentinel = await navigator.wakeLock.request('screen');
+      if (!state.client || !state.wakeLockWanted) {
+        try {
+          const done = sentinel.release();
+          if (done && done.catch) {
+            done.catch(function () {});
+          }
+        } catch (error) {
+          /* ignora */
+        }
+        return;
+      }
+      state.wakeLock = sentinel;
+      showWakeNote('Schermo sempre acceso: puoi giocare senza bloccarlo.');
+      if (typeof sentinel.addEventListener === 'function') {
+        sentinel.addEventListener('release', function () {
+          if (state.wakeLock === sentinel) {
+            state.wakeLock = null;
+          }
+          if (state.wakeLockWanted && state.client && document.visibilityState === 'visible') {
+            requestWakeLock();
+          }
+        });
+      }
+    } catch (error) {
+      state.wakeLock = null;
+      showWakeNote('Non riesco a tenere lo schermo acceso: controlla che il telefono non si blocchi durante il gioco.');
+    }
+  }
+
+  function startWakeLock() {
+    state.wakeLockWanted = true;
+    if (!wakeSupported()) {
+      showWakeNote('Questo browser non può tenere lo schermo acceso: evita il blocco schermo mentre giochi.');
+      return;
+    }
+    requestWakeLock();
+  }
+
+  function clearClientAlert() {
+    if (state.clientAlertTimer) {
+      clearTimeout(state.clientAlertTimer);
+      state.clientAlertTimer = null;
+    }
+    const alert = $('#ctrl-alert');
+    if (alert) {
+      alert.hidden = true;
+      alert.classList.remove('is-on');
+    }
+    const stage = $('#ctrl-stage');
+    if (stage) {
+      stage.classList.remove('is-new');
+    }
+  }
+
+  function signalNewQuestion() {
+    const alert = $('#ctrl-alert');
+    if (alert) {
+      alert.hidden = false;
+      alert.classList.remove('is-on');
+      void alert.offsetWidth;
+      alert.classList.add('is-on');
+    }
+    const stage = $('#ctrl-stage');
+    if (stage) {
+      stage.classList.add('is-new');
+    }
+    if (state.clientAlertTimer) {
+      clearTimeout(state.clientAlertTimer);
+    }
+    state.clientAlertTimer = setTimeout(function () {
+      state.clientAlertTimer = null;
+      if (alert) {
+        alert.hidden = true;
+        alert.classList.remove('is-on');
+      }
+      if (stage) {
+        stage.classList.remove('is-new');
+      }
+    }, 2600);
+    if (typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate([70, 50, 70]);
+      } catch (error) {
+        /* ignora */
+      }
+    }
+    sfx('select');
+  }
+
+  function clientPromptKey(pub, hasAction) {
+    if (!hasAction) {
+      return '';
+    }
+    const round = pub.round || {};
+    return JSON.stringify([
+      pub.phase,
+      pub.phaseIndex,
+      pub.turnPlayerId || '',
+      round.stage || '',
+      round.qIndex === undefined ? '' : round.qIndex,
+      round.coppiaIndex === undefined ? '' : round.coppiaIndex,
+      round.stepIndex === undefined ? '' : round.stepIndex,
+      round.offerta ? 'offerta' : ''
+    ]);
+  }
+
   function resetClientView() {
+    releaseWakeLock();
+    clearClientAlert();
+    showWakeNote('');
     state.clientState = null;
     state.clientPrivate = null;
     state.clientKey = null;
+    state.clientPromptKey = '';
     const lobby = $('#controller-lobby');
     const gameEl = $('#controller-game');
     const leaveBtn = $('#ctrl-leave');
@@ -2366,6 +2540,12 @@
     const stage = $('#ctrl-stage');
     if (stage && GameUi) {
       stage.innerHTML = GameUi.renderControls(data.public, state.client.playerId, data.private || {});
+      const hasAction = Boolean(stage.querySelector('[data-act]'));
+      const promptKey = clientPromptKey(data.public, hasAction);
+      if (promptKey && promptKey !== state.clientPromptKey) {
+        signalNewQuestion();
+      }
+      state.clientPromptKey = promptKey;
     }
   }
 
@@ -2417,6 +2597,8 @@
       });
       state.client = client;
       state.clientKey = null;
+      state.clientPromptKey = '';
+      startWakeLock();
       const lobby = $('#controller-lobby');
       const gameEl = $('#controller-game');
       const leaveBtn = $('#ctrl-leave');

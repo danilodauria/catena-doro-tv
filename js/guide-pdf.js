@@ -470,6 +470,12 @@
       'Consiglio per il telecomando',
       'Per scrivere codice stanza, nome, nomi delle squadre, soluzione della Ruota e Parola Finale porta il riquadro dorato su un campo e premi OK: si apre la tastiera interna a grandi tasti, senza bisogno della tastiera del browser. Frecce per scegliere il tasto, OK per scrivere, Cancella e Pulisci per correggere, Fatto o Indietro/Esc per chiudere. Se colleghi una tastiera USB o un mouse, puoi anche scrivere direttamente nel campo. Per il resto bastano frecce e OK.'
     );
+    doc.heading('3.6 Schermo sempre acceso e segnale di nuova domanda', 2);
+    doc.bullets([
+      'Durante la partita il telefono chiede al browser di tenere lo schermo acceso (Screen Wake Lock). Così lo smartphone non si blocca mentre aspetti la domanda e non perdi il turno.',
+      'Se il browser non permette lo schermo acceso, sul telefono compare un avviso: evita il blocco automatico nelle impostazioni o tocca lo schermo ogni tanto.',
+      'Quando arriva un compito per te (una nuova domanda, il tuo turno o una scelta da fare) il telefono vibra, suona un breve avviso e mostra per qualche secondo il riquadro dorato «Nuova domanda!».'
+    ]);
   }
 
   function sectionRuota(ctx) {
@@ -875,7 +881,7 @@
       { title: 'Metti i dispositivi sulla stessa Wi-Fi', text: 'TV e telefono sulla stessa rete di casa (non una rete ospite) e con internet attivo in quel momento.' },
       { title: 'Apri la Regia TV', text: 'Scegli Regia TV: dopo 1-2 secondi il badge rete deve dire "Rete: online + locale". Trascrivi il codice di 4 lettere.' },
       { title: 'Collega il telefono', text: 'Sul telefono inquadra il codice QR mostrato sulla TV (apre il Telecomando con il codice già scritto): scrivi il nome e premi Collegati alla TV. Se non puoi inquadrare il QR, copia o scrivi sul telefono il link che compare sotto il QR: apre lo stesso Telecomando. In alternativa apri lo stesso indirizzo, scegli Smartphone - Telecomando e scrivi codice e nome.' },
-      { title: 'Controlla la scritta', text: 'Entro 1-2 secondi il telefono mostra "Collegato alla TV - rete online" e sulla TV compare il giocatore. Ripeti con un secondo telefono.' },
+      { title: 'Controlla la scritta', text: 'Entro 1-2 secondi il telefono mostra "Collegato alla TV - rete online" e sulla TV compare il giocatore. Sul telefono compare anche "Schermo sempre acceso: puoi giocare senza bloccarlo." (se il browser non lo permette, compare un avviso). Ripeti con un secondo telefono.' },
       { title: 'Gioca una fase', text: 'Premi Inizia la partita e controlla che punteggi e schermate restino allineati. Prova anche: il telefono esce con Cambia ruolo e sparisce dalla TV, poi rientra con il codice.' }
     ]);
     doc.callout(
@@ -913,6 +919,7 @@
       rows: [
         ['La TV non trova i telefoni', 'Segui la prova rapida del paragrafo 13.1 e la tabella 13.2. In sintesi: stessa Wi-Fi, internet su TV e telefono per l\'abbinamento, codice giusto. Se la rete isola i dispositivi, usa il Tavolo unico.'],
         ['Nessun suono', 'Tocca un pulsante qualsiasi per sbloccare l\'audio (i browser lo richiedono). Controlla il volume del dispositivo e il cursore Volume nella sezione Audio. I browser TV piu vecchi potrebbero non supportare Web Audio.'],
+        ['Il telefono si blocca durante la partita', 'Lo schermo si spegne per il risparmio energia: il giocatore non vede la domanda e non risponde in tempo. Il gioco chiede al browser di tenere lo schermo acceso (Screen Wake Lock).', 'Se sul telefono compare "Schermo sempre acceso", e gia attivo. Se compare l\'avviso che il browser non lo permette, alza il tempo di blocco schermo nelle impostazioni del telefono o tocca lo schermo ogni tanto. Tieni la scheda del gioco in primo piano.'],
         ['L\'app non parte offline', 'Apri il gioco almeno una volta con internet attivo: il Service Worker precarica il Motore. Poi installa l\'app dalla schermata Home e riapri da li.'],
         ['Il download di un quiz non parte', 'Serve internet solo per scaricare: controlla di essere online e tocca di nuovo Controlla aggiornamenti. Se il file e stato cambiato sul server ma il catalogo non e aggiornato, compare un errore di versione: avvisa chi pubblica il gioco.'],
         ['Un MP3 importato non si sente', 'Verifica che il file sia elencato in assets con lo stesso nome (es. audio/brano.mp3) e che il pacchetto superi la convalida. I formati supportati sono MP3, OGG, WAV, M4A, AAC, WEBM.'],
@@ -931,8 +938,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.6.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.6.0.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.7.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.7.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -942,9 +949,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.6.0" e Gestione Offline con Motore 1.6.0 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.7.0" e Gestione Offline con Motore 1.7.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.6.0 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.7.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1030,7 +1037,9 @@
     doc.bullets([
       'Pulsantiera colorata: Rosso, Blu, Giallo, Verde. Il testo sul pulsante dice sempre cosa fa.',
       'Tastiera enigmistica: 21 consonanti e 5 vocali per la Ruota; campo di testo per la soluzione, la Parola Finale e i nomi.',
-      'Schermata segreta: parola da suggerire o da indovinare visibile solo sul tuo telefono, nascosta sulla TV.'
+      'Schermata segreta: parola da suggerire o da indovinare visibile solo sul tuo telefono, nascosta sulla TV.',
+      'Schermo sempre acceso (Screen Wake Lock): il telefono non si blocca mentre aspetti la domanda. Se il browser non lo permette compare un avviso.',
+      'Segnale di nuova domanda: quando arriva un compito per te il telefono vibra, suona un breve avviso e mostra il riquadro «Nuova domanda!».'
     ]);
     doc.heading('4. Classificazione per eta e sicurezza', 2);
     const badgeSize = kit.drawAgeBadge(doc, doc.margin.left, doc.y + 2, 58);
@@ -1061,7 +1070,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.6.0';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.7.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1406,7 +1415,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.6.0') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.7.0') + '.pdf';
   }
 
   function openGuide(variant) {

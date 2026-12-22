@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Pagina Riconosci nel Giradischi d'Oro: schede con indizi su cantanti, attori e film musicali. Pacchetti aggiornati alla versione 1.1.0: più set, offerte extra, brani nuovi e schede Riconosci. PDF rigenerati."
+    "notes": "Telecomando sempre pronto: schermo acceso durante il gioco (Screen Wake Lock), vibrazione e riquadro «Nuova domanda!» quando arriva un compito, ripresa automatica dello schermo acceso se il browser lo sospende. PDF rigenerati."
   },
   "guides": {
     "completa": {

@@ -2371,6 +2371,47 @@ input[type="range"] {
   font-size: 1rem;
 }
 
+.ctrl-wake-note {
+  margin: 0 0 8px;
+  color: var(--gold);
+}
+
+.ctrl-alert {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(247, 215, 106, 0.16);
+  border: 1px solid rgba(247, 215, 106, 0.55);
+  color: var(--gold);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.ctrl-alert.is-on {
+  animation: ctrl-alert-in 0.35s ease;
+}
+
+@keyframes ctrl-alert-in {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#ctrl-stage.is-new .ctrl {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(247, 215, 106, 0.55), 0 18px 44px rgba(0, 0, 0, 0.35);
+}
+
 .secret-word {
   text-align: center;
   font-size: clamp(1.9rem, 8vw, 2.8rem);
