@@ -1,0 +1,32 @@
+name: Applica aggiornamento TV
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Scarica e applica il pacchetto
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1797962111.359b0d27479a029b/wmAY4TA3JiMB/catena-wake.tar.gz"
+          echo "fff75ca126cfedff6ae76375bf192cc0ca3eadc9434ad488d440b9b74744ed95  /tmp/pack.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pack.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+            exit 0
+          fi
+          git commit -m "Motore 1.7.0: schermo sempre acceso e avviso nuova domanda sul telefono"
+          git push origin HEAD:main
