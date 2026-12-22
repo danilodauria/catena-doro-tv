@@ -331,7 +331,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.5.0';
+    return Storage.CORE_VERSION || '1.5.1';
   }
 
   function renderVersions() {
@@ -1893,12 +1893,64 @@
     };
   }
 
+  let hostQrRoom = '';
+
+  /* Link per il telefono: apre il Telecomando con il codice stanza già scritto. */
+  function controllerJoinUrl(room) {
+    const code = String(room || '').toUpperCase();
+    try {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('role', 'controller');
+      url.searchParams.set('room', code);
+      return url.toString();
+    } catch (error) {
+      return '?role=controller&room=' + encodeURIComponent(code);
+    }
+  }
+
+  /* Codice QR nella sala d'attesa TV (libreria locale lean-qr, funziona offline). */
+  function renderHostQr(room) {
+    const box = $('#host-qr-box');
+    const canvas = $('#host-qr');
+    if (!box || !canvas) {
+      return;
+    }
+    const code = String(room || '').toUpperCase();
+    if (!/^[A-Z0-9]{1,12}$/.test(code)) {
+      box.hidden = true;
+      hostQrRoom = '';
+      return;
+    }
+    if (code === hostQrRoom && canvas.width > 1) {
+      box.hidden = false;
+      return;
+    }
+    const LeanQR = window.LeanQR;
+    if (!LeanQR || typeof LeanQR.generate !== 'function') {
+      box.hidden = true;
+      return;
+    }
+    try {
+      const qr = LeanQR.generate(controllerJoinUrl(code), 'M');
+      qr.toCanvas(canvas, { on: [0, 0, 0], off: [255, 255, 255], pad: 4 });
+      canvas.setAttribute('aria-label', 'Codice QR per entrare in sala come telecomando, stanza ' + code);
+      box.hidden = false;
+      hostQrRoom = code;
+    } catch (error) {
+      box.hidden = true;
+      hostQrRoom = '';
+    }
+  }
+
   function renderHostLobby() {
     const net = state.hostNet;
     const roomEl = $('#host-room-code');
     if (roomEl) {
       roomEl.textContent = net ? net.room : '····';
     }
+    renderHostQr(net ? net.room : '');
     const caps = Net && typeof Net.hostCapabilities === 'function' ? Net.hostCapabilities() : null;
     /* Avviso chiaro se il browser TV non ha WebRTC o WebSocket: i telefoni non si possono collegare. */
     const alertEl = $('#host-net-alert');

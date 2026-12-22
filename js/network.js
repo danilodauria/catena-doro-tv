@@ -135,7 +135,7 @@
         const token = Math.random().toString(36).slice(2, 12);
         const url =
           PEER_BROKER + '?key=peerjs&id=' + encodeURIComponent(self.id) +
-          '&token=' + encodeURIComponent(token) + '&version=1.5.0';
+          '&token=' + encodeURIComponent(token) + '&version=1.5.1';
         const ws = new global.WebSocket(url);
         self.ws = ws;
         const timer = setTimeout(function () {

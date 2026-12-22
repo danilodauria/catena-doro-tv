@@ -1666,6 +1666,18 @@ input[type="range"] {
   align-items: start;
 }
 
+.room-panel__main {
+  min-width: 0;
+}
+
+.room-join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-bottom: 10px;
+}
+
 .room-code {
   display: inline-block;
   font-size: clamp(2.6rem, 6vw, 4.6rem);
@@ -1676,8 +1688,43 @@ input[type="range"] {
   border: 1px solid rgba(247, 215, 106, 0.35);
   border-radius: 18px;
   padding: 6px 22px 6px 30px;
-  margin-bottom: 10px;
   text-shadow: 0 6px 26px rgba(247, 215, 106, 0.3);
+}
+
+.room-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px;
+  background: rgba(7, 11, 24, 0.6);
+  border: 1px solid rgba(247, 215, 106, 0.35);
+}
+
+.room-qr[hidden] {
+  display: none;
+}
+
+.room-qr canvas {
+  display: block;
+  width: clamp(132px, 14vw, 190px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.room-qr__text {
+  margin: 0;
+  max-width: 190px;
+  font-size: clamp(0.82rem, 1.1vw, 0.98rem);
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.room-qr__text strong {
+  color: var(--gold);
 }
 
 .players-list {

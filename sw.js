@@ -33,7 +33,7 @@ const APP_NAME = 'catena-doro';
  * e con CORE_VERSION in js/storage-updater.js. Cambiandola, il browser installa
  * il nuovo Service Worker e la vecchia cache del Core viene rimossa in activate.
  */
-const CORE_VERSION = '1.5.0';
+const CORE_VERSION = '1.5.1';
 
 const CACHE_PREFIX = `${APP_NAME}-`;
 const CORE_CACHE = `${CACHE_PREFIX}core-${CORE_VERSION}`;
@@ -69,6 +69,7 @@ const CORE_ASSETS = [
   './js/network.js',
   './js/game-engine.js',
   './js/game-ui.js',
+  './js/lean-qr.js',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

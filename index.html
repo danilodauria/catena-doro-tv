@@ -77,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.5.0</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.5.1</span>
         </div>
       </div>
 
@@ -162,12 +162,18 @@
         <div class="panel panel--hero room-panel">
           <div class="room-panel__main">
             <p class="eyebrow">Sala d'attesa · Codice stanza</p>
-            <div class="room-code" id="host-room-code" aria-label="Codice stanza">····</div>
-            <p class="panel__text" style="margin-bottom: 6px;">I giocatori aprono il gioco sul telefono, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono). Se giochi direttamente sulla TV senza telefoni, premi <strong>Gioca su questa TV</strong>: si apre il <strong>Tavolo unico</strong>, guidato dal telecomando con frecce e OK.</p>
+            <div class="room-join">
+              <div class="room-code" id="host-room-code" aria-label="Codice stanza">····</div>
+              <div class="room-qr" id="host-qr-box" hidden>
+                <canvas id="host-qr" width="33" height="33" role="img" aria-label="Codice QR per entrare in sala come telecomando"></canvas>
+                <p class="room-qr__text">Inquadra il QR con la fotocamera del telefono:<br>apre il <strong>Telecomando</strong> con il codice già scritto.</p>
+              </div>
+            </div>
+            <p class="panel__text" style="margin-bottom: 6px;">I giocatori inquadrano il QR qui sopra con la fotocamera del telefono (oppure aprono il gioco, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice): si apre il Telecomando con il codice già scritto. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono). Se giochi direttamente sulla TV senza telefoni, premi <strong>Gioca su questa TV</strong>: si apre il <strong>Tavolo unico</strong>, guidato dal telecomando con frecce e OK.</p>
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.5.0</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.5.1</span>
             </div>
             <div class="net-alert" id="host-net-alert" role="alert" hidden>
               <p class="net-alert__title">Collegamento con i telefoni non disponibile su questo browser</p>
@@ -348,7 +354,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.5.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.5.1</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
@@ -564,6 +570,7 @@
   <script src="./js/game-engine.js" defer></script>
   <script src="./js/network.js" defer></script>
   <script src="./js/game-ui.js" defer></script>
+  <script src="./js/lean-qr.js" defer></script>
   <script src="./js/app.js" defer></script>
 </body>
 </html>

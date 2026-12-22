@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Promemoria sulla TV (sala d'attesa e Tavolo unico) che invita a installare i pacchetti quiz da Gestione Offline prima di giocare, con il pulsante «Apri Gestione Offline». PDF rigenerati."
+    "notes": "Codice QR nella sala d'attesa TV: inquadrandolo con il telefono si apre il Telecomando con il link ?role=controller e il codice stanza già scritto. Libreria locale lean-qr (MIT, offline). PDF rigenerati."
   },
   "guides": {
     "completa": {

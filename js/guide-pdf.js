@@ -380,11 +380,11 @@
       },
       {
         title: 'Scegli lo schermo TV e avvia la partita',
-        text: 'Dalla schermata iniziale puoi premere "Apri la pagina TV (?role=host)" per aprire subito la regia TV, oppure scegliere "TV · Conduttore" se usi i telefoni come telecomandi. Scegli "Tavolo unico" se giochi sulla sola TV con il suo telecomando: nella sala d\'attesa il pulsante "Gioca su questa TV (Tavolo unico)" porta direttamente al gioco a tavolo unico.'
+        text: 'Dalla schermata iniziale puoi premere "Apri la pagina TV (?role=host)" per aprire subito la regia TV, oppure scegliere "TV · Conduttore" se usi i telefoni come telecomandi. Scegli "Tavolo unico" se giochi sulla sola TV con il suo telecomando: nella sala d\'attesa il pulsante "Gioca su questa TV (Tavolo unico)" porta direttamente al gioco a tavolo unico. Nella sala d\'attesa TV compare anche un codice QR: inquadrandolo con la fotocamera del telefono si apre il Telecomando con il codice stanza già scritto.'
       },
       {
         title: 'Collega i telefoni come telecomandi',
-        text: "Ogni giocatore apre lo stesso indirizzo sul proprio smartphone e sceglie \"Telecomando\": pulsantiera colorata, tastiera enigmistica e schermata segreta compaiono in base alla fase. In alternativa si usa il codice stanza a 4 lettere quando internet è attivo."
+        text: "Ogni giocatore apre lo stesso indirizzo sul proprio smartphone e sceglie \"Telecomando\": pulsantiera colorata, tastiera enigmistica e schermata segreta compaiono in base alla fase. In alternativa si usa il codice stanza a 4 lettere quando internet è attivo, oppure si inquadra il codice QR mostrato sulla TV: apre il Telecomando con il codice già inserito."
       },
       {
         title: 'Gioca, aggiorna, rigioca',
@@ -405,7 +405,7 @@
       ],
       rows: [
         ['Schermo TV + Telecomandi (HOST + CLIENT)', 'La TV mostra tabellone, ruota, pacchi, timer e musica. I telefoni sulla stessa rete locale o abbinati via QR/codice diventano pulsantiere segrete.', 'Serata classica: ognuno ha il suo telefono.'],
-        ['Online con codice stanza', 'La TV mostra un codice di 4 lettere; i telefoni lo inseriscono e si collegano (broker gratuito PeerJS quando c\'è internet).', 'Amici a distanza o reti Wi-Fi diverse.'],
+        ['Online con codice stanza', 'La TV mostra un codice di 4 lettere e un codice QR; i telefoni inquadrano il QR (oppure inseriscono il codice) e si collegano (broker gratuito PeerJS quando c\'è internet).', 'Amici a distanza o reti Wi-Fi diverse.'],
         ['Cavo HDMI / Tavolo unico', 'Un solo schermo: le squadre si passano il dispositivo o usano mouse/tastiera/telecomando. Nessun abbinamento di rete.', 'Nessun telefono, cameretta, TV senza rete.']
       ],
       fontSize: 8.7
@@ -464,7 +464,7 @@
     ]);
     doc.heading('3.5 Giocare direttamente sulla TV, senza telefoni', 2);
     doc.paragraph(
-      'Sì: il gioco funziona anche aprendo l\'indirizzo nel browser della TV, senza computer collegato. Dalla schermata iniziale il pulsante "Apri la pagina TV (?role=host)" apre direttamente la regia TV, senza scrivere l\'indirizzo a mano. Con i telefoni si sceglie "TV · Conduttore" e i telefoni entrano con il codice stanza. Se il browser della TV non supporta WebRTC o WebSocket, la sala d\'attesa mostra un avviso rosso con il motivo e il pulsante "Gioca su questa TV (Tavolo unico)". In alternativa, o se non vuoi usare i telefoni, scegli "Tavolo unico" dalla Home: la TV mostra la fase e i comandi delle due squadre, che si spostano con il telecomando. Se non ci sono pacchetti installati, sulla TV compare un promemoria con il pulsante "Apri Gestione Offline": scarica almeno il Pacchetto Base prima di giocare.'
+      'Sì: il gioco funziona anche aprendo l\'indirizzo nel browser della TV, senza computer collegato. Dalla schermata iniziale il pulsante "Apri la pagina TV (?role=host)" apre direttamente la regia TV, senza scrivere l\'indirizzo a mano. Con i telefoni si sceglie "TV · Conduttore": nella sala d\'attesa TV un codice QR apre il Telecomando sul telefono con il codice stanza già scritto (in alternativa si inserisce il codice a mano). Se il browser della TV non supporta WebRTC o WebSocket, la sala d\'attesa mostra un avviso rosso con il motivo e il pulsante "Gioca su questa TV (Tavolo unico)". In alternativa, o se non vuoi usare i telefoni, scegli "Tavolo unico" dalla Home: la TV mostra la fase e i comandi delle due squadre, che si spostano con il telecomando. Se non ci sono pacchetti installati, sulla TV compare un promemoria con il pulsante "Apri Gestione Offline": scarica almeno il Pacchetto Base prima di giocare.'
     );
     doc.callout(
       'Consiglio per il telecomando',
@@ -869,7 +869,7 @@
       { title: 'Apri il gioco con HTTPS', text: 'Sulla TV usa l\'indirizzo GitHub Pages del gioco (oppure localhost). Non usare indirizzi http:// con un numero IP: i browser bloccano il collegamento diretto.' },
       { title: 'Metti i dispositivi sulla stessa Wi-Fi', text: 'TV e telefono sulla stessa rete di casa (non una rete ospite) e con internet attivo in quel momento.' },
       { title: 'Apri la Regia TV', text: 'Scegli Regia TV: dopo 1-2 secondi il badge rete deve dire "Rete: online + locale". Trascrivi il codice di 4 lettere.' },
-      { title: 'Collega il telefono', text: 'Sul telefono apri lo stesso indirizzo, scegli Smartphone - Telecomando, scrivi codice e nome e premi Collegati alla TV.' },
+      { title: 'Collega il telefono', text: 'Sul telefono inquadra il codice QR mostrato sulla TV (apre il Telecomando con il codice già scritto): scrivi il nome e premi Collegati alla TV. In alternativa apri lo stesso indirizzo, scegli Smartphone - Telecomando e scrivi codice e nome.' },
       { title: 'Controlla la scritta', text: 'Entro 1-2 secondi il telefono mostra "Collegato alla TV - rete online" e sulla TV compare il giocatore. Ripeti con un secondo telefono.' },
       { title: 'Gioca una fase', text: 'Premi Inizia la partita e controlla che punteggi e schermate restino allineati. Prova anche: il telefono esce con Cambia ruolo e sparisce dalla TV, poi rientra con il codice.' }
     ]);
@@ -926,8 +926,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.5.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.5.0.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.5.1" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.5.1.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -937,9 +937,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.5.0" e Gestione Offline con Motore 1.5.0 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.5.1" e Gestione Offline con Motore 1.5.1 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.5.0 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.5.1 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1056,7 +1056,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.5.0';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.5.1';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1401,7 +1401,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.5.0') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.5.1') + '.pdf';
   }
 
   function openGuide(variant) {
