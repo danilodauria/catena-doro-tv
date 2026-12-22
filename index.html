@@ -77,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.4.7</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.4.8</span>
         </div>
       </div>
 
@@ -110,7 +110,7 @@
         </button>
       </div>
 
-      <p class="fineprint" id="tv-hint" style="margin-top: 14px;">Sul televisore apri l'indirizzo nel browser della TV: le <strong>frecce del telecomando</strong> spostano il riquadro dorato, <strong>OK</strong> conferma, <strong>Indietro/Esc</strong> torna alla schermata precedente. Con i telefoni scegli <strong>TV · Conduttore</strong>; per giocare sulla TV da sola scegli <strong>Tavolo unico</strong> (o il pulsante «Gioca su questa TV» nella sala d'attesa).</p>
+      <p class="fineprint" id="tv-hint" style="margin-top: 14px;">Sul televisore apri l'indirizzo nel browser della TV: le <strong>frecce del telecomando</strong> spostano il riquadro dorato, <strong>OK</strong> conferma, <strong>Indietro/Esc</strong> torna alla schermata precedente. Con i telefoni scegli <strong>TV · Conduttore</strong> (oppure il pulsante <strong>Apri la pagina TV (?role=host)</strong> qui sotto); per giocare sulla TV da sola scegli <strong>Tavolo unico</strong> (o il pulsante «Gioca su questa TV» nella sala d'attesa).</p>
 
       <div class="features" aria-label="Punti di forza">
         <span class="feature-chip"><strong>0</strong> server richiesti</span>
@@ -122,7 +122,8 @@
       </div>
 
       <div class="home-actions">
-        <button class="btn btn--primary btn--big" id="btn-home-guide" type="button">Apri il libretto PDF</button>
+        <a class="btn btn--primary btn--big" id="btn-home-tv" href="?role=host">Apri la pagina TV (?role=host)</a>
+        <button class="btn btn--ghost" id="btn-home-guide" type="button">Apri il libretto PDF</button>
         <button class="btn btn--ghost" id="btn-home-offline" type="button">Pacchetti e aggiornamenti</button>
       </div>
 
@@ -161,7 +162,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.7</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.8</span>
             </div>
             <div class="net-alert" id="host-net-alert" role="alert" hidden>
               <p class="net-alert__title">Collegamento con i telefoni non disponibile su questo browser</p>
@@ -336,7 +337,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.7</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.8</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·

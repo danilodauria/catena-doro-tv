@@ -330,7 +330,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.4.7';
+    return Storage.CORE_VERSION || '1.4.8';
   }
 
   function renderVersions() {

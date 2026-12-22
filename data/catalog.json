@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.4.7",
+    "version": "1.4.8",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Avviso chiaro nella sala d'attesa della TV quando il browser non permette il collegamento diretto con i telefoni (WebRTC o WebSocket mancante): mostra il motivo e il pulsante «Gioca su questa TV (Tavolo unico)». PDF rigenerati."
+    "notes": "Pulsante «Apri la pagina TV (?role=host)» sulla schermata iniziale: apre direttamente la regia TV, senza scrivere l'indirizzo a mano. PDF rigenerati."
   },
   "guides": {
     "completa": {
