@@ -725,6 +725,18 @@
       }
       handler(button.getAttribute('data-tv-action'));
     });
+    /* Telecomandi TV: alcuni browser non trasformano OK/Invio in un clic. */
+    container.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') {
+        return;
+      }
+      const button = event.target && event.target.closest ? event.target.closest('[data-tv-action]') : null;
+      if (!button || button.disabled) {
+        return;
+      }
+      event.preventDefault();
+      handler(button.getAttribute('data-tv-action'));
+    });
   }
 
   function bindControls(container, submitFn) {
@@ -766,11 +778,21 @@
       }
     });
     container.addEventListener('keydown', function (event) {
-      if (event.key !== 'Enter') {
+      if (event.key !== 'Enter' && event.key !== ' ') {
         return;
       }
       const target = event.target;
-      if (!target || !target.id) {
+      if (!target) {
+        return;
+      }
+      /* OK/Invio del telecomando su un pulsante della pulsantiera. */
+      const actButton = target.closest ? target.closest('[data-act]') : null;
+      if (actButton && !actButton.disabled) {
+        event.preventDefault();
+        actButton.click();
+        return;
+      }
+      if (event.key !== 'Enter' || !target.id) {
         return;
       }
       const frame = target.closest('[data-player]');

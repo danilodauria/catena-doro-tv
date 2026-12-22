@@ -44,6 +44,7 @@
         <span id="pill-neura-text">Neura: spenta</span>
       </button>
       <button class="pill pill--btn" id="btn-install" type="button" hidden>Installa app</button>
+      <button class="pill pill--btn" id="pill-fullscreen" type="button" hidden>Schermo intero</button>
       <button class="pill pill--btn" id="btn-guide-open" type="button">Guida PDF</button>
       <button class="pill pill--btn" id="btn-offline-open" type="button">Gestione Offline</button>
     </div>
@@ -76,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.4.5</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.4.6</span>
         </div>
       </div>
 
@@ -108,6 +109,8 @@
           <span class="role-card__cta">Gioca sul tavolo unico →</span>
         </button>
       </div>
+
+      <p class="fineprint" id="tv-hint" style="margin-top: 14px;">Sul televisore apri l'indirizzo nel browser della TV: le <strong>frecce del telecomando</strong> spostano il riquadro dorato, <strong>OK</strong> conferma, <strong>Indietro/Esc</strong> torna alla schermata precedente. Con i telefoni scegli <strong>TV · Conduttore</strong>; per giocare sulla TV da sola scegli <strong>Tavolo unico</strong> (o il pulsante «Gioca su questa TV» nella sala d'attesa).</p>
 
       <div class="features" aria-label="Punti di forza">
         <span class="feature-chip"><strong>0</strong> server richiesti</span>
@@ -154,11 +157,11 @@
           <div class="room-panel__main">
             <p class="eyebrow">Sala d'attesa · Codice stanza</p>
             <div class="room-code" id="host-room-code" aria-label="Codice stanza">····</div>
-            <p class="panel__text" style="margin-bottom: 6px;">I giocatori aprono il gioco sul telefono, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono); senza internet resta la modalità <strong>Tavolo unico</strong>.</p>
+            <p class="panel__text" style="margin-bottom: 6px;">I giocatori aprono il gioco sul telefono, scelgono <strong>Smartphone · Telecomando</strong> e inseriscono questo codice. La TV è il conduttore: le domande compaiono qui, le risposte arrivano dai telefoni. Per l'abbinamento di telefoni veri serve una breve connessione a internet (poi il canale dati è diretto TV-telefono). Se giochi direttamente sulla TV senza telefoni, premi <strong>Gioca su questa TV</strong>: si apre il <strong>Tavolo unico</strong>, guidato dal telecomando con frecce e OK.</p>
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.5</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.6</span>
             </div>
           </div>
           <div class="room-panel__side">
@@ -166,6 +169,7 @@
             <ul class="players-list" id="host-players" aria-live="polite"></ul>
             <button class="btn btn--primary btn--big" id="btn-start-game" type="button" disabled>Inizia la partita</button>
             <p class="fineprint" id="host-start-hint" style="margin-top: 8px;"></p>
+            <button class="btn btn--ghost btn--sm" id="host-btn-table" type="button" style="margin-top: 8px;">Gioca su questa TV (Tavolo unico)</button>
           </div>
         </div>
 
@@ -326,7 +330,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.5</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.6</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·

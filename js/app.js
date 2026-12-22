@@ -63,7 +63,8 @@
     clientState: null,
     clientPrivate: null,
     clientKey: null,
-    tableSession: null
+    tableSession: null,
+    lastFocus: null
   };
 
   /* --------------------------------------------------------------------------
@@ -210,6 +211,7 @@
       closeTable();
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+    focusRoleScreen(role);
   }
 
   /* --------------------------------------------------------------------------
@@ -328,7 +330,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.4.5';
+    return Storage.CORE_VERSION || '1.4.6';
   }
 
   function renderVersions() {
@@ -558,6 +560,9 @@
     if (!modal) {
       return;
     }
+    if (!openDialog()) {
+      state.lastFocus = document.activeElement;
+    }
     modal.hidden = false;
     document.body.classList.add('modal-open');
     const panel = $('.modal__panel', modal);
@@ -595,6 +600,13 @@
     });
     if (!anyOpen) {
       document.body.classList.remove('modal-open');
+    }
+    const restore = state.lastFocus;
+    state.lastFocus = null;
+    if (!anyOpen && restore && typeof restore.focus === 'function' && isVisibleElement(restore)) {
+      restore.focus({ preventScroll: true });
+    } else if (!anyOpen) {
+      focusRoleScreen(state.role);
     }
     sfx('click');
   }
@@ -1054,6 +1066,222 @@
   }
 
   /* --------------------------------------------------------------------------
+   *  Modalità TV: navigazione con il telecomando, schermo intero
+   * ------------------------------------------------------------------------ */
+
+  const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function isVisibleElement(el) {
+    if (!el || el.hidden) {
+      return false;
+    }
+    if (el.closest && el.closest('[hidden]')) {
+      return false;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) {
+      return false;
+    }
+    const style = window.getComputedStyle(el);
+    return style.visibility !== 'hidden' && style.display !== 'none';
+  }
+
+  function openDialog() {
+    return $$('.modal').find(function (modal) {
+      return !modal.hidden;
+    }) || null;
+  }
+
+  function focusablesIn(scope) {
+    if (!scope) {
+      return [];
+    }
+    return $$(FOCUSABLE_SELECTOR, scope).filter(isVisibleElement);
+  }
+
+  /* Sposta il focus (riquadro dorato) nella direzione del tasto freccia:
+   * sceglie l'elemento visibile più vicino in quella direzione. */
+  function moveFocus(direction) {
+    const candidates = focusablesIn(openDialog() || document.body);
+    if (!candidates.length) {
+      return false;
+    }
+    const current = document.activeElement;
+    if (candidates.indexOf(current) === -1) {
+      candidates[0].focus({ preventScroll: true });
+      candidates[0].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      return true;
+    }
+    const from = current.getBoundingClientRect();
+    const fx = from.left + from.width / 2;
+    const fy = from.top + from.height / 2;
+    let best = null;
+    let bestScore = Infinity;
+    candidates.forEach(function (el) {
+      if (el === current) {
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const dx = rect.left + rect.width / 2 - fx;
+      const dy = rect.top + rect.height / 2 - fy;
+      let primary;
+      let secondary;
+      if (direction === 'left') {
+        if (dx >= -1) { return; }
+        primary = -dx;
+        secondary = Math.abs(dy);
+      } else if (direction === 'right') {
+        if (dx <= 1) { return; }
+        primary = dx;
+        secondary = Math.abs(dy);
+      } else if (direction === 'up') {
+        if (dy >= -1) { return; }
+        primary = -dy;
+        secondary = Math.abs(dx);
+      } else {
+        if (dy <= 1) { return; }
+        primary = dy;
+        secondary = Math.abs(dx);
+      }
+      const score = primary + secondary * 2.2;
+      if (score < bestScore) {
+        bestScore = score;
+        best = el;
+      }
+    });
+    if (!best) {
+      return false;
+    }
+    best.focus({ preventScroll: true });
+    best.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    return true;
+  }
+
+  /* Tasto Indietro del telecomando: chiude il pannello o torna alla Home. */
+  function remoteBack() {
+    const dialog = openDialog();
+    if (dialog) {
+      closeModal(dialog.id);
+      return true;
+    }
+    if (state.role !== 'home') {
+      sfx('click');
+      showRole('home');
+      return true;
+    }
+    return false;
+  }
+
+  /* All'apertura di una schermata mette il focus su un pulsante utile,
+   * così il telecomando parte subito dal punto giusto. */
+  function focusRoleScreen(role) {
+    window.setTimeout(function () {
+      if (openDialog()) {
+        return;
+      }
+      let target = null;
+      if (role === 'home') {
+        target = $('#btn-role-host');
+      } else if (role === 'host') {
+        const start = $('#btn-start-game');
+        target = start && !start.disabled ? start : ($('#host-btn-table') || $('#host-btn-guide'));
+      } else if (role === 'table') {
+        const start = $('#btn-table-start');
+        target = start && !start.disabled ? start : ($('#table-btn-offline') || $('#table-btn-guide'));
+      } else if (role === 'controller') {
+        target = $('#join-code');
+      }
+      if (target && isVisibleElement(target)) {
+        target.focus({ preventScroll: true });
+      }
+    }, 40);
+  }
+
+  function initTvRemote() {
+    document.addEventListener('keydown', function (event) {
+      const target = event.target;
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+      const editable = tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable === true);
+      const key = event.key;
+      if (key === 'BrowserBack' || key === 'GoBack' || key === 'XF86Back') {
+        if (remoteBack()) {
+          event.preventDefault();
+        }
+        return;
+      }
+      if (key === 'Escape') {
+        /* Con un pannello aperto chiude il pannello il gestore già attivo. */
+        if (!openDialog() && state.role !== 'home' && remoteBack()) {
+          event.preventDefault();
+        }
+        return;
+      }
+      if (editable || event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      const directions = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+      const direction = directions[key];
+      if (!direction) {
+        return;
+      }
+      const moved = moveFocus(direction);
+      if (moved) {
+        event.preventDefault();
+        sfx('nav');
+      } else if (openDialog()) {
+        event.preventDefault();
+      }
+    });
+  }
+
+  function setupFullscreen() {
+    const button = $('#pill-fullscreen');
+    if (!button) {
+      return;
+    }
+    const root = document.documentElement;
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+    if (!request || standalone) {
+      button.hidden = true;
+      return;
+    }
+    function current() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+    function render() {
+      button.textContent = current() ? 'Esci da schermo intero' : 'Schermo intero';
+    }
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      sfx('click');
+      if (current()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          const done = exit.call(document);
+          if (done && done.catch) {
+            done.catch(function () {});
+          }
+        }
+        return;
+      }
+      try {
+        const started = request.call(root);
+        if (started && started.catch) {
+          started.catch(function () {
+            toast('Il browser non permette lo schermo intero.', 'error');
+          });
+        }
+      } catch (error) {
+        toast('Il browser non permette lo schermo intero.', 'error');
+      }
+    });
+    document.addEventListener('fullscreenchange', render);
+    document.addEventListener('webkitfullscreenchange', render);
+    render();
+  }
+
+  /* --------------------------------------------------------------------------
    *  Eventi dell'interfaccia
    * ------------------------------------------------------------------------ */
 
@@ -1080,6 +1308,11 @@
       stopHostAudio('');
       sfx('click');
       showRole('home');
+    });
+    $('#host-btn-table').addEventListener('click', function () {
+      stopHostAudio('');
+      sfx('select');
+      showRole('table');
     });
     $('#ctrl-btn-home').addEventListener('click', function () {
       sfx('click');
@@ -1934,6 +2167,8 @@
   async function boot() {
     setupInstallPrompt();
     bindUi();
+    initTvRemote();
+    setupFullscreen();
     if (GameUi) {
       GameUi.bindTvActions($('#game-stage'), function (action) {
         if (state.hostSession) {

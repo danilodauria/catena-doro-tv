@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.4.5 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.4.6 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -17,7 +17,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.5).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.6).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz (tre classici + quello musicale `musica.json`),
 > interfaccia TV/telefono/tavolo (`index.html`, `style.css`, `js/app.js`,
@@ -49,7 +49,7 @@ catena-doro/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.4.5)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.4.6)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -133,9 +133,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.4.5» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.4.5». |
+| Versione | Il footer mostra «Motore v1.4.6» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.4.6». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.4.5` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.4.6` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -151,13 +151,37 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 ### Smart TV (Samsung Tizen, LG webOS, Android TV, Google TV)
 
+Sì: il gioco si usa direttamente sulla TV, senza computer collegato. Il browser
+della TV apre l'app e mostra lo schermo condiviso; il telecomando muove il
+riquadro dorato con le frecce, **OK/Invio** conferma, **Indietro/Esc** chiude i
+pannelli o torna alla schermata precedente. Il pulsante **Schermo intero** in
+alto ingrandisce la pagina a tutto schermo.
+
+Due modi per giocare sulla TV:
+
+- **Con i telefoni (TV · Conduttore):** i telefoni entrano con il codice a 4
+  lettere della sala d'attesa. Serve internet per l'abbinamento e un browser TV
+  con WebRTC/WebSocket.
+- **Solo TV (Tavolo unico):** nessun telefono e nessuna rete. Dalla Home scegli
+  **Tavolo unico**, oppure dalla sala d'attesa premi **Gioca su questa TV
+  (Tavolo unico)**. I comandi delle due squadre compaiono sotto la fase e si
+  usano con il telecomando. Per scrivere nomi, soluzione della Ruota e Parola
+  Finale usa la tastiera a schermo della TV o una tastiera USB.
+
+Passi:
+
 1. Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android TV).
-2. Vai all'indirizzo GitHub Pages dell'app.
-3. Apri il menu del browser e scegli **Installa app** / **Aggiungi alla
-   schermata Home** (la voce cambia in base al produttore).
-4. L'icona "Catena d'Oro" comparirà nella barra delle app della TV.
-   All'avvio l'app parte in modalità schermo intero (`display_override:
-   fullscreen`).
+2. Vai all'indirizzo GitHub Pages dell'app. Per aprire direttamente la regia TV
+   aggiungi `?role=host` all'indirizzo.
+3. Scegli il ruolo con il telecomando (frecce + OK).
+4. (Facoltativo) Apri il menu del browser e scegli **Installa app** / **Aggiungi
+   alla schermata Home** se la TV lo permette: l'icona "Catena d'Oro" comparirà
+   nella barra delle app.
+5. (Facoltativo) Premi **Schermo intero** nella barra in alto.
+
+Se la TV non supporta WebRTC/WebSocket, il badge nella sala d'attesa mostra
+«Rete: solo locale» o «Rete: in attesa»: in quel caso usa il **Tavolo unico**
+(oppure un PC/telefono collegato alla TV via HDMI o Chromecast).
 
 ### Amazon Fire TV / Fire TV Stick
 
@@ -361,10 +385,11 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.4.5` (include la fase musicale, le guide PDF,
-gli STEP 3 completi, Neura e il collegamento online verificato).
+Versione attuale del Core: `1.4.6` (include la fase musicale, le guide PDF,
+gli STEP 3 completi, Neura, il collegamento online verificato e la Modalità TV
+con telecomando, schermo intero e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.4.5` → `1.4.5`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.4.6` → `1.4.7`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

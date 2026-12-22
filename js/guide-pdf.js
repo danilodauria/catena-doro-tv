@@ -380,7 +380,7 @@
       },
       {
         title: 'Scegli lo schermo TV e avvia la partita',
-        text: 'Dalla schermata iniziale tocca "Schermo TV" (HOST). Se giochi con i telefoni, scegli la modalità di collegamento; se preferisci un solo dispositivo, scegli "Tavolo unico".'
+        text: 'Dalla schermata iniziale scegli "TV · Conduttore" se usi i telefoni come telecomandi, oppure "Tavolo unico" se giochi sulla sola TV con il suo telecomando. Nella sala d\'attesa il pulsante "Gioca su questa TV (Tavolo unico)" porta direttamente al gioco a tavolo unico.'
       },
       {
         title: 'Collega i telefoni come telecomandi',
@@ -456,10 +456,19 @@
     );
     doc.heading('3.4 Navigazione senza mouse (TV e telecomandi)', 2);
     doc.bullets([
-      'Tasti freccia del telecomando: spostano il riquadro evidenziato (bordo dorato).',
-      'Invio o OK: attiva il pulsante evidenziato. Indietro/Esc: torna alla schermata precedente o chiude i pannelli.',
-      'I pulsanti della barra in alto (Guida, Audio, Gestione Offline, Installa app) sono sempre raggiungibili con il telecomando.'
+      'Tasti freccia del telecomando: spostano il riquadro evidenziato (bordo dorato) tra i pulsanti visibili nella schermata attiva.',
+      'Invio o OK: attiva il pulsante evidenziato. Indietro/Esc: chiude il pannello aperto o torna alla schermata precedente.',
+      'I pulsanti della barra in alto (Guida PDF, Schermo intero, Audio, Gestione Offline, Installa app) sono sempre raggiungibili con il telecomando.',
+      'Pulsante "Schermo intero": ingrandisce la pagina a tutto schermo, utile sui televisori. Per uscire premi di nuovo lo stesso pulsante o il tasto Indietro.'
     ]);
+    doc.heading('3.5 Giocare direttamente sulla TV, senza telefoni', 2);
+    doc.paragraph(
+      'Sì: il gioco funziona anche aprendo l\'indirizzo nel browser della TV, senza computer collegato. Con i telefoni si sceglie "TV · Conduttore" e i telefoni entrano con il codice stanza. Se il televisore non riesce a collegare i telefoni, o se non vuoi usarli, scegli "Tavolo unico" (oppure il pulsante "Gioca su questa TV" nella sala d\'attesa): la TV mostra la fase e i comandi delle due squadre, che si spostano con il telecomando.'
+    );
+    doc.callout(
+      'Consiglio per il telecomando',
+      'Per scrivere i nomi delle squadre, la soluzione della Ruota e la Parola Finale usa la tastiera a schermo del televisore (compare toccando il campo con OK) oppure collega una tastiera USB o un mouse. Per il resto bastano frecce e OK.'
+    );
   }
 
   function sectionRuota(ctx) {
@@ -915,8 +924,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.5" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.5.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.6" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.6.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -926,9 +935,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.4.5" e Gestione Offline con Motore 1.4.5 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.4.6" e Gestione Offline con Motore 1.4.6 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.4.5 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.4.6 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1045,7 +1054,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.5';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.6';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1390,7 +1399,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.4.5') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.4.6') + '.pdf';
   }
 
   function openGuide(variant) {
