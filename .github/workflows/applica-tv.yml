@@ -1,0 +1,22 @@
+name: Applica aggiornamento TV
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Scarica e applica
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 120 -o /tmp/upd.tar.gz "https://tmpfiles.org/dl/1797948101.08e5174805dfbe1c/w8AAkJmTfjJn/tv151.tar.gz"
+          echo "3db8a733f53b4916b40c82980d59de31e29ddbf976fa834ce111edcf9d3a9806  /tmp/upd.tar.gz" | sha256sum -c -
+          tar xzf /tmp/upd.tar.gz -C .
+          grep -q "CORE_VERSION = '1.5.1'" sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Motore 1.5.1: codice QR nella sala d'attesa TV (lean-qr locale)"
+          git push origin main
