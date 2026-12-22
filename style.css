@@ -1000,6 +1000,78 @@ input[type="range"] {
   width: min(900px, 100%);
 }
 
+/* Tastiera interna a grandi tasti (telecomando TV) */
+.modal--keyboard .modal__panel {
+  width: min(980px, 100%);
+}
+
+.kb-body {
+  padding: clamp(12px, 2vw, 22px) clamp(12px, 2.2vw, 26px) clamp(16px, 2.4vw, 26px);
+  display: grid;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.kb-display {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 215, 106, 0.4);
+  background: rgba(7, 11, 24, 0.75);
+  color: var(--gold);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  word-break: break-word;
+}
+
+.kb-display--empty {
+  color: var(--muted);
+}
+
+.kb-keys {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kb-key {
+  min-height: clamp(52px, 7vh, 70px);
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  cursor: pointer;
+}
+
+.kb-key:hover {
+  background: rgba(247, 215, 106, 0.14);
+  border-color: rgba(247, 215, 106, 0.55);
+}
+
+.kb-key--action {
+  border-color: rgba(247, 215, 106, 0.45);
+  color: var(--gold);
+  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+}
+
+@media (max-width: 640px) {
+  .kb-keys {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .kb-key {
+    min-height: 46px;
+    font-size: 1rem;
+  }
+}
+
 /* Stato offline */
 .offline-status {
   display: grid;

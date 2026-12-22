@@ -330,7 +330,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.4.8';
+    return Storage.CORE_VERSION || '1.4.9';
   }
 
   function renderVersions() {
@@ -589,6 +589,9 @@
       return;
     }
     modal.hidden = true;
+    if (id === 'modal-keyboard') {
+      kbTarget = null;
+    }
     if (id === 'modal-offline') {
       state.offlineOpen = false;
     }
@@ -1157,6 +1160,161 @@
     return true;
   }
 
+  /* --------------------------------------------------------------------------
+   *  Tastiera interna a grandi tasti (telecomando TV)
+   *  Si apre premendo OK/Invio su un campo di testo: codice stanza, nome,
+   *  nomi delle squadre, soluzione della Ruota, Parola Finale.
+   * ------------------------------------------------------------------------ */
+
+  const KB_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const KB_DIGITS = '1234567890'.split('');
+  let kbTarget = null;
+  let pointerDownAt = 0;
+
+  function isKeyboardOpen() {
+    const modal = document.getElementById('modal-keyboard');
+    return Boolean(modal && !modal.hidden);
+  }
+
+  function isTextField(el) {
+    if (!el || !el.tagName) {
+      return false;
+    }
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'textarea') {
+      return true;
+    }
+    if (tag !== 'input') {
+      return false;
+    }
+    const type = String(el.type || 'text').toLowerCase();
+    return ['text', 'search', 'email', 'url', 'tel', 'password'].indexOf(type) !== -1;
+  }
+
+  function kbIsCode(input) {
+    return Boolean(input && input.id === 'join-code');
+  }
+
+  function kbMaxLength(input) {
+    const max = Number(input && input.getAttribute ? input.getAttribute('maxlength') : 0);
+    return max > 0 ? max : 60;
+  }
+
+  function kbClean(input, raw) {
+    let value = String(raw === undefined || raw === null ? '' : raw);
+    if (kbIsCode(input)) {
+      value = value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+    return value.slice(0, kbMaxLength(input));
+  }
+
+  function kbFieldLabel(input) {
+    if (input.labels && input.labels.length) {
+      const raw = String(input.labels[0].textContent || '').trim();
+      const clean = raw.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+      if (clean) {
+        return clean;
+      }
+    }
+    return input.getAttribute('aria-label') || input.placeholder || 'Testo';
+  }
+
+  function kbUpdateDisplay() {
+    const display = $('#kb-display');
+    if (!display) {
+      return;
+    }
+    const value = kbTarget ? String(kbTarget.value || '') : '';
+    display.textContent = value || '—';
+    display.classList.toggle('kb-display--empty', !value);
+  }
+
+  function kbBuildKeys(input) {
+    const host = $('#kb-keys');
+    if (!host) {
+      return;
+    }
+    const codeMode = kbIsCode(input);
+    host.innerHTML = '';
+    function addKey(label, value, options) {
+      const opts = options || {};
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'kb-key' + (opts.action ? ' kb-key--action' : '');
+      button.textContent = label;
+      button.setAttribute('data-kb-key', value);
+      if (opts.aria) {
+        button.setAttribute('aria-label', opts.aria);
+      }
+      if (opts.span) {
+        button.style.gridColumn = 'span ' + opts.span;
+      }
+      host.appendChild(button);
+    }
+    KB_DIGITS.forEach(function (ch) { addKey(ch, ch); });
+    KB_LETTERS.forEach(function (ch) { addKey(ch, ch); });
+    addKey('⌫ Cancella', 'backspace', { action: true, span: 2, aria: 'Cancella l\'ultimo carattere' });
+    if (!codeMode) {
+      addKey('Spazio', 'space', { action: true, span: 2, aria: 'Inserisci uno spazio' });
+    }
+    addKey('Pulisci', 'clear', { action: true, span: 2, aria: 'Cancella tutto il testo' });
+    addKey('✓ Fatto', 'done', { action: true, span: codeMode ? 4 : 2, aria: 'Chiudi la tastiera e torna al campo' });
+  }
+
+  function kbPress(key) {
+    const input = kbTarget;
+    if (!input) {
+      return;
+    }
+    if (key === 'done') {
+      sfx('click');
+      closeModal('modal-keyboard');
+      return;
+    }
+    let value = kbClean(input, input.value);
+    if (key === 'backspace') {
+      value = Array.from(value).slice(0, -1).join('');
+      sfx('click');
+    } else if (key === 'clear') {
+      value = '';
+      sfx('click');
+    } else if (key === 'space') {
+      if (!kbIsCode(input)) {
+        value = value + ' ';
+      }
+    } else if (typeof key === 'string' && key.length === 1) {
+      value = value + key;
+    }
+    input.value = kbClean(input, value);
+    kbUpdateDisplay();
+  }
+
+  function openKeyboard(input) {
+    if (!input || input.disabled || input.readOnly) {
+      return;
+    }
+    const modal = document.getElementById('modal-keyboard');
+    if (!modal) {
+      input.focus();
+      return;
+    }
+    kbTarget = input;
+    input.value = kbClean(input, input.value);
+    const title = $('#keyboard-title');
+    if (title) {
+      title.textContent = 'Scrivi: ' + kbFieldLabel(input);
+    }
+    kbBuildKeys(input);
+    kbUpdateDisplay();
+    if (!isKeyboardOpen()) {
+      openModal('modal-keyboard');
+    }
+    const first = $('#kb-keys .kb-key');
+    if (first) {
+      first.focus({ preventScroll: true });
+    }
+  }
+
   /* Tasto Indietro del telecomando: chiude il pannello o torna alla Home. */
   function remoteBack() {
     const dialog = openDialog();
@@ -1192,16 +1350,47 @@
         target = $('#join-code');
       }
       if (target && isVisibleElement(target)) {
+        target.__pointerFocus = false;
         target.focus({ preventScroll: true });
       }
     }, 40);
   }
 
   function initTvRemote() {
+    /* Se il focus arriva da un tocco o da un clic del mouse, il campo di testo
+     * usa la tastiera normale del dispositivo. Con il telecomando (frecce/OK)
+     * si apre invece la tastiera interna a grandi tasti. */
+    document.addEventListener('pointerdown', function () {
+      pointerDownAt = Date.now();
+    }, true);
+    document.addEventListener('focusin', function (event) {
+      const target = event.target;
+      if (target && isTextField(target)) {
+        target.__pointerFocus = Date.now() - pointerDownAt < 600;
+      }
+    }, true);
+
+    /* OK/Invio su un campo di testo: apre la tastiera interna (prima degli
+     * altri gestori, così non parte un invio del modulo). */
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') {
+        return;
+      }
+      if (isKeyboardOpen() || event.ctrlKey || event.altKey || event.metaKey) {
+        return;
+      }
+      const target = event.target;
+      if (!isTextField(target) || target.__pointerFocus) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      openKeyboard(target);
+    }, true);
+
     document.addEventListener('keydown', function (event) {
       const target = event.target;
       const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
-      const editable = tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable === true);
       const key = event.key;
       if (key === 'BrowserBack' || key === 'GoBack' || key === 'XF86Back') {
         if (remoteBack()) {
@@ -1210,13 +1399,32 @@
         return;
       }
       if (key === 'Escape') {
+        if (isKeyboardOpen()) {
+          event.preventDefault();
+          closeModal('modal-keyboard');
+          return;
+        }
         /* Con un pannello aperto chiude il pannello il gestore già attivo. */
         if (!openDialog() && state.role !== 'home' && remoteBack()) {
           event.preventDefault();
         }
         return;
       }
-      if (editable || event.altKey || event.ctrlKey || event.metaKey) {
+      if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      /* Tastiera fisica o USB mentre la tastiera interna è aperta. */
+      if (isKeyboardOpen() && typeof key === 'string' && key.length === 1 && /[A-Za-z0-9]/.test(key)) {
+        event.preventDefault();
+        kbPress(key.toUpperCase());
+        return;
+      }
+      const textField = isTextField(target);
+      const nativeField = !textField && (tag === 'input' || tag === 'select' || tag === 'textarea' || (target && target.isContentEditable === true));
+      if (nativeField) {
+        return;
+      }
+      if (textField && target.__pointerFocus) {
         return;
       }
       const directions = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
@@ -1507,6 +1715,37 @@
     $('#join-code').addEventListener('input', function (event) {
       event.target.value = String(event.target.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
     });
+
+    /* Tastiera interna a grandi tasti (telecomando TV) */
+    const kbHost = $('#kb-keys');
+    if (kbHost) {
+      kbHost.addEventListener('click', function (event) {
+        const button = event.target && event.target.closest ? event.target.closest('[data-kb-key]') : null;
+        if (button) {
+          kbPress(button.getAttribute('data-kb-key'));
+        }
+      });
+      /* Alcuni telecomandi non trasformano OK/Invio in un clic. */
+      kbHost.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') {
+          return;
+        }
+        const button = event.target && event.target.closest ? event.target.closest('[data-kb-key]') : null;
+        if (!button) {
+          return;
+        }
+        event.preventDefault();
+        kbPress(button.getAttribute('data-kb-key'));
+      });
+    }
+    const kbModal = $('#modal-keyboard');
+    if (kbModal) {
+      kbModal.addEventListener('click', function (event) {
+        if (event.target && event.target.getAttribute && event.target.getAttribute('data-close') === 'keyboard') {
+          closeModal('modal-keyboard');
+        }
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------

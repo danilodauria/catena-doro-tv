@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.4.8 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.4.9 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -17,7 +17,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.8).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.9).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz (tre classici + quello musicale `musica.json`),
 > interfaccia TV/telefono/tavolo (`index.html`, `style.css`, `js/app.js`,
@@ -49,7 +49,7 @@ catena-doro/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.4.8)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.4.9)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -133,9 +133,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.4.8» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.4.8». |
+| Versione | Il footer mostra «Motore v1.4.9» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.4.9». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.4.8` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.4.9` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -165,8 +165,11 @@ Due modi per giocare sulla TV:
 - **Solo TV (Tavolo unico):** nessun telefono e nessuna rete. Dalla Home scegli
   **Tavolo unico**, oppure dalla sala d'attesa premi **Gioca su questa TV
   (Tavolo unico)**. I comandi delle due squadre compaiono sotto la fase e si
-  usano con il telecomando. Per scrivere nomi, soluzione della Ruota e Parola
-  Finale usa la tastiera a schermo della TV o una tastiera USB.
+  usano con il telecomando. Per scrivere codice stanza, nome, nomi delle
+  squadre, soluzione della Ruota e Parola Finale porta il riquadro su un campo
+  e premi **OK**: si apre la **tastiera interna a grandi tasti** (frecce per
+  scegliere il tasto, OK per scrivere, Indietro/Esc per chiudere). Con una
+  tastiera USB o un mouse puoi anche scrivere direttamente.
 
 Passi:
 
@@ -389,11 +392,11 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.4.8` (include la fase musicale, le guide PDF,
+Versione attuale del Core: `1.4.9` (include la fase musicale, le guide PDF,
 gli STEP 3 completi, Neura, il collegamento online verificato e la Modalità TV
 con telecomando, schermo intero e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.4.8` → `1.4.9`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.4.9` → `1.5.0`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

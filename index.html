@@ -77,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.4.8</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.4.9</span>
         </div>
       </div>
 
@@ -162,7 +162,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.8</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.4.9</span>
             </div>
             <div class="net-alert" id="host-net-alert" role="alert" hidden>
               <p class="net-alert__title">Collegamento con i telefoni non disponibile su questo browser</p>
@@ -259,7 +259,7 @@
             <input class="field-input" id="join-name" name="join-name" type="text" autocomplete="nickname" maxlength="16" placeholder="Es. Giulia">
           </div>
           <button class="btn btn--primary btn--big" id="btn-join" type="submit" style="width: 100%;">Collegati alla TV</button>
-          <p class="fineprint" id="join-help" style="margin-top: 10px;">Scrivi il codice di 4 lettere che vedi sulla TV della sala d'attesa e il tuo nome. Il telefono si collega direttamente alla TV: nessun account, nessun dato personale.</p>
+          <p class="fineprint" id="join-help" style="margin-top: 10px;">Scrivi il codice di 4 lettere che vedi sulla TV della sala d'attesa e il tuo nome. Il telefono si collega direttamente alla TV: nessun account, nessun dato personale. Con il telecomando della TV: frecce per scegliere il campo, <strong>OK</strong> apre la tastiera interna a grandi tasti, <strong>Indietro/Esc</strong> la chiude.</p>
         </form>
 
         <div class="panel">
@@ -316,6 +316,7 @@
               <input class="field-input" id="table-p2" type="text" maxlength="16" value="Squadra 2" autocomplete="off">
             </div>
           </div>
+          <p class="fineprint" style="margin: 0 0 12px;">Con il telecomando: frecce per scegliere un campo, <strong>OK</strong> apre la tastiera interna a grandi tasti, <strong>Indietro/Esc</strong> la chiude.</p>
           <div class="row">
             <button class="btn btn--primary btn--big" id="btn-table-start" type="button">Inizia la partita</button>
             <button class="btn btn--ghost" id="table-btn-offline" type="button">Installa i pacchetti quiz</button>
@@ -337,7 +338,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.8</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.4.9</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
@@ -518,6 +519,27 @@
         </div>
 
         <p class="fineprint">Suggerimento per la stampa: nel lettore PDF scegli A4, orientamento verticale e «Adatta alla pagina»; il libretto è impaginato con margini da 16 mm e numeri di pagina. La guida viene salvata in IndexedDB e rigenerata in automatico solo quando cambiano Motore o pacchetti.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale: tastiera interna a grandi tasti per il telecomando
+       ================================================================= -->
+  <div class="modal modal--keyboard" id="modal-keyboard" role="dialog" aria-modal="true" aria-labelledby="keyboard-title" hidden>
+    <div class="modal__backdrop" data-close="keyboard"></div>
+    <div class="modal__panel kb-panel" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Tastiera a schermo · telecomando</p>
+          <h2 id="keyboard-title">Scrivi</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="keyboard" aria-label="Chiudi la tastiera">✕</button>
+      </div>
+      <div class="kb-body">
+        <div class="kb-display" id="kb-display" aria-live="polite">—</div>
+        <p class="fineprint" id="kb-help">Frecce: spostati tra i tasti. OK: scrivi. Indietro/Esc: chiudi la tastiera.</p>
+        <div class="kb-keys" id="kb-keys"></div>
       </div>
     </div>
   </div>

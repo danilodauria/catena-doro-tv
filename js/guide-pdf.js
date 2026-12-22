@@ -458,6 +458,7 @@
     doc.bullets([
       'Tasti freccia del telecomando: spostano il riquadro evidenziato (bordo dorato) tra i pulsanti visibili nella schermata attiva.',
       'Invio o OK: attiva il pulsante evidenziato. Indietro/Esc: chiude il pannello aperto o torna alla schermata precedente.',
+      'Campi di testo (codice stanza, nome, nomi delle squadre, soluzione della Ruota, Parola Finale): porta il riquadro dorato sul campo e premi OK. Si apre la tastiera interna a grandi tasti: frecce per spostarti tra i tasti, OK per scrivere, Cancella e Pulisci per correggere, Fatto o Indietro/Esc per chiudere.',
       'I pulsanti della barra in alto (Guida PDF, Schermo intero, Audio, Gestione Offline, Installa app) sono sempre raggiungibili con il telecomando.',
       'Pulsante "Schermo intero": ingrandisce la pagina a tutto schermo, utile sui televisori. Per uscire premi di nuovo lo stesso pulsante o il tasto Indietro.'
     ]);
@@ -467,7 +468,7 @@
     );
     doc.callout(
       'Consiglio per il telecomando',
-      'Per scrivere i nomi delle squadre, la soluzione della Ruota e la Parola Finale usa la tastiera a schermo del televisore (compare toccando il campo con OK) oppure collega una tastiera USB o un mouse. Per il resto bastano frecce e OK.'
+      'Per scrivere codice stanza, nome, nomi delle squadre, soluzione della Ruota e Parola Finale porta il riquadro dorato su un campo e premi OK: si apre la tastiera interna a grandi tasti, senza bisogno della tastiera del browser. Frecce per scegliere il tasto, OK per scrivere, Cancella e Pulisci per correggere, Fatto o Indietro/Esc per chiudere. Se colleghi una tastiera USB o un mouse, puoi anche scrivere direttamente nel campo. Per il resto bastano frecce e OK.'
     );
   }
 
@@ -925,8 +926,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.8" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.8.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.9" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.9.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -936,9 +937,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.4.8" e Gestione Offline con Motore 1.4.8 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.4.9" e Gestione Offline con Motore 1.4.9 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.4.8 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.4.9 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1055,7 +1056,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.8';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.9';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1400,7 +1401,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.4.8') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.4.9') + '.pdf';
   }
 
   function openGuide(variant) {
