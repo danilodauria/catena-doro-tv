@@ -1,0 +1,21 @@
+name: Applica aggiornamento TV
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          if grep -q "CORE_VERSION = '1.4.6'" sw.js; then echo "gia aggiornato"; exit 0; fi
+          curl -fsSL "https://tmpfiles.org/dl/1797899450.0e9dfb3d7202e8d0/wNAGkKdRXn41/tv146.tar.gz" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Motore 1.4.6: Modalita TV con telecomando, schermo intero e Tavolo unico diretto"
+          git push origin main
