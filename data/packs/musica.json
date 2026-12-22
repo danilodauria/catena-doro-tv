@@ -2,13 +2,13 @@
   "schema": 1,
   "id": "musica",
   "name": "Pacchetto Musicale: Il Giradischi d'Oro",
-  "version": "1.0.0",
-  "releasedAt": "2026-12-21",
+  "version": "1.1.0",
+  "releasedAt": "2026-12-22",
   "license": "CC BY-SA 4.0",
   "licenzaAudio": "Solo melodie originali sintetizzate nel file JSON (nessun file audio esterno). Eventuali MP3 aggiunti dall'utente restano sotto la licenza scelta dall'utente.",
   "language": "it-IT",
-  "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 20 brani originali sintetizzati con la Web Audio API (ANNI '60-'10), da indovinare per titolo, artista o anno e da collocare sulla linea del tempo.",
-  "noteLegali": "Tutti i brani di questo pacchetto sono composizioni originali create per il gioco: titoli, artisti, melodie e generi sono inventati e nessuna melodia riproduce opere protette da diritto d'autore. Le melodie sono suonate dal vivo dal browser con la Web Audio API (nessun file audio protetto). Per aggiungere musica tua in MP3, vedi il README alla sezione 'Musica MP3 personalizzata'.",
+  "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 28 brani originali sintetizzati con la Web Audio API (anni '60-'10), la pagina Riconosci (cantanti, attori e film musicali) e la linea del tempo.",
+  "noteLegali": "I brani musicali di questo pacchetto sono composizioni originali create per il gioco: titoli, artisti, melodie e generi sono inventati e nessuna melodia riproduce opere protette da diritto d'autore. Le melodie sono suonate dal vivo dal browser con la Web Audio API (nessun file audio protetto). Le schede Riconosci citano nomi reali di cantanti, attori e film musicali solo come domande di cultura generale: gli indizi e le spiegazioni sono testi originali e non contengono immagini, testi di canzoni o fotogrammi. Per aggiungere musica tua in MP3, vedi il README alla sezione 'Musica MP3 personalizzata'.",
   "assets": [],
   "fasi": {
     "musica": [
@@ -579,6 +579,163 @@
               ]
             },
             "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          },
+          {
+            "id": "musica-01-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Cuore di Carta",
+            "artista": "I Fratelli Lampo",
+            "anno": 1962,
+            "genere": "Beat",
+            "opzioni": [
+              "I Marinai del Nord",
+              "I Girasoli Elettrici",
+              "Le Gemelle Tuono",
+              "I Fratelli Lampo"
+            ],
+            "corretta": 3,
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 126,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            }
           }
         ]
       },
@@ -1173,6 +1330,155 @@
               ]
             },
             "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          },
+          {
+            "id": "musica-02-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Balla con Me Stasera",
+            "artista": "I Cavalieri del Jukebox",
+            "anno": 1972,
+            "genere": "Disco",
+            "opzioni": [
+              "I Cavalieri del Jukebox",
+              "The Velvet Pines",
+              "I Tarantolati",
+              "Ornella e i Saturni"
+            ],
+            "corretta": 0,
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 116,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            }
           }
         ]
       },
@@ -1783,6 +2089,155 @@
               ]
             },
             "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          },
+          {
+            "id": "musica-03-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Neon di Vetro",
+            "artista": "Madame Cléo",
+            "anno": 1982,
+            "genere": "Synth-pop",
+            "opzioni": [
+              "Madame Cléo",
+              "Radio Girasole",
+              "Blue Comet 5",
+              "Cassette Blu"
+            ],
+            "corretta": 0,
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 118,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  1
+                ],
+                [
+                  "Bb5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "Eb5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "Bb4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "Ab2",
+                  2
+                ],
+                [
+                  "Ab2",
+                  2
+                ],
+                [
+                  "Eb3",
+                  2
+                ],
+                [
+                  "Eb3",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ],
+                [
+                  "Bb2",
+                  2
+                ]
+              ]
+            }
           }
         ]
       },
@@ -2385,6 +2840,159 @@
               ]
             },
             "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          },
+          {
+            "id": "musica-04-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Mondo Arcobaleno",
+            "artista": "Dolce Vita Sound",
+            "anno": 1992,
+            "genere": "Dance",
+            "opzioni": [
+              "Dolce Vita Sound",
+              "Marta Nova",
+              "I Dischi Rotti",
+              "Studio 9"
+            ],
+            "corretta": 0,
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 132,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  0.5
+                ],
+                [
+                  "B5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "C6",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "F5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            }
           }
         ]
       },
@@ -2971,6 +3579,1899 @@
               ]
             },
             "istruzione": "Ascolta il brano e collocalo nel punto giusto della linea del tempo."
+          },
+          {
+            "id": "musica-05-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Schermo Tascabile",
+            "artista": "Giada & The Satellites",
+            "anno": 2002,
+            "genere": "Pop",
+            "opzioni": [
+              "Le Note di Carta",
+              "Neon 2000",
+              "Zeno & i Satelliti",
+              "Giada & The Satellites"
+            ],
+            "corretta": 3,
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 108,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  1
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C#5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "B4",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "B4",
+                  0.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "F#4",
+                  0.5
+                ],
+                [
+                  "D4",
+                  2
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  4
+                ],
+                [
+                  "G2",
+                  4
+                ],
+                [
+                  "D3",
+                  4
+                ],
+                [
+                  "A2",
+                  4
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "musica-06",
+        "titolo": "Sfida Anni '80: Radio di Notte",
+        "decennio": "Anni '80",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-06-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Viale dei Sogni",
+            "artista": "I Neon di Luna",
+            "anno": 1983,
+            "genere": "Synth-pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 118,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E4",
+                  1.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  1.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "E4",
+                  1.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Balla col Vento",
+              "Viale dei Sogni",
+              "Frequenza Cuore",
+              "Telefono Rosso"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-06-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Balla col Vento",
+            "artista": "Rita Elettrica",
+            "anno": 1987,
+            "genere": "Italo disco",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 124,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "D4",
+                  1
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  1.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ]
+              ],
+              "basso": [
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "1985",
+              "1983",
+              "1987",
+              "1989"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-06-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Frequenza Cuore",
+            "artista": "Gli Stereo 80",
+            "anno": 1985,
+            "genere": "New wave",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 112,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E4",
+                  1.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "D4",
+                  1.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  1.5
+                ]
+              ],
+              "basso": [
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Rita Elettrica",
+              "I Neon di Luna",
+              "The Polaroid Band",
+              "Gli Stereo 80"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-06-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Telefono Rosso",
+            "artista": "The Polaroid Band",
+            "anno": 1989,
+            "genere": "Elettropop",
+            "istruzione": "Il brano è uscito prima o dopo l'anno di riferimento?",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 108,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "D5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  1
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "id": "musica-06-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Viale dei Sogni",
+            "artista": "I Neon di Luna",
+            "anno": 1983,
+            "genere": "Synth-pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 118,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E4",
+                  1.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  1.5
+                ],
+                [
+                  "G4",
+                  1
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "A4",
+                  1
+                ],
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "E4",
+                  1.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "The Polaroid Band",
+              "I Neon di Luna",
+              "Gli Stereo 80",
+              "Rita Elettrica"
+            ],
+            "corretta": 1
+          }
+        ]
+      },
+      {
+        "id": "musica-07",
+        "titolo": "Sfida Anni 2000: Playlist del Cuore",
+        "decennio": "Anni 2000",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-07-q1",
+            "tipo": "scelta",
+            "modalita": "titolo",
+            "titolo": "Baci in Chat",
+            "artista": "Luna Digitale",
+            "anno": 2001,
+            "genere": "Pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 100,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C4",
+                  1
+                ],
+                [
+                  "D5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "D4",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Canzone da Ballare",
+              "Ultimo MP3",
+              "Piazza del Pop",
+              "Baci in Chat"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-07-q2",
+            "tipo": "scelta",
+            "modalita": "anno",
+            "titolo": "Canzone da Ballare",
+            "artista": "I Ragazzi del Coro",
+            "anno": 2004,
+            "genere": "Dance pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 126,
+              "strumento": "synth",
+              "melodia": [
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "2004",
+              "2010",
+              "2001",
+              "2008"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-07-q3",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Piazza del Pop",
+            "artista": "Marta Pixel",
+            "anno": 2008,
+            "genere": "Elettropop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 120,
+              "strumento": "chiptune",
+              "melodia": [
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "E4",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  1.5
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "C4",
+                  1.5
+                ],
+                [
+                  "G5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  1.5
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "C3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Luna Digitale",
+              "I Ragazzi del Coro",
+              "The Monday Club",
+              "Marta Pixel"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-07-q4",
+            "tipo": "linea_tempo",
+            "modalita": "anno",
+            "titolo": "Ultimo MP3",
+            "artista": "The Monday Club",
+            "anno": 2010,
+            "genere": "Indie pop",
+            "istruzione": "Il brano è uscito prima o dopo l'anno di riferimento?",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 104,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  1.5
+                ],
+                [
+                  "G4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "D4",
+                  1
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "A5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "D4",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "D5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ]
+              ],
+              "basso": [
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "G2",
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "id": "musica-07-q5",
+            "tipo": "scelta",
+            "modalita": "artista",
+            "titolo": "Baci in Chat",
+            "artista": "Luna Digitale",
+            "anno": 2001,
+            "genere": "Pop",
+            "traccia": {
+              "tipo": "sintesi",
+              "bpm": 100,
+              "strumento": "piano",
+              "melodia": [
+                [
+                  "E5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  0.5
+                ],
+                [
+                  "G5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1
+                ],
+                [
+                  "C4",
+                  1
+                ],
+                [
+                  "D5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  1
+                ],
+                [
+                  "A4",
+                  0.5
+                ],
+                [
+                  "A5",
+                  1.5
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "G5",
+                  1
+                ],
+                [
+                  "D4",
+                  1
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "C5",
+                  1
+                ],
+                [
+                  "C4",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ],
+                [
+                  "E5",
+                  1.5
+                ],
+                [
+                  "C5",
+                  1.5
+                ],
+                [
+                  "D5",
+                  0.5
+                ]
+              ],
+              "basso": [
+                [
+                  "G2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "D3",
+                  2
+                ],
+                [
+                  "A2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ],
+                [
+                  "F2",
+                  2
+                ]
+              ]
+            },
+            "opzioni": [
+              "Luna Digitale",
+              "I Ragazzi del Coro",
+              "The Monday Club",
+              "Marta Pixel"
+            ],
+            "corretta": 0
+          }
+        ]
+      },
+      {
+        "id": "musica-08",
+        "titolo": "Riconosci il cantante",
+        "decennio": "Riconosci · Cantante",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-08-q1",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Mina",
+            "titolo": "Mina",
+            "artista": "",
+            "anno": null,
+            "indizio": "Voce italiana dalla chioma bionda platino, soprannominata «la tigre di Cremona». Ha cantato «Se telefonando».",
+            "spiegazione": "Mina Mazzini è una delle voci più importanti della canzone italiana.",
+            "opzioni": [
+              "Mina",
+              "Milva",
+              "Ornella Vanoni",
+              "Patty Pravo"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-08-q2",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Freddie Mercury",
+            "titolo": "Freddie Mercury",
+            "artista": "",
+            "anno": null,
+            "indizio": "Frontman dei Queen e voce di «Bohemian Rhapsody». Ha infiammato lo stadio di Wembley nel 1985.",
+            "spiegazione": "Freddie Mercury, nato Farrokh Bulsara, è stato il cantante dei Queen.",
+            "opzioni": [
+              "Elton John",
+              "Freddie Mercury",
+              "David Bowie",
+              "Mick Jagger"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-08-q3",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Luciano Pavarotti",
+            "titolo": "Luciano Pavarotti",
+            "artista": "",
+            "anno": null,
+            "indizio": "Tenore modenese, uno dei Tre Tenori. È celebre per «Nessun dorma».",
+            "spiegazione": "Luciano Pavarotti ha portato l'opera anche tra il grande pubblico.",
+            "opzioni": [
+              "Plácido Domingo",
+              "José Carreras",
+              "Luciano Pavarotti",
+              "Andrea Bocelli"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-08-q4",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Aretha Franklin",
+            "titolo": "Aretha Franklin",
+            "artista": "",
+            "anno": null,
+            "indizio": "Cantante soul statunitense, chiamata «regina del soul». La sua versione di «Respect» è un inno.",
+            "spiegazione": "Aretha Franklin è stata una delle voci più influenti della musica americana.",
+            "opzioni": [
+              "Diana Ross",
+              "Tina Turner",
+              "Whitney Houston",
+              "Aretha Franklin"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-08-q5",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Vasco Rossi",
+            "titolo": "Vasco Rossi",
+            "artista": "",
+            "anno": null,
+            "indizio": "Rockstar italiana di Zocca, autore di «Vita spericolata» e «Albachiara».",
+            "spiegazione": "Vasco Rossi, per tutti il Blasco, è un pilastro del rock italiano.",
+            "opzioni": [
+              "Ligabue",
+              "Vasco Rossi",
+              "Zucchero",
+              "Jovanotti"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-08-q6",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Cantante",
+            "soggetto": "Bob Dylan",
+            "titolo": "Bob Dylan",
+            "artista": "",
+            "anno": null,
+            "indizio": "Cantautore statunitense, premio Nobel per la letteratura nel 2016. Ha scritto «Blowin' in the Wind».",
+            "spiegazione": "Bob Dylan è il primo cantautore ad aver vinto il Nobel per la letteratura.",
+            "opzioni": [
+              "Bruce Springsteen",
+              "Leonard Cohen",
+              "Bob Dylan",
+              "Neil Young"
+            ],
+            "corretta": 2
+          }
+        ]
+      },
+      {
+        "id": "musica-09",
+        "titolo": "Riconosci l'attore",
+        "decennio": "Riconosci · Attore",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-09-q1",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Meryl Streep",
+            "titolo": "Meryl Streep",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attrice statunitense, record di candidature agli Oscar. È la protagonista di «Il diavolo veste Prada».",
+            "spiegazione": "Meryl Streep ha vinto tre premi Oscar in carriera.",
+            "opzioni": [
+              "Meryl Streep",
+              "Julia Roberts",
+              "Nicole Kidman",
+              "Cate Blanchett"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-09-q2",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Roberto Benigni",
+            "titolo": "Roberto Benigni",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attore e regista toscano, premio Oscar per «La vita è bella».",
+            "spiegazione": "Roberto Benigni ha vinto l'Oscar come miglior attore protagonista nel 1999.",
+            "opzioni": [
+              "Massimo Troisi",
+              "Roberto Benigni",
+              "Carlo Verdone",
+              "Marcello Mastroianni"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-09-q3",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Audrey Hepburn",
+            "titolo": "Audrey Hepburn",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attrice britannica, icona di stile e protagonista di «Colazione da Tiffany».",
+            "spiegazione": "Audrey Hepburn ha vinto un Oscar per «Vacanze romane».",
+            "opzioni": [
+              "Grace Kelly",
+              "Marilyn Monroe",
+              "Audrey Hepburn",
+              "Katharine Hepburn"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-09-q4",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Leonardo DiCaprio",
+            "titolo": "Leonardo DiCaprio",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attore statunitense, protagonista di «Titanic» e «Inception». Ha vinto l'Oscar per «The Revenant».",
+            "spiegazione": "Leonardo DiCaprio ha diretto anche documentari e film sul clima.",
+            "opzioni": [
+              "Brad Pitt",
+              "Johnny Depp",
+              "Matt Damon",
+              "Leonardo DiCaprio"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-09-q5",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Sophia Loren",
+            "titolo": "Sophia Loren",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attrice napoletana, premio Oscar per «La ciociara». È un simbolo del cinema italiano nel mondo.",
+            "spiegazione": "Sophia Loren è stata la prima attrice di lingua non inglese a vincere l'Oscar.",
+            "opzioni": [
+              "Sophia Loren",
+              "Gina Lollobrigida",
+              "Claudia Cardinale",
+              "Monica Vitti"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-09-q6",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Attore",
+            "soggetto": "Anthony Hopkins",
+            "titolo": "Anthony Hopkins",
+            "artista": "",
+            "anno": null,
+            "indizio": "Attore gallese, premio Oscar per «Il silenzio degli innocenti». Ha interpretato Hannibal Lecter.",
+            "spiegazione": "Anthony Hopkins è anche un apprezzato compositore.",
+            "opzioni": [
+              "Jack Nicholson",
+              "Anthony Hopkins",
+              "Al Pacino",
+              "Robert De Niro"
+            ],
+            "corretta": 1
+          }
+        ]
+      },
+      {
+        "id": "musica-10",
+        "titolo": "Riconosci il film musicale",
+        "decennio": "Riconosci · Film",
+        "durata_turno": 30,
+        "punti": {
+          "base": 10,
+          "bonus_tempo": 5
+        },
+        "domande": [
+          {
+            "id": "musica-10-q1",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "Grease",
+            "titolo": "Grease",
+            "artista": "",
+            "anno": null,
+            "indizio": "Film del 1978 con John Travolta e Olivia Newton-John, ambientato in una scuola americana. La colonna sonora include «Summer Nights».",
+            "spiegazione": "Grease è uno dei musical più famosi del cinema.",
+            "opzioni": [
+              "Grease",
+              "Hair",
+              "Mamma Mia!",
+              "Dirty Dancing"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-10-q2",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "Mamma Mia!",
+            "titolo": "Mamma Mia!",
+            "artista": "",
+            "anno": null,
+            "indizio": "Commedia musicale del 2008 con le canzoni degli ABBA, ambientata su un'isola greca.",
+            "spiegazione": "Mamma Mia! nasce dal musical teatrale costruito sul repertorio degli ABBA.",
+            "opzioni": [
+              "The Commitments",
+              "Mamma Mia!",
+              "La La Land",
+              "Rock of Ages"
+            ],
+            "corretta": 1
+          },
+          {
+            "id": "musica-10-q3",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "Bohemian Rhapsody",
+            "titolo": "Bohemian Rhapsody",
+            "artista": "",
+            "anno": null,
+            "indizio": "Film del 2018 sulla storia dei Queen e del loro cantante Freddie Mercury.",
+            "spiegazione": "Bohemian Rhapsody ha vinto l'Oscar per il montaggio e per Rami Malek.",
+            "opzioni": [
+              "Rocketman",
+              "Yesterday",
+              "Bohemian Rhapsody",
+              "Elvis"
+            ],
+            "corretta": 2
+          },
+          {
+            "id": "musica-10-q4",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "La La Land",
+            "titolo": "La La Land",
+            "artista": "",
+            "anno": null,
+            "indizio": "Film del 2016 con Emma Stone e Ryan Gosling, musical tra jazz e sogni a Los Angeles. Oscar come miglior regia.",
+            "spiegazione": "La La Land è diretto da Damien Chazelle e apre con una scena di ballo in autostrada.",
+            "opzioni": [
+              "Chicago",
+              "Moulin Rouge!",
+              "A Star Is Born",
+              "La La Land"
+            ],
+            "corretta": 3
+          },
+          {
+            "id": "musica-10-q5",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "The Commitments",
+            "titolo": "The Commitments",
+            "artista": "",
+            "anno": null,
+            "indizio": "Film del 1991 su una band soul di Dublino formata da ragazzi di quartiere.",
+            "spiegazione": "The Commitments è tratto dall'omonimo romanzo di Roddy Doyle.",
+            "opzioni": [
+              "The Commitments",
+              "The Blues Brothers",
+              "School of Rock",
+              "Whiplash"
+            ],
+            "corretta": 0
+          },
+          {
+            "id": "musica-10-q6",
+            "tipo": "riconosci",
+            "modalita": "riconosci",
+            "categoria": "Film",
+            "soggetto": "Rocketman",
+            "titolo": "Rocketman",
+            "artista": "",
+            "anno": null,
+            "indizio": "Film biografico del 2019 su Elton John, interpretato da Taron Egerton.",
+            "spiegazione": "Rocketman racconta la vita e la musica di Elton John con numeri musicali fantasy.",
+            "opzioni": [
+              "Elvis",
+              "Rocketman",
+              "Yesterday",
+              "Walk the Line"
+            ],
+            "corretta": 1
           }
         ]
       }

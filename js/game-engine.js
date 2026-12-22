@@ -911,12 +911,15 @@
         finished: domande.length === 0
       };
       if (domande.length) {
+        const prima = domande[0];
         prepareMusicaQuestion();
         state.event = {
           kind: 'phase-intro',
           phase: 'musica',
           title: PHASE_TITLES.musica,
-          detail: 'Ascolta il brano: rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.'
+          detail: prima && prima.tipo === 'riconosci'
+            ? 'Riconosci il personaggio: leggi l\'indizio sulla TV e rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.'
+            : 'Ascolta il brano: rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.'
         };
       } else {
         state.event = { kind: 'phase-intro', phase: 'musica', title: PHASE_TITLES.musica, detail: 'Nessun brano disponibile.' };
@@ -988,6 +991,10 @@
       round.reveal = {
         tipo: domanda.tipo,
         modalita: domanda.modalita || null,
+        categoria: domanda.categoria || '',
+        soggetto: domanda.soggetto || domanda.titolo || '',
+        indizio: domanda.indizio || '',
+        spiegazione: domanda.spiegazione || '',
         corretta: correct,
         titolo: domanda.titolo || '',
         artista: domanda.artista || '',
@@ -999,7 +1006,9 @@
       };
       round.stage = 'reveal';
       log(
-        'Brano «' + (domanda.titolo || '?') + '» — ' + (domanda.artista || '?') + ' (' + (domanda.anno || '?') + ').' +
+        (domanda.tipo === 'riconosci'
+          ? 'Riconosci «' + (domanda.soggetto || '?') + '» (' + (domanda.categoria || 'personaggio') + ').'
+          : 'Brano «' + (domanda.titolo || '?') + '» — ' + (domanda.artista || '?') + ' (' + (domanda.anno || '?') + ').') +
           (round.firstCorrect ? ' Prima risposta giusta: ' + names([round.firstCorrect]) + ' (+' + (base + (round.timely ? bonus : 0)) + ').' : ' Nessuna risposta giusta.')
       );
       state.event = { kind: 'musica-reveal', ok: true, reveal: round.reveal };

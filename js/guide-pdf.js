@@ -613,12 +613,13 @@
     doc.pageBreak();
     doc.heading("8. Fase 5 - Il Giradischi d'Oro (quiz musicale)", 1);
     doc.paragraph(
-      'La fase musicale unisce due idee amatissime dai party game: la sfida veloce a quattro risposte colorate (stile SongPop) e la linea del tempo da ricostruire (stile Hitster). I brani del pacchetto ufficiale sono composizioni originali sintetizzate dal browser con la Web Audio API: nessun file MP3 protetto da copyright e tutto funzionante offline.'
+      'La fase musicale unisce tre idee amatissime dai party game: la sfida veloce a quattro risposte colorate (stile SongPop), la linea del tempo da ricostruire (stile Hitster) e la pagina Riconosci, con schede di cantanti, attori e film musicali da indovinare. I brani del pacchetto ufficiale sono composizioni originali sintetizzate dal browser con la Web Audio API: nessun file MP3 protetto da copyright e tutto funzionante offline.'
     );
-    doc.heading('8.1 Le due modalità', 2);
+    doc.heading('8.1 Le tre modalità', 2);
     doc.bullets([
       { title: 'Scelta (4 pulsanti colorati)', text: 'La TV fa partire il brano e mostra 4 riquadri colorati; lo smartphone mostra gli stessi 4 pulsanti Rosso, Blu, Giallo e Verde. Bisogna indovinare titolo, artista o anno. Rispondere in fretta fa guadagnare il bonus tempo.' },
-      { title: 'Linea del tempo (stile Hitster)', text: 'Ogni squadra ha una linea del tempo con i brani gia indovinati. Parte un nuovo brano: dal telefono la squadra sceglie in quale posizione inserirlo, in base all\'anno. Se l\'anno e giusto il brano entra in linea e vale punti; altrimenti passa il turno. Il primo brano di ogni squadra apre la linea senza sfida.' }
+      { title: 'Linea del tempo (stile Hitster)', text: 'Ogni squadra ha una linea del tempo con i brani gia indovinati. Parte un nuovo brano: dal telefono la squadra sceglie in quale posizione inserirlo, in base all\'anno. Se l\'anno e giusto il brano entra in linea e vale punti; altrimenti passa il turno. Il primo brano di ogni squadra apre la linea senza sfida.' },
+      { title: 'Riconosci (cantanti, attori e film)', text: 'La TV mostra un indizio scritto e 4 risposte colorate; non c\'e musica da ascoltare. Lo smartphone mostra gli stessi 4 pulsanti. Si indovina il cantante, l\'attore o il film musicale descritto dalla scheda. Dopo la risposta compare una breve spiegazione.' }
     ]);
     exampleFrame(ctx, 'Esempio visivo: sfida a 4 risposte (la risposta corretta e il 1965) e linea del tempo', 150, function (d, x, y, w) {
       const options = ['1962', '1965', '1967', '1969'];
@@ -657,7 +658,11 @@
     doc.paragraph(
       'Ogni traccia e descritta nel JSON del pacchetto con battiti per minuto (bpm), strumento, una sequenza "melodia" e una "basso" fatte di coppie [nota, durata in battiti]. Il motore audio del browser (js/audio-engine.js) converte le note in frequenze (La4 = 440 Hz) e le programma con AudioContext.currentTime: non serve scaricare nessun file.'
     );
-    doc.heading('8.3 Musica MP3 personale', 2);
+    doc.heading('8.3 La pagina Riconosci (cantanti, attori e film musicali)', 2);
+    doc.paragraph(
+      'Nel pacchetto musicale ci sono tre sfide Riconosci: una sui cantanti, una sugli attori e una sui film musicali. Ogni scheda mostra un indizio originale con 4 nomi tra cui scegliere. Sono domande di cultura generale su personaggi e film reali: non contengono immagini, testi di canzoni o fotogrammi. Il conduttore puo scegliere la sfida con cui iniziare la fase musicale.'
+    );
+    doc.heading('8.4 Musica MP3 personale', 2);
     doc.paragraph(
       'Hai composto tu un brano o hai musica con licenza libera? Nel pacchetto puoi usare traccia.tipo "audio" con un file MP3 salvato in data/packs/audio/ ed elencato in assets. Al download del pacchetto il file viene copiato in IndexedDB come Blob: in partita viene letto offline da lì, senza internet. Imposta licenzaAudio nel pacchetto e carica solo musica tua o che hai il diritto di usare. In alternativa, dal pannello Gestione Offline puoi importare un pacchetto locale scegliendo il file JSON e gli MP3 dal dispositivo.'
     );
@@ -852,7 +857,7 @@
     }
     doc.heading('12.3 Creare un pacchetto o aggiungere MP3', 2);
     doc.paragraph(
-      'Ogni pacchetto e un file JSON in data/packs/ con schema, id, nome, versione, licenza, fasi (ruota, catena, pacchi, ghigliottina, musica) e, se servono MP3, i campi assets e licenzaAudio. Per pubblicare un nuovo pacchetto: crea il JSON con almeno 5 set per ogni fase offerta, aggiungi una voce in data/catalog.json con la stessa versione, aggiorna la versione quando cambi i contenuti. I quiz sono sotto licenza CC BY-SA 4.0; carica MP3 solo se li hai creati tu o se hai il diritto di distribuirli.'
+      'Ogni pacchetto e un file JSON in data/packs/ con schema, id, nome, versione, licenza, fasi (ruota, catena, pacchi, ghigliottina, musica) e, se servono MP3, i campi assets e licenzaAudio. Per pubblicare un nuovo pacchetto: crea il JSON con almeno 5 set per ogni fase offerta (i pacchetti ufficiali hanno 7 set per le fasi classiche e 10 per la musica), aggiungi una voce in data/catalog.json con la stessa versione, aggiorna la versione quando cambi i contenuti. Nella fase musica, oltre a tipo scelta e linea_tempo, e supportato tipo riconosci con categoria, soggetto, indizio, spiegazione, opzioni e corretta. I quiz sono sotto licenza CC BY-SA 4.0; carica MP3 solo se li hai creati tu o se hai il diritto di distribuirli.'
     );
   }
 
@@ -926,8 +931,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.5.1" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.5.1.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.6.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.6.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -937,9 +942,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.5.1" e Gestione Offline con Motore 1.5.1 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.6.0" e Gestione Offline con Motore 1.6.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.5.1 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.6.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -975,7 +980,7 @@
       { title: 'Neura, conduttrice virtuale (opzionale)', text: 'Personaggio disattivato di default: legge battute scritte nel gioco e, se il browser lo permette, le pronuncia con la sintesi vocale integrata. Nessun servizio esterno, nessuna connessione: si attiva e si spegne dalla barra in alto e le regole del gioco non cambiano.' },
       { title: 'Codice (HTML, CSS, JavaScript, Service Worker, icone, PDF kit)', text: 'MIT License - puoi usare, modificare e ridistribuire il codice anche per scopi commerciali, citando l\'autore e la licenza.' },
       { title: 'Dati e contenuti dei quiz (data/catalog.json, data/packs/*.json)', text: 'CC BY-SA 4.0 - puoi copiare e modificare i quiz citando Catena d\'Oro: TV Party Edition e condividendo le opere derivate con la stessa licenza.' },
-      { title: 'File audio dell\'utente', text: 'Seguono la licenza dichiarata nel campo licenzaAudio del pacchetto. Il pacchetto musicale ufficiale contiene solo melodie originali sintetizzate.' }
+      { title: 'File audio dell\'utente', text: 'Seguono la licenza dichiarata nel campo licenzaAudio del pacchetto. Il pacchetto musicale ufficiale contiene solo melodie originali sintetizzate; le schede Riconosci citano nomi reali di cantanti, attori e film senza immagini ne testi protetti.' }
     ]);
     doc.callout('Marchi e affiliazione', 'I nomi dei format televisivi citati (L\'Eredita, Affari Tuoi, La Ruota della Fortuna, Reazione a Catena) e i nomi di giochi da tavolo o app (Hitster, SongPop, Sarabanda) appartengono ai rispettivi titolari. Catena d\'Oro e un gioco amatoriale indipendente, non affiliato, sponsorizzato o approvato da tali titolari: i format sono solo fonte di ispirazione.');
   }
@@ -1017,7 +1022,7 @@
         ['2. Intesa a Catena', '60 secondi, 3 parole: il suggeritore vede la parola segreta sul telefono, gli altri indovinano. Tasti INDOVINATA e PASSO.'],
         ['3. Pacchi Imprevisto', 'Apri i tuoi 10 pacchi bonus/malus e vota ACCETTA o RIFIUTA le offerte del Dottore (come ad Affari Tuoi).'],
         ['4. Ultima Ghigliottina', 'Scegli Blu o Rosso nelle 5 coppie, il montepremi si dimezza a ogni errore, poi scrivi in segreto la Parola Finale (come a L\'Eredita).'],
-        ['5. Giradischi d\'Oro', 'Ascolta la melodia e indovina titolo, artista o anno con i 4 pulsanti colorati; oppure colloca il brano sulla linea del tempo.' ]
+        ['5. Giradischi d\'Oro', 'Ascolta la melodia e indovina titolo, artista o anno con i 4 pulsanti colorati; colloca il brano sulla linea del tempo; nella pagina Riconosci indovina cantanti, attori e film musicali da un indizio.' ]
       ],
       fontSize: 8.6
     });
@@ -1056,7 +1061,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.5.1';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.6.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1401,7 +1406,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.5.1') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.6.0') + '.pdf';
   }
 
   function openGuide(variant) {

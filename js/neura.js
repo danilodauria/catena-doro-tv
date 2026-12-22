@@ -248,6 +248,14 @@
       "Era «{title}» di {artist}, anno {year}. Nessuno ha indovinato: avanti con il prossimo!",
       "Brano rivelato: «{title}» di {artist} ({year}). La prossima è vostra!"
     ],
+    'riconosci-reveal:ok': [
+      "Era «{title}» ({categoria}). Chi ha indovinato sorride!",
+      "Scheda svelata: «{title}» ({categoria}). Bel colpo!"
+    ],
+    'riconosci-reveal:ko': [
+      "Era «{title}» ({categoria}). Nessuno ha indovinato: avanti con la prossima scheda!",
+      "Risposta svelata: «{title}» ({categoria}). La prossima è vostra!"
+    ],
     'musica-answer:ok': [
       "{name} risponde per primo: melodia azzeccata!",
       "Colpo di fulmine per {name}: risposta giusta in un lampo!"
@@ -377,6 +385,7 @@
       final: ev.result && ev.result.soluzione ? ev.result.soluzione : '',
       title: ev.reveal && ev.reveal.titolo ? ev.reveal.titolo : '',
       artist: ev.reveal && ev.reveal.artista ? ev.reveal.artista : '',
+      categoria: ev.reveal && ev.reveal.categoria ? ev.reveal.categoria : '',
       year: ev.reveal && ev.reveal.anno ? ev.reveal.anno : '',
       time: round ? (round.remaining !== undefined ? round.remaining : round.finalRemaining !== undefined ? round.finalRemaining : '') : '',
       num: round && round.coppiaIndex !== undefined ? round.coppiaIndex + 1 : round && round.qIndex !== undefined ? round.qIndex + 1 : '',
@@ -437,7 +446,8 @@
       lines = LINES['ghigliottina-finale:ok'];
     } else if (ev.kind === 'musica-reveal') {
       const anyCorrect = ev.reveal && ev.reveal.details && ev.reveal.details.some(function (d) { return d.giusto; });
-      lines = LINES['musica-reveal:' + (anyCorrect ? 'ok' : 'ko')];
+      const riconosci = ev.reveal && ev.reveal.tipo === 'riconosci';
+      lines = LINES[(riconosci ? 'riconosci-reveal:' : 'musica-reveal:') + (anyCorrect ? 'ok' : 'ko')];
     } else if (ev.kind === 'musica-answer') {
       lines = LINES['musica-answer:' + (ev.giusto ? 'ok' : 'ko')];
     } else if (round && round.finished && LINES['round-finished:' + phase]) {

@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Codice QR nella sala d'attesa TV: inquadrandolo con il telefono si apre il Telecomando con il link ?role=controller e il codice stanza già scritto. Libreria locale lean-qr (MIT, offline). PDF rigenerati."
+    "notes": "Pagina Riconosci nel Giradischi d'Oro: schede con indizi su cantanti, attori e film musicali. Pacchetti aggiornati alla versione 1.1.0: più set, offerte extra, brani nuovi e schede Riconosci. PDF rigenerati."
   },
   "guides": {
     "completa": {
@@ -24,90 +24,98 @@
     {
       "id": "base",
       "name": "Pacchetto Base",
-      "version": "1.0.0",
-      "releasedAt": "2026-12-21",
+      "version": "1.1.0",
+      "releasedAt": "2026-12-22",
       "file": "./data/packs/base.json",
-      "bytes": 21288,
+      "bytes": 42301,
       "minCoreVersion": "1.0.0",
       "license": "CC BY-SA 4.0",
       "sets": {
-        "ruota": 5,
-        "catena": 5,
-        "pacchi": 5,
-        "ghigliottina": 5
+        "ruota": 7,
+        "catena": 7,
+        "pacchi": 7,
+        "ghigliottina": 7
       },
       "tags": [
         "proverbi",
         "quotidiano",
-        "famiglia"
+        "famiglia",
+        "cucina",
+        "viaggio"
       ],
-      "description": "Il pacchetto di partenza: proverbi, modi di dire, parole di uso quotidiano, pacchi e ghigliottine per ogni serata."
+      "description": "Il pacchetto di partenza, rinnovato: proverbi, modi di dire, parole di uso quotidiano, pacchi e ghigliottine per ogni serata. Ora con 7 set per fase e offerte extra."
     },
     {
       "id": "cinema-tv",
       "name": "Cinema & TV",
-      "version": "1.0.0",
-      "releasedAt": "2026-12-21",
+      "version": "1.1.0",
+      "releasedAt": "2026-12-22",
       "file": "./data/packs/cinema-tv.json",
-      "bytes": 21517,
+      "bytes": 42794,
       "minCoreVersion": "1.0.0",
       "license": "CC BY-SA 4.0",
       "sets": {
-        "ruota": 5,
-        "catena": 5,
-        "pacchi": 5,
-        "ghigliottina": 5
+        "ruota": 7,
+        "catena": 7,
+        "pacchi": 7,
+        "ghigliottina": 7
       },
       "tags": [
         "cinema",
         "televisione",
-        "spettacolo"
+        "spettacolo",
+        "festival"
       ],
-      "description": "Film, programmi TV, generi, festival e parole del set: un pacchetto per chi vive di schermo grande e piccolo."
+      "description": "Film, programmi TV, generi, festival e parole del set: un pacchetto per chi vive di schermo grande e piccolo. Ora con 7 set per fase e offerte extra."
     },
     {
       "id": "cultura",
       "name": "Cultura Generale",
-      "version": "1.0.0",
-      "releasedAt": "2026-12-21",
+      "version": "1.1.0",
+      "releasedAt": "2026-12-22",
       "file": "./data/packs/cultura.json",
-      "bytes": 21557,
+      "bytes": 42699,
       "minCoreVersion": "1.0.0",
       "license": "CC BY-SA 4.0",
       "sets": {
-        "ruota": 5,
-        "catena": 5,
-        "pacchi": 5,
-        "ghigliottina": 5
+        "ruota": 7,
+        "catena": 7,
+        "pacchi": 7,
+        "ghigliottina": 7
       },
       "tags": [
         "scuola",
         "storia",
         "scienza",
-        "arte"
+        "arte",
+        "spazio"
       ],
-      "description": "Letteratura, scienza, storia, arte e geografia: il pacchetto per le serate da veri secchioni."
+      "description": "Letteratura, scienza, storia, arte e geografia: il pacchetto per le serate da veri secchioni. Ora con 7 set per fase e offerte extra."
     },
     {
       "id": "musica",
       "name": "Pacchetto Musicale: Il Giradischi d'Oro",
-      "version": "1.0.0",
-      "releasedAt": "2026-12-21",
+      "version": "1.1.0",
+      "releasedAt": "2026-12-22",
       "file": "./data/packs/musica.json",
-      "bytes": 65286,
-      "minCoreVersion": "1.1.0",
+      "bytes": 124958,
+      "minCoreVersion": "1.6.0",
       "license": "CC BY-SA 4.0",
       "assets": [],
       "sets": {
-        "musica": 5
+        "musica": 10
       },
       "tags": [
         "musica",
         "anni 60-2010",
         "ascolto",
-        "linea del tempo"
+        "linea del tempo",
+        "cantanti",
+        "attori",
+        "film musicali",
+        "riconosci"
       ],
-      "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 20 brani originali sintetizzati con la Web Audio API (anni '60-'10), da indovinare per titolo, artista o anno e da collocare sulla linea del tempo."
+      "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 28 brani originali sintetizzati con la Web Audio API (anni '60-'10), la pagina Riconosci (cantanti, attori e film musicali) e la linea del tempo."
     }
   ]
 }

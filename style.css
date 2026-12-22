@@ -2174,6 +2174,27 @@ input[type="range"] {
   color: var(--gold);
 }
 
+.riconosci-card {
+  padding: 14px 18px;
+  margin: 10px 0 12px;
+  border-radius: 16px;
+  background: rgba(247, 215, 106, 0.09);
+  border: 1px solid rgba(247, 215, 106, 0.4);
+}
+
+.riconosci-card .eyebrow {
+  margin: 0 0 4px;
+  color: var(--gold);
+}
+
+.riconosci-card__text {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .rosso-text { color: #ff8a80; }
 .blu-text { color: #8ab4ff; }
 .giallo-text { color: #ffe066; }

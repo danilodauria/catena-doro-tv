@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.5.1 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.6.0 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -10,16 +10,18 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Zero dipendenze obbligatorie**: si ospita gratis su **GitHub Pages**.
 - **Dual-screen**: Smart TV come schermo principale (HOST), smartphone come
   controller (CLIENT), oppure modalità a tavolo unico con un solo dispositivo.
-- **Quiz musicale incluso**: quinta fase "Il Giradischi d'Oro" con melodie
+- **Quiz musicale incluso**: quinta fase "Il Giradischi d'Oro" con 28 melodie
   originali sintetizzate in Web Audio API, sfide a 4 pulsanti colorati (stile
-  SongPop), linea del tempo da ordinare (stile Hitster) e supporto per MP3
-  propri caricati dall'utente.
+  SongPop), linea del tempo da ordinare (stile Hitster), la pagina **Riconosci**
+  (cantanti, attori e film musicali da indovinare) e supporto per MP3 propri
+  caricati dall'utente.
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.5.1).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.6.0).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
-> quattro pacchetti quiz (tre classici + quello musicale `musica.json`),
+> quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
+> fase e quello musicale `musica.json` con 10 sfide),
 > interfaccia TV/telefono/tavolo (`index.html`, `style.css`, `js/app.js`,
 > `js/game-ui.js`), motore audio (`js/audio-engine.js`), gestione offline e
 > aggiornamenti granulari (`js/storage-updater.js`), **guide PDF
@@ -50,7 +52,7 @@ catena-doro/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.5.1)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.6.0)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -136,9 +138,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.5.1» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.5.1». |
+| Versione | Il footer mostra «Motore v1.6.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.6.0». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.5.1` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.6.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -403,11 +405,12 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.5.1` (include la fase musicale, le guide PDF,
-gli STEP 3 completi, Neura, il collegamento online verificato e la Modalità TV
-con telecomando, schermo intero e Tavolo unico diretto sulla TV).
+Versione attuale del Core: `1.6.0` (include la fase musicale con la pagina
+Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
+collegamento online verificato e la Modalità TV con telecomando, schermo intero
+e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.5.1` → `1.5.2`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.6.0` → `1.6.1`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 
@@ -513,7 +516,7 @@ Ogni passo ha:
 
 ### Fase 3 — I Pacchi Imprevisto (`fasi.pacchi`)
 
-Ogni set ha `id`, `titolo`, `pacchi` (10 elementi) e `offerte` (3 elementi).
+Ogni set ha `id`, `titolo`, `pacchi` (10 elementi) e `offerte` (da 3 a 4 elementi).
 
 - **Pacco**: `{ "numero": 1, "tipo": "bonus" | "malus", "punti": 5,
   "descrizione": "..." }`. Un pacco bonus aggiunge `punti` alla squadra che lo
@@ -551,20 +554,22 @@ pulsantiera (Rosso, Blu, Giallo, Verde). I brani del pacchetto ufficiale sono
 protetto da copyright, tutto offline.
 
 Ogni set ("sfida") ha `id`, `titolo`, `decennio`, `durata_turno` (secondi),
-`punti` (`{ "base": 10, "bonus_tempo": 5 }`) e `domande` (4 elementi).
+`punti` (`{ "base": 10, "bonus_tempo": 5 }`) e `domande` (da 4 a 6 elementi;
+i brani sintetizzati ufficiali ne hanno 5, le schede Riconosci 6).
 
 Ogni domanda ha:
 
 | Campo | Tipo | Significato |
 | --- | --- | --- |
 | `id` | stringa | Identificativo univoco |
-| `tipo` | `"scelta"` o `"linea_tempo"` | Sfida a 4 risposte oppure collocazione sulla linea del tempo |
-| `modalita` | `"titolo"`, `"artista"`, `"anno"` | Cosa bisogna indovinare |
-| `titolo`, `artista`, `anno`, `genere` | testo / numero | Metadati del brano |
-| `traccia` | oggetto | Come suonare il brano (vedi sotto) |
-| `opzioni` | array di 4 stringhe | Solo per `tipo: "scelta"`: le 4 risposte |
-| `corretta` | numero 0–3 | Solo per `tipo: "scelta"`: indice della risposta giusta |
+| `tipo` | `"scelta"`, `"linea_tempo"` o `"riconosci"` | Sfida a 4 risposte, collocazione sulla linea del tempo o scheda Riconosci |
+| `modalita` | `"titolo"`, `"artista"`, `"anno"`, `"riconosci"` | Cosa bisogna indovinare |
+| `titolo`, `artista`, `anno`, `genere` | testo / numero | Metadati del brano (per Riconosci: `titolo` = nome del soggetto) |
+| `traccia` | oggetto | Come suonare il brano (vedi sotto); assente in Riconosci |
+| `opzioni` | array di 4 stringhe | Solo per `tipo: "scelta"` o `"riconosci"`: le 4 risposte |
+| `corretta` | numero 0–3 | Solo per `tipo: "scelta"` o `"riconosci"`: indice della risposta giusta |
 | `istruzione` | stringa | Solo per `linea_tempo`: testo mostrato sul telefono |
+| `categoria`, `soggetto`, `indizio`, `spiegazione` | stringhe | Solo per `tipo: "riconosci"`: tipo di soggetto (`Cantante`, `Attore`, `Film`), nome da indovinare, indizio mostrato sulla TV e spiegazione dopo la risposta |
 
 **Le due modalità di gioco**
 
@@ -576,6 +581,12 @@ Ogni domanda ha:
   sceglie in quale posizione inserirlo tra quelli già presenti. Se l'anno è
   giusto, il brano entra in linea e vale punti; altrimenti passa il turno. Il
   primo brano di ogni squadra apre la linea senza sfida.
+- **Riconosci (cantanti, attori e film musicali)** — la TV mostra un indizio
+  scritto e 4 risposte colorate; lo smartphone mostra gli stessi 4 pulsanti.
+  Non c'è musica da ascoltare: si indovina il cantante, l'attore o il film
+  musicale descritto dalla scheda. Il pacchetto musicale 1.1.0 ha tre sfide
+  Riconosci (6 schede ciascuna). Gli indizi e le spiegazioni sono testi
+  originali; non ci sono immagini, testi di canzoni o fotogrammi.
 
 **Traccia sintetizzata (Web Audio API)**
 

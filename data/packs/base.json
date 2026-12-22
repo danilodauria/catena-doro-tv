@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "base",
   "name": "Pacchetto Base",
-  "version": "1.0.0",
-  "releasedAt": "2026-12-21",
+  "version": "1.1.0",
+  "releasedAt": "2026-12-22",
   "license": "CC BY-SA 4.0",
   "language": "it-IT",
-  "description": "Il pacchetto di partenza: proverbi, modi di dire, parole di uso quotidiano, pacchi e ghigliottine per ogni serata.",
+  "description": "Il pacchetto di partenza, rinnovato: proverbi, modi di dire, parole di uso quotidiano, pacchi e ghigliottine per ogni serata. Ora con 7 set per fase e offerte extra.",
   "fasi": {
     "ruota": [
       {
@@ -48,6 +48,22 @@
         "suggerimento": "Le ore del mattino sono le più preziose per lavorare e decidere.",
         "punti_consonante": 150,
         "costo_vocale": 75
+      },
+      {
+        "id": "ruota-base-06",
+        "categoria": "Proverbio",
+        "frase": "CHI TROVA UN AMICO TROVA UN TESORO",
+        "suggerimento": "Dice che un vero amico vale più di ogni ricchezza.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-base-07",
+        "categoria": "Espressione",
+        "frase": "NON VEDERE L'ORA",
+        "suggerimento": "Desiderare con impazienza che arrivi un momento.",
+        "punti_consonante": 100,
+        "costo_vocale": 50
       }
     ],
     "catena": [
@@ -60,19 +76,31 @@
             "parola": "ELEFANTE",
             "categoria": "Animale",
             "indizio": "È il più grande animale terrestre e ha una proboscide.",
-            "vietate": ["proboscide", "zanne", "Africa"]
+            "vietate": [
+              "proboscide",
+              "zanne",
+              "Africa"
+            ]
           },
           {
             "parola": "FARFALLA",
             "categoria": "Animale",
             "indizio": "Nasce da un bruco e ha ali colorate.",
-            "vietate": ["ali", "bruco", "colorata"]
+            "vietate": [
+              "ali",
+              "bruco",
+              "colorata"
+            ]
           },
           {
             "parola": "TARTARUGA",
             "categoria": "Animale",
             "indizio": "Ha il guscio e cammina molto piano.",
-            "vietate": ["guscio", "lenta", "coniglio"]
+            "vietate": [
+              "guscio",
+              "lenta",
+              "coniglio"
+            ]
           }
         ]
       },
@@ -85,19 +113,31 @@
             "parola": "CARBONARA",
             "categoria": "Piatto tipico",
             "indizio": "Pasta romana con uovo, guanciale e pecorino.",
-            "vietate": ["pasta", "guanciale", "uovo"]
+            "vietate": [
+              "pasta",
+              "guanciale",
+              "uovo"
+            ]
           },
           {
             "parola": "TIRAMISÙ",
             "categoria": "Dolce",
             "indizio": "Dolce al cucchiaio con caffè, savoiardi e mascarpone.",
-            "vietate": ["dolce", "caffè", "mascarpone"]
+            "vietate": [
+              "dolce",
+              "caffè",
+              "mascarpone"
+            ]
           },
           {
             "parola": "PIZZA",
             "categoria": "Piatto tipico",
             "indizio": "Regina di Napoli, cotta nel forno a legna.",
-            "vietate": ["Napoli", "forno", "margherita"]
+            "vietate": [
+              "Napoli",
+              "forno",
+              "margherita"
+            ]
           }
         ]
       },
@@ -110,19 +150,31 @@
             "parola": "PALLANUOTO",
             "categoria": "Sport",
             "indizio": "Sport di squadra che si gioca in piscina con una palla.",
-            "vietate": ["piscina", "palla", "nuoto"]
+            "vietate": [
+              "piscina",
+              "palla",
+              "nuoto"
+            ]
           },
           {
             "parola": "MARATONA",
             "categoria": "Sport",
             "indizio": "Corsa di 42 chilometri e 195 metri.",
-            "vietate": ["corsa", "chilometri", "atletica"]
+            "vietate": [
+              "corsa",
+              "chilometri",
+              "atletica"
+            ]
           },
           {
             "parola": "SCHERMA",
             "categoria": "Sport",
             "indizio": "Sport con fioretto, sciabola e spada.",
-            "vietate": ["spada", "fioretto", "maschera"]
+            "vietate": [
+              "spada",
+              "fioretto",
+              "maschera"
+            ]
           }
         ]
       },
@@ -135,19 +187,31 @@
             "parola": "VULCANO",
             "categoria": "Geografia",
             "indizio": "Isola siciliana delle Eolie, famosa per le sue cave di pomice.",
-            "vietate": ["isola", "Sicilia", "Eolie"]
+            "vietate": [
+              "isola",
+              "Sicilia",
+              "Eolie"
+            ]
           },
           {
             "parola": "GONDOLA",
             "categoria": "Geografia",
             "indizio": "Imbarcazione tipica dei canali di Venezia.",
-            "vietate": ["Venezia", "canale", "barca"]
+            "vietate": [
+              "Venezia",
+              "canale",
+              "barca"
+            ]
           },
           {
             "parola": "COLOSSEO",
             "categoria": "Geografia",
             "indizio": "L'anfiteatro romano più famoso del mondo.",
-            "vietate": ["Roma", "anfiteatro", "gladiatori"]
+            "vietate": [
+              "Roma",
+              "anfiteatro",
+              "gladiatori"
+            ]
           }
         ]
       },
@@ -160,19 +224,105 @@
             "parola": "CHITARRA",
             "categoria": "Musica",
             "indizio": "Strumento a corde con sei corde e un manico lungo.",
-            "vietate": ["corde", "strumento", "suono"]
+            "vietate": [
+              "corde",
+              "strumento",
+              "suono"
+            ]
           },
           {
             "parola": "BATTERIA",
             "categoria": "Musica",
             "indizio": "Strumento a percussione fatto di tamburi e piatti.",
-            "vietate": ["percussione", "bacchette", "tamburo"]
+            "vietate": [
+              "percussione",
+              "bacchette",
+              "tamburo"
+            ]
           },
           {
             "parola": "ARMONICA",
             "categoria": "Musica",
             "indizio": "Piccolo strumento a fiato che si suona con la bocca.",
-            "vietate": ["bocca", "soffiare", "metallo"]
+            "vietate": [
+              "bocca",
+              "soffiare",
+              "metallo"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-base-06",
+        "titolo": "La cucina di casa",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "FORCHETTA",
+            "categoria": "Posate",
+            "indizio": "Si usa per mangiare i primi piatti e tiene il cibo infilzato.",
+            "vietate": [
+              "coltello",
+              "cucchiaio",
+              "pasta"
+            ]
+          },
+          {
+            "parola": "PADELLA",
+            "categoria": "Pentola",
+            "indizio": "Ha il manico lungo e serve per friggere o saltare i cibi.",
+            "vietate": [
+              "friggere",
+              "olio",
+              "fuoco"
+            ]
+          },
+          {
+            "parola": "TOVAGLIOLO",
+            "categoria": "Tavola",
+            "indizio": "Si appoggia sulle ginocchia durante il pranzo e si sporca spesso.",
+            "vietate": [
+              "tavolo",
+              "bocca",
+              "carta"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-base-07",
+        "titolo": "In viaggio",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "VALIGIA",
+            "categoria": "Bagaglio",
+            "indizio": "Contiene i vestiti quando si parte per una vacanza.",
+            "vietate": [
+              "aeroporto",
+              "treno",
+              "borsa"
+            ]
+          },
+          {
+            "parola": "BIGLIETTO",
+            "categoria": "Viaggio",
+            "indizio": "Serve per salire sul treno o per entrare al cinema.",
+            "vietate": [
+              "treno",
+              "cinema",
+              "controllore"
+            ]
+          },
+          {
+            "parola": "AEREO",
+            "categoria": "Trasporto",
+            "indizio": "Vola tra le nuvole e decolla in pista.",
+            "vietate": [
+              "pilota",
+              "ali",
+              "cielo"
+            ]
           }
         ]
       }
@@ -182,38 +332,127 @@
         "id": "pacchi-base-01",
         "titolo": "Pacchi di benvenuto",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Cestino di prodotti tipici"},
-          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Multa per eccesso di entusiasmo"},
-          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Buono regalo per la pizzeria"},
-          {"numero": 4, "tipo": "malus", "punti": 4, "descrizione": "Bolletta della luce salata"},
-          {"numero": 5, "tipo": "bonus", "punti": 4, "descrizione": "Mazzo di carte nuovo"},
-          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Biglietti per il cinema"},
-          {"numero": 7, "tipo": "malus", "punti": 2, "descrizione": "Pacco smarrito e poi ritrovato"},
-          {"numero": 8, "tipo": "bonus", "punti": 10, "descrizione": "Primo premio della lotteria del quartiere"},
-          {"numero": 9, "tipo": "bonus", "punti": 3, "descrizione": "Caffè e cornetto per tutti"},
-          {"numero": 10, "tipo": "malus", "punti": 5, "descrizione": "Tassa sul telecomando"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Cestino di prodotti tipici"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Multa per eccesso di entusiasmo"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Buono regalo per la pizzeria"
+          },
+          {
+            "numero": 4,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Bolletta della luce salata"
+          },
+          {
+            "numero": 5,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Mazzo di carte nuovo"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Biglietti per il cinema"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Pacco smarrito e poi ritrovato"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Primo premio della lotteria del quartiere"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Caffè e cornetto per tutti"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Tassa sul telecomando"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-base-01-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Il Dottore propone 7 punti subito se rinunci al prossimo pacco. Accetti?",
-            "accetta": {"tipo": "aggiungi", "valore": 7, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-01-offerta-2",
             "titolo": "Scambio alla pari",
             "testo": "Rubi 5 punti alla squadra in testa al tabellone. Affare fatto?",
-            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-01-offerta-3",
             "titolo": "Pacco misterioso",
             "testo": "Un pacco extra sigillato: dentro può esserci un tesoro o una beffa. Lo apri?",
-            "accetta": {"tipo": "aggiungi", "valore": 4, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 4,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-01-offerta-4",
+            "titolo": "Offerta del vicino",
+            "testo": "Il vicino offre 6 punti se gli presti il telecomando per tutta la serata. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -221,38 +460,127 @@
         "id": "pacchi-base-02",
         "titolo": "Notte in trattoria",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 4, "descrizione": "Antipasto misto della casa"},
-          {"numero": 2, "tipo": "bonus", "punti": 7, "descrizione": "Tagliere di salumi e formaggi"},
-          {"numero": 3, "tipo": "malus", "punti": 3, "descrizione": "Conto delle bibite"},
-          {"numero": 4, "tipo": "bonus", "punti": 9, "descrizione": "Cena pagata da un amico"},
-          {"numero": 5, "tipo": "malus", "punti": 5, "descrizione": "Piatto rovesciato sul cameriere"},
-          {"numero": 6, "tipo": "bonus", "punti": 2, "descrizione": "Dolce della casa"},
-          {"numero": 7, "tipo": "bonus", "punti": 6, "descrizione": "Bottiglia di vino pregiato"},
-          {"numero": 8, "tipo": "malus", "punti": 4, "descrizione": "Mancia dimenticata sul tavolo"},
-          {"numero": 9, "tipo": "bonus", "punti": 8, "descrizione": "Sconto fedeltà del ristorante"},
-          {"numero": 10, "tipo": "malus", "punti": 2, "descrizione": "Coperto per dieci persone"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Antipasto misto della casa"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Tagliere di salumi e formaggi"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Conto delle bibite"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Cena pagata da un amico"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Piatto rovesciato sul cameriere"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 2,
+            "descrizione": "Dolce della casa"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Bottiglia di vino pregiato"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Mancia dimenticata sul tavolo"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Sconto fedeltà del ristorante"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Coperto per dieci persone"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-base-02-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Il Dottore offre il dolce: 6 punti in più se dici sì. Accetti?",
-            "accetta": {"tipo": "aggiungi", "valore": 6, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-02-offerta-2",
             "titolo": "Dividi il conto",
             "testo": "Tutte le squadre ricevono 3 punti. Il conto è alla romana: va bene?",
-            "accetta": {"tipo": "aggiungi", "valore": 3, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 3,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-base-02-offerta-3",
             "titolo": "Caffè corretto",
             "testo": "Un caffè corretto con 4 punti presi dalla squadra in testa. Lo ordini?",
-            "accetta": {"tipo": "trasferisci", "valore": 4, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 4,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-02-offerta-4",
+            "titolo": "Offerta del vicino",
+            "testo": "Il vicino offre 6 punti se gli presti il telecomando per tutta la serata. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -260,38 +588,127 @@
         "id": "pacchi-base-03",
         "titolo": "Gita fuori porta",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Biglietto del treno regionale"},
-          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Treno perso per un soffio"},
-          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Pranzo al sacco abbondante"},
-          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Cartolina ricordo spedita a casa"},
-          {"numero": 5, "tipo": "malus", "punti": 4, "descrizione": "Pioggia improvvisa senza ombrello"},
-          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Foto di gruppo venuta benissimo"},
-          {"numero": 7, "tipo": "malus", "punti": 2, "descrizione": "Scarpa bucata a metà strada"},
-          {"numero": 8, "tipo": "bonus", "punti": 9, "descrizione": "Camera con vista sul lago"},
-          {"numero": 9, "tipo": "bonus", "punti": 3, "descrizione": "Souvenir per tutti i compagni"},
-          {"numero": 10, "tipo": "malus", "punti": 5, "descrizione": "Multa per divieto di sosta"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Biglietto del treno regionale"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Treno perso per un soffio"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Pranzo al sacco abbondante"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Cartolina ricordo spedita a casa"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Pioggia improvvisa senza ombrello"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Foto di gruppo venuta benissimo"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Scarpa bucata a metà strada"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Camera con vista sul lago"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Souvenir per tutti i compagni"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Multa per divieto di sosta"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-base-03-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Cambio di programma: 8 punti subito, ma se rifiuti perdi 4 punti. Che fai?",
-            "accetta": {"tipo": "aggiungi", "valore": 8, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-03-offerta-2",
             "titolo": "Pacco extra",
             "testo": "Un pacco trovato sul treno: dentro c'è solo una tassa da 4 punti. Lo accetti?",
-            "accetta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-03-offerta-3",
             "titolo": "Prestito tra squadre",
             "testo": "Prendi 6 punti dalla squadra in testa per finanziare la gita. Firmi?",
-            "accetta": {"tipo": "trasferisci", "valore": 6, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-03-offerta-4",
+            "titolo": "Offerta del vicino",
+            "testo": "Il vicino offre 6 punti se gli presti il telecomando per tutta la serata. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -299,38 +716,127 @@
         "id": "pacchi-base-04",
         "titolo": "Festa in piazza",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 6, "descrizione": "Giro gratis sulla giostra"},
-          {"numero": 2, "tipo": "bonus", "punti": 3, "descrizione": "Zucchero filato grande"},
-          {"numero": 3, "tipo": "malus", "punti": 4, "descrizione": "Palloncino volato via"},
-          {"numero": 4, "tipo": "bonus", "punti": 10, "descrizione": "Vincita alla pesca di beneficenza"},
-          {"numero": 5, "tipo": "malus", "punti": 2, "descrizione": "Gelato sciolto sul vestito"},
-          {"numero": 6, "tipo": "bonus", "punti": 5, "descrizione": "Banco dei dolci tutto per te"},
-          {"numero": 7, "tipo": "malus", "punti": 5, "descrizione": "Secchio d'acqua dalla giostra"},
-          {"numero": 8, "tipo": "bonus", "punti": 7, "descrizione": "Schiuma party in piazza"},
-          {"numero": 9, "tipo": "bonus", "punti": 4, "descrizione": "Selfie con la banda del paese"},
-          {"numero": 10, "tipo": "malus", "punti": 3, "descrizione": "Multa per schiamazzi notturni"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Giro gratis sulla giostra"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Zucchero filato grande"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Palloncino volato via"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Vincita alla pesca di beneficenza"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Gelato sciolto sul vestito"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Banco dei dolci tutto per te"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Secchio d'acqua dalla giostra"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Schiuma party in piazza"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Selfie con la banda del paese"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Multa per schiamazzi notturni"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-base-04-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Pesca miracolosa: 10 punti se accetti, 5 in meno se rifiuti. Tentiamo?",
-            "accetta": {"tipo": "aggiungi", "valore": 10, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 5, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 5,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-04-offerta-2",
             "titolo": "Coro collettivo",
             "testo": "Tutte le squadre cantano in coro: 2 punti a testa, oppure 2 punti in meno a testa. Sì o no?",
-            "accetta": {"tipo": "aggiungi", "valore": 2, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 2,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-base-04-offerta-3",
             "titolo": "Sfida al baratto",
             "testo": "Baratti 5 punti della squadra in testa con un pacco di coriandoli. Affare?",
-            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-04-offerta-4",
+            "titolo": "Offerta del vicino",
+            "testo": "Il vicino offre 6 punti se gli presti il telecomando per tutta la serata. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -338,38 +844,353 @@
         "id": "pacchi-base-05",
         "titolo": "Salotto di casa",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 4, "descrizione": "Il tuo film preferito in TV"},
-          {"numero": 2, "tipo": "bonus", "punti": 6, "descrizione": "Divano tutto per te"},
-          {"numero": 3, "tipo": "malus", "punti": 3, "descrizione": "Telecomando scarico"},
-          {"numero": 4, "tipo": "malus", "punti": 5, "descrizione": "Wi-Fi che non prende"},
-          {"numero": 5, "tipo": "bonus", "punti": 8, "descrizione": "Maratona di una serie TV"},
-          {"numero": 6, "tipo": "bonus", "punti": 2, "descrizione": "Patatine e bibita fresca"},
-          {"numero": 7, "tipo": "malus", "punti": 4, "descrizione": "Ospite inatteso all'ora di cena"},
-          {"numero": 8, "tipo": "bonus", "punti": 9, "descrizione": "Pigiama party riuscito"},
-          {"numero": 9, "tipo": "bonus", "punti": 5, "descrizione": "Serata giochi in famiglia"},
-          {"numero": 10, "tipo": "malus", "punti": 2, "descrizione": "Sveglia presto domani mattina"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Il tuo film preferito in TV"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Divano tutto per te"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Telecomando scarico"
+          },
+          {
+            "numero": 4,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Wi-Fi che non prende"
+          },
+          {
+            "numero": 5,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Maratona di una serie TV"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 2,
+            "descrizione": "Patatine e bibita fresca"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Ospite inatteso all'ora di cena"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Pigiama party riuscito"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Serata giochi in famiglia"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Sveglia presto domani mattina"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-base-05-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Offerta lampo: 9 punti se dici sì, 4 in meno se dici no. Cosa scegli?",
-            "accetta": {"tipo": "aggiungi", "valore": 9, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-base-05-offerta-2",
             "titolo": "Pace domestica",
             "testo": "Tutte le squadre ricevono 4 punti, ma se rifiutate ne perdete 1. Va bene?",
-            "accetta": {"tipo": "aggiungi", "valore": 4, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 1, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 4,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 1,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-base-05-offerta-3",
             "titolo": "Cuscino rubato",
             "testo": "Rubi il cuscino e 4 punti alla squadra in testa. Lo fai?",
-            "accetta": {"tipo": "trasferisci", "valore": 4, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 4,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-05-offerta-4",
+            "titolo": "Offerta del vicino",
+            "testo": "Il vicino offre 6 punti se gli presti il telecomando per tutta la serata. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-base-06",
+        "titolo": "Pacchi del mercato",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Cesto di frutta di stagione"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Vasetto di miele artigianale"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Borsa della spesa che si rompe"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Sconto dal macellaio sotto casa"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Moneta da 2 euro persa per strada"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Mazzo di basilico profumato"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Pesce comprato e dimenticato in frigo"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Cesto regalo del banco dei formaggi"
+          },
+          {
+            "numero": 9,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Code infinite alla cassa"
+          },
+          {
+            "numero": 10,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Pane caldo appena sfornato"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-base-06-offerta-1",
+            "titolo": "Offerta del fruttivendolo",
+            "testo": "Il fruttivendolo ti regala 5 punti se compri un chilo di mele. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 5,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-06-offerta-2",
+            "titolo": "Offerta del capo del mercato",
+            "testo": "Il capo del mercato ti toglie 4 punti se salti la fila. Accetti?",
+            "accetta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-06-offerta-3",
+            "titolo": "Offerta della bilancia",
+            "testo": "Rubi 4 punti alla squadra in testa con una pesata fortunata. Accetti?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 4,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-base-07",
+        "titolo": "Pacchi della domenica",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Pranzo con i nonni"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Sveglia presto di domenica"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Passeggiata al parco"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Partita vinta dai tuoi colori"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Pioggia senza ombrello"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Film in famiglia sul divano"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Telefono scarico prima di cena"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Torta fatta in casa"
+          },
+          {
+            "numero": 9,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Calzino spaiato nel cassetto"
+          },
+          {
+            "numero": 10,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Dolce offerto dal bar sotto casa"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-base-07-offerta-1",
+            "titolo": "Offerta della nonna",
+            "testo": "La nonna offre 8 punti buoni se mangi un bis di torta. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-07-offerta-2",
+            "titolo": "Offerta del divano",
+            "testo": "Cedi 3 punti per un pisolino tranquillo. Accetti?",
+            "accetta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-base-07-offerta-3",
+            "titolo": "Offerta del vicino di casa",
+            "testo": "Porti via 5 punti alla squadra in testa con un gioco di carte. Accetti?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       }
@@ -380,13 +1201,44 @@
         "titolo": "Ghigliottina: la vita del mare",
         "montepremi": 100,
         "coppie": [
-          {"numero": 1, "blu": "SPADA", "rosso": "SCUDO", "corretta": "blu"},
-          {"numero": 2, "blu": "MARTELLO", "rosso": "GATTO", "corretta": "rosso"},
-          {"numero": 3, "blu": "CANE", "rosso": "CANGURO", "corretta": "blu"},
-          {"numero": 4, "blu": "VERDE", "rosso": "ROSSO", "corretta": "rosso"},
-          {"numero": 5, "blu": "FRESCO", "rosso": "CALDO", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "SPADA",
+            "rosso": "SCUDO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "MARTELLO",
+            "rosso": "GATTO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "CANE",
+            "rosso": "CANGURO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "VERDE",
+            "rosso": "ROSSO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 5,
+            "blu": "FRESCO",
+            "rosso": "CALDO",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["SPADA", "GATTO", "CANE", "ROSSO", "FRESCO"],
+        "indizi": [
+          "SPADA",
+          "GATTO",
+          "CANE",
+          "ROSSO",
+          "FRESCO"
+        ],
         "soluzione_finale": "PESCE",
         "nota": "Le cinque parole si legano a PESCE: pesce spada, pesce gatto, pesce cane, pesce rosso, pesce fresco."
       },
@@ -395,13 +1247,44 @@
         "titolo": "Ghigliottina: pagine e parole",
         "montepremi": 100,
         "coppie": [
-          {"numero": 1, "blu": "IGIENICA", "rosso": "MUSICALE", "corretta": "blu"},
-          {"numero": 2, "blu": "DEBITO", "rosso": "CREDITO", "corretta": "rosso"},
-          {"numero": 3, "blu": "ASTRONOMICA", "rosso": "GEOGRAFICA", "corretta": "rosso"},
-          {"numero": 4, "blu": "GIOCO", "rosso": "FUOCO", "corretta": "blu"},
-          {"numero": 5, "blu": "RICICLATA", "rosso": "LIQUIDA", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "IGIENICA",
+            "rosso": "MUSICALE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DEBITO",
+            "rosso": "CREDITO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "ASTRONOMICA",
+            "rosso": "GEOGRAFICA",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 4,
+            "blu": "GIOCO",
+            "rosso": "FUOCO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "RICICLATA",
+            "rosso": "LIQUIDA",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["IGIENICA", "CREDITO", "GEOGRAFICA", "GIOCO", "RICICLATA"],
+        "indizi": [
+          "IGIENICA",
+          "CREDITO",
+          "GEOGRAFICA",
+          "GIOCO",
+          "RICICLATA"
+        ],
         "soluzione_finale": "CARTA",
         "nota": "Le cinque parole si legano a CARTA: carta igienica, carta di credito, carta geografica, carta da gioco, carta riciclata."
       },
@@ -410,13 +1293,44 @@
         "titolo": "Ghigliottina: questione di minuti",
         "montepremi": 150,
         "coppie": [
-          {"numero": 1, "blu": "LIBERO", "rosso": "OCCUPATO", "corretta": "blu"},
-          {"numero": 2, "blu": "VUOTO", "rosso": "PIENO", "corretta": "rosso"},
-          {"numero": 3, "blu": "SUPPLEMENTARE", "rosso": "SOTTERRANEO", "corretta": "blu"},
-          {"numero": 4, "blu": "RIMANDATO", "rosso": "SCADUTO", "corretta": "rosso"},
-          {"numero": 5, "blu": "PASSATO", "rosso": "GELATO", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "LIBERO",
+            "rosso": "OCCUPATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "VUOTO",
+            "rosso": "PIENO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "SUPPLEMENTARE",
+            "rosso": "SOTTERRANEO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "RIMANDATO",
+            "rosso": "SCADUTO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 5,
+            "blu": "PASSATO",
+            "rosso": "GELATO",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["LIBERO", "PIENO", "SUPPLEMENTARE", "SCADUTO", "PASSATO"],
+        "indizi": [
+          "LIBERO",
+          "PIENO",
+          "SUPPLEMENTARE",
+          "SCADUTO",
+          "PASSATO"
+        ],
         "soluzione_finale": "TEMPO",
         "nota": "Le cinque parole si legano a TEMPO: tempo libero, tempo pieno, tempo supplementare, tempo scaduto, tempo passato."
       },
@@ -425,13 +1339,44 @@
         "titolo": "Ghigliottina: scintille",
         "montepremi": 150,
         "coppie": [
-          {"numero": 1, "blu": "INGEGNO", "rosso": "ARTIFICIO", "corretta": "rosso"},
-          {"numero": 2, "blu": "PAGLIA", "rosso": "FERRO", "corretta": "blu"},
-          {"numero": 3, "blu": "NEMICO", "rosso": "AMICO", "corretta": "rosso"},
-          {"numero": 4, "blu": "INCROCIATO", "rosso": "PARALLELO", "corretta": "blu"},
-          {"numero": 5, "blu": "PROFANO", "rosso": "SACRO", "corretta": "rosso"}
+          {
+            "numero": 1,
+            "blu": "INGEGNO",
+            "rosso": "ARTIFICIO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 2,
+            "blu": "PAGLIA",
+            "rosso": "FERRO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "NEMICO",
+            "rosso": "AMICO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 4,
+            "blu": "INCROCIATO",
+            "rosso": "PARALLELO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "PROFANO",
+            "rosso": "SACRO",
+            "corretta": "rosso"
+          }
         ],
-        "indizi": ["ARTIFICIO", "PAGLIA", "AMICO", "INCROCIATO", "SACRO"],
+        "indizi": [
+          "ARTIFICIO",
+          "PAGLIA",
+          "AMICO",
+          "INCROCIATO",
+          "SACRO"
+        ],
         "soluzione_finale": "FUOCO",
         "nota": "Le cinque parole si legano a FUOCO: fuoco d'artificio, fuoco di paglia, fuoco amico, fuoco incrociato, fuoco sacro."
       },
@@ -440,15 +1385,138 @@
         "titolo": "Ghigliottina: di notte nel cielo",
         "montepremi": 200,
         "coppie": [
-          {"numero": 1, "blu": "PIENA", "rosso": "VUOTA", "corretta": "blu"},
-          {"numero": 2, "blu": "VECCHIA", "rosso": "NUOVA", "corretta": "rosso"},
-          {"numero": 3, "blu": "CRESCENTE", "rosso": "MONTANTE", "corretta": "blu"},
-          {"numero": 4, "blu": "CIRCO", "rosso": "PARK", "corretta": "rosso"},
-          {"numero": 5, "blu": "MIELE", "rosso": "ZUCCHERO", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "PIENA",
+            "rosso": "VUOTA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "VECCHIA",
+            "rosso": "NUOVA",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "CRESCENTE",
+            "rosso": "MONTANTE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "CIRCO",
+            "rosso": "PARK",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 5,
+            "blu": "MIELE",
+            "rosso": "ZUCCHERO",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["PIENA", "NUOVA", "CRESCENTE", "PARK", "MIELE"],
+        "indizi": [
+          "PIENA",
+          "NUOVA",
+          "CRESCENTE",
+          "PARK",
+          "MIELE"
+        ],
         "soluzione_finale": "LUNA",
         "nota": "Le cinque parole si legano a LUNA: luna piena, luna nuova, luna crescente, luna park, luna di miele."
+      },
+      {
+        "id": "ghigliottina-base-06",
+        "titolo": "Ghigliottina: parole di terra",
+        "montepremi": 120,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "MOTO",
+            "rosso": "AUTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "COTTA",
+            "rosso": "CRUDA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "PIENO",
+            "rosso": "VUOTO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 4,
+            "blu": "SOTTO",
+            "rosso": "SOPRA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "FERMA",
+            "rosso": "MOSSA",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "MOTO",
+          "COTTA",
+          "VUOTO",
+          "SOTTO",
+          "FERMA"
+        ],
+        "soluzione_finale": "TERRA",
+        "nota": "Le cinque parole si legano a TERRA: terremoto, terracotta, terrapieno, sottoterra, terraferma."
+      },
+      {
+        "id": "ghigliottina-base-07",
+        "titolo": "Ghigliottina: a tavola",
+        "montepremi": 120,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "ROSSO",
+            "rosso": "VERDE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "BIANCO",
+            "rosso": "NERO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SANTO",
+            "rosso": "FREDDO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "COTTO",
+            "rosso": "CRUDO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "DOLCE",
+            "rosso": "SALATO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "ROSSO",
+          "BIANCO",
+          "SANTO",
+          "COTTO",
+          "DOLCE"
+        ],
+        "soluzione_finale": "VINO",
+        "nota": "Le cinque parole accompagnano VINO: rosso, bianco, santo, cotto, dolce."
       }
     ]
   }

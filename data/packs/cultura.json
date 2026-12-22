@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "cultura",
   "name": "Cultura Generale",
-  "version": "1.0.0",
-  "releasedAt": "2026-12-21",
+  "version": "1.1.0",
+  "releasedAt": "2026-12-22",
   "license": "CC BY-SA 4.0",
   "language": "it-IT",
-  "description": "Letteratura, scienza, storia, arte e geografia: il pacchetto per le serate da veri secchioni.",
+  "description": "Letteratura, scienza, storia, arte e geografia: il pacchetto per le serate da veri secchioni. Ora con 7 set per fase e offerte extra.",
   "fasi": {
     "ruota": [
       {
@@ -48,6 +48,22 @@
         "suggerimento": "Più si mangia e più viene fame.",
         "punti_consonante": 200,
         "costo_vocale": 100
+      },
+      {
+        "id": "ruota-cultura-06",
+        "categoria": "Massima latina",
+        "frase": "CARPE DIEM",
+        "suggerimento": "Orazio: cogli l'attimo, godi del presente.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      },
+      {
+        "id": "ruota-cultura-07",
+        "categoria": "Massima greca",
+        "frase": "CONOSCI TE STESSO",
+        "suggerimento": "Iscrizione del tempio di Apollo a Delfi, ripresa da Socrate.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
       }
     ],
     "catena": [
@@ -60,19 +76,31 @@
             "parola": "DANTE",
             "categoria": "Letteratura",
             "indizio": "Il poeta fiorentino autore della Divina Commedia.",
-            "vietate": ["Commedia", "Inferno", "poeta"]
+            "vietate": [
+              "Commedia",
+              "Inferno",
+              "poeta"
+            ]
           },
           {
             "parola": "PROMESSI",
             "categoria": "Letteratura",
             "indizio": "I Promessi Sposi di Alessandro Manzoni.",
-            "vietate": ["Manzoni", "sposi", "romanzo"]
+            "vietate": [
+              "Manzoni",
+              "sposi",
+              "romanzo"
+            ]
           },
           {
             "parola": "ODISSEA",
             "categoria": "Letteratura",
             "indizio": "Il poema di Omero con Ulisse e il ritorno a Itaca.",
-            "vietate": ["Ulisse", "Itaca", "Omero"]
+            "vietate": [
+              "Ulisse",
+              "Itaca",
+              "Omero"
+            ]
           }
         ]
       },
@@ -85,19 +113,31 @@
             "parola": "FOTOSINTESI",
             "categoria": "Scienza",
             "indizio": "Le piante producono zuccheri usando la luce e la clorofilla.",
-            "vietate": ["piante", "luce", "clorofilla"]
+            "vietate": [
+              "piante",
+              "luce",
+              "clorofilla"
+            ]
           },
           {
             "parola": "GRAVITÀ",
             "categoria": "Scienza",
             "indizio": "La mela di Newton e la caduta dei corpi.",
-            "vietate": ["mela", "Newton", "caduta"]
+            "vietate": [
+              "mela",
+              "Newton",
+              "caduta"
+            ]
           },
           {
             "parola": "DNA",
             "categoria": "Scienza",
             "indizio": "Contiene il codice genetico ed è una doppia elica.",
-            "vietate": ["geni", "eredità", "doppia elica"]
+            "vietate": [
+              "geni",
+              "eredità",
+              "doppia elica"
+            ]
           }
         ]
       },
@@ -110,19 +150,31 @@
             "parola": "CLEOPATRA",
             "categoria": "Storia",
             "indizio": "L'ultima regina d'Egitto, legata a Giulio Cesare e Marco Antonio.",
-            "vietate": ["Egitto", "regina", "faraone"]
+            "vietate": [
+              "Egitto",
+              "regina",
+              "faraone"
+            ]
           },
           {
             "parola": "COLOMBO",
             "categoria": "Storia",
             "indizio": "Il navigatore genovese che arrivò in America nel 1492.",
-            "vietate": ["1492", "America", "Genova"]
+            "vietate": [
+              "1492",
+              "America",
+              "Genova"
+            ]
           },
           {
             "parola": "NAPOLEONE",
             "categoria": "Storia",
             "indizio": "L'imperatore francese esiliato a Sant'Elena.",
-            "vietate": ["Francia", "imperatore", "Sant'Elena"]
+            "vietate": [
+              "Francia",
+              "imperatore",
+              "Sant'Elena"
+            ]
           }
         ]
       },
@@ -135,19 +187,31 @@
             "parola": "GIOCONDA",
             "categoria": "Arte",
             "indizio": "Il ritratto più famoso di Leonardo da Vinci, detto Monna Lisa.",
-            "vietate": ["Leonardo", "Monna Lisa", "ritratto"]
+            "vietate": [
+              "Leonardo",
+              "Monna Lisa",
+              "ritratto"
+            ]
           },
           {
             "parola": "BOTTICELLI",
             "categoria": "Arte",
             "indizio": "Dipinse La nascita di Venere a Firenze.",
-            "vietate": ["Venere", "nascita", "Firenze"]
+            "vietate": [
+              "Venere",
+              "nascita",
+              "Firenze"
+            ]
           },
           {
             "parola": "MICHELANGELO",
             "categoria": "Arte",
             "indizio": "Dipinse la Cappella Sistina e scolpì il David.",
-            "vietate": ["Sistina", "Cappella", "David"]
+            "vietate": [
+              "Sistina",
+              "Cappella",
+              "David"
+            ]
           }
         ]
       },
@@ -160,19 +224,105 @@
             "parola": "AMAZZONIA",
             "categoria": "Geografia",
             "indizio": "La foresta e il fiume più grandi del Sud America.",
-            "vietate": ["foresta", "fiume", "Sud America"]
+            "vietate": [
+              "foresta",
+              "fiume",
+              "Sud America"
+            ]
           },
           {
             "parola": "SAHARA",
             "categoria": "Geografia",
             "indizio": "Il grande deserto del Nord Africa.",
-            "vietate": ["deserto", "Africa", "sabbia"]
+            "vietate": [
+              "deserto",
+              "Africa",
+              "sabbia"
+            ]
           },
           {
             "parola": "EVEREST",
             "categoria": "Geografia",
             "indizio": "La cima più alta del mondo, in Himalaya.",
-            "vietate": ["cima", "Himalaya", "montagna"]
+            "vietate": [
+              "cima",
+              "Himalaya",
+              "montagna"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-cultura-06",
+        "titolo": "Pianeti del sistema solare",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "MARTE",
+            "categoria": "Astronomia",
+            "indizio": "Il pianeta rosso, con due piccole lune.",
+            "vietate": [
+              "rosso",
+              "pianeta",
+              "lune"
+            ]
+          },
+          {
+            "parola": "SATURNO",
+            "categoria": "Astronomia",
+            "indizio": "Il pianeta famoso per i suoi anelli spettacolari.",
+            "vietate": [
+              "anelli",
+              "pianeta",
+              "gas"
+            ]
+          },
+          {
+            "parola": "GIOVE",
+            "categoria": "Astronomia",
+            "indizio": "Il pianeta più grande del sistema solare, con la Grande Macchia Rossa.",
+            "vietate": [
+              "grande",
+              "pianeta",
+              "macchia"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-cultura-07",
+        "titolo": "Grandi esploratori",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "COLOMBO",
+            "categoria": "Storia",
+            "indizio": "Navigatore genovese che nel 1492 arrivò in America per conto della Spagna.",
+            "vietate": [
+              "America",
+              "1492",
+              "navi"
+            ]
+          },
+          {
+            "parola": "MAGELLANO",
+            "categoria": "Storia",
+            "indizio": "Navigatore portoghese che guidò la prima circumnavigazione del globo.",
+            "vietate": [
+              "globo",
+              "circumnavigazione",
+              "portoghese"
+            ]
+          },
+          {
+            "parola": "MARCO POLO",
+            "categoria": "Storia",
+            "indizio": "Mercante veneziano che raccontò il suo viaggio in Cina nel Milione.",
+            "vietate": [
+              "Venezia",
+              "Cina",
+              "Milione"
+            ]
           }
         ]
       }
@@ -182,38 +332,127 @@
         "id": "pacchi-cultura-01",
         "titolo": "Pacchi da biblioteca",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Libro prestato e restituito in tempo"},
-          {"numero": 2, "tipo": "bonus", "punti": 3, "descrizione": "Segnalibro d'epoca"},
-          {"numero": 3, "tipo": "malus", "punti": 4, "descrizione": "Multa per ritardo in biblioteca"},
-          {"numero": 4, "tipo": "bonus", "punti": 8, "descrizione": "Prima edizione trovata al mercatino"},
-          {"numero": 5, "tipo": "malus", "punti": 2, "descrizione": "Pagina strappata per sbaglio"},
-          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Enciclopedia completa in soffitta"},
-          {"numero": 7, "tipo": "malus", "punti": 5, "descrizione": "Tesi da consegnare entro domani"},
-          {"numero": 8, "tipo": "bonus", "punti": 9, "descrizione": "Vocabolario di latino ritrovato"},
-          {"numero": 9, "tipo": "bonus", "punti": 4, "descrizione": "Post-it colorati per tutti"},
-          {"numero": 10, "tipo": "malus", "punti": 3, "descrizione": "Sedia della biblioteca durissima"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Libro prestato e restituito in tempo"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Segnalibro d'epoca"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Multa per ritardo in biblioteca"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Prima edizione trovata al mercatino"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Pagina strappata per sbaglio"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Enciclopedia completa in soffitta"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Tesi da consegnare entro domani"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Vocabolario di latino ritrovato"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Post-it colorati per tutti"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Sedia della biblioteca durissima"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-cultura-01-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Prestito a sorpresa: 8 punti se accetti, 4 in meno se rifiuti. Che fai?",
-            "accetta": {"tipo": "aggiungi", "valore": 8, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-cultura-01-offerta-2",
             "titolo": "Silenzio in sala",
             "testo": "Tutte le squadre ricevono 3 punti. Se rifiutate, ne perdete 2 a testa per il rumore. Sì?",
-            "accetta": {"tipo": "aggiungi", "valore": 3, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 3,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-cultura-01-offerta-3",
             "titolo": "Scambio di libri",
             "testo": "Scambi un libro e prendi 5 punti alla squadra in testa. Lo fai?",
-            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-01-offerta-4",
+            "titolo": "Offerta del professore",
+            "testo": "Il professore dà 6 punti se rispondi a una domanda in più. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -221,38 +460,127 @@
         "id": "pacchi-cultura-02",
         "titolo": "Museo e monumenti",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 6, "descrizione": "Biglietto salta fila"},
-          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Museo chiuso per sciopero"},
-          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Visita guidata appassionante"},
-          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Cartolina dal Colosseo"},
-          {"numero": 5, "tipo": "malus", "punti": 5, "descrizione": "Scalinata infinita da salire"},
-          {"numero": 6, "tipo": "bonus", "punti": 3, "descrizione": "Audio-guida funzionante"},
-          {"numero": 7, "tipo": "bonus", "punti": 10, "descrizione": "Affresco segreto svelato dalla guida"},
-          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Coda di due ore all'ingresso"},
-          {"numero": 9, "tipo": "bonus", "punti": 5, "descrizione": "Souvenir dal museo per tutti"},
-          {"numero": 10, "tipo": "malus", "punti": 4, "descrizione": "Macchina fotografica scarica"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Biglietto salta fila"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Museo chiuso per sciopero"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Visita guidata appassionante"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Cartolina dal Colosseo"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Scalinata infinita da salire"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Audio-guida funzionante"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Affresco segreto svelato dalla guida"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Coda di due ore all'ingresso"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Souvenir dal museo per tutti"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Macchina fotografica scarica"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-cultura-02-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Visita notturna al museo: 9 punti se accetti, 4 in meno se rifiuti. Ci andiamo?",
-            "accetta": {"tipo": "aggiungi", "valore": 9, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-cultura-02-offerta-2",
             "titolo": "Ingresso gratuito",
             "testo": "Ingresso gratuito per tutte le squadre: 2 punti a testa. Se rifiutate, 3 in meno a testa. Entriamo?",
-            "accetta": {"tipo": "aggiungi", "valore": 2, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 2,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-cultura-02-offerta-3",
             "titolo": "Scambio d'arte",
             "testo": "Uno scambio d'arte ti porta 6 punti della squadra in testa. Lo accetti?",
-            "accetta": {"tipo": "trasferisci", "valore": 6, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-02-offerta-4",
+            "titolo": "Offerta del professore",
+            "testo": "Il professore dà 6 punti se rispondi a una domanda in più. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -260,38 +588,127 @@
         "id": "pacchi-cultura-03",
         "titolo": "Laboratorio di scienze",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 7, "descrizione": "Esperimento riuscito al primo tentativo"},
-          {"numero": 2, "tipo": "bonus", "punti": 4, "descrizione": "Microscopio nuovo"},
-          {"numero": 3, "tipo": "malus", "punti": 3, "descrizione": "Becher rotto in laboratorio"},
-          {"numero": 4, "tipo": "bonus", "punti": 9, "descrizione": "Scoperta da premio Nobel"},
-          {"numero": 5, "tipo": "malus", "punti": 5, "descrizione": "Formula chimica sbagliata"},
-          {"numero": 6, "tipo": "bonus", "punti": 2, "descrizione": "Camice bianco pulito"},
-          {"numero": 7, "tipo": "bonus", "punti": 6, "descrizione": "Vulcano di cartapesta perfetto"},
-          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Esame di riparazione a settembre"},
-          {"numero": 9, "tipo": "bonus", "punti": 8, "descrizione": "Esperimento esplosivo riuscito"},
-          {"numero": 10, "tipo": "malus", "punti": 4, "descrizione": "Criceto fuggito dal laboratorio"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Esperimento riuscito al primo tentativo"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Microscopio nuovo"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Becher rotto in laboratorio"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Scoperta da premio Nobel"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Formula chimica sbagliata"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 2,
+            "descrizione": "Camice bianco pulito"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Vulcano di cartapesta perfetto"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Esame di riparazione a settembre"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Esperimento esplosivo riuscito"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Criceto fuggito dal laboratorio"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-cultura-03-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Finanziamento per la ricerca: 8 punti se accetti, 5 in meno se rifiuti. Che fai?",
-            "accetta": {"tipo": "aggiungi", "valore": 8, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 5, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 5,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-cultura-03-offerta-2",
             "titolo": "Pillola di scienza",
             "testo": "Tutte le squadre ricevono 4 punti. Se rifiutate, ne perdete 2 a testa. Sì?",
-            "accetta": {"tipo": "aggiungi", "valore": 4, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 4,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-cultura-03-offerta-3",
             "titolo": "Brevetto",
             "testo": "Depositi un brevetto e incassi 5 punti dalla squadra in testa. Lo firmi?",
-            "accetta": {"tipo": "trasferisci", "valore": 5, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-03-offerta-4",
+            "titolo": "Offerta del professore",
+            "testo": "Il professore dà 6 punti se rispondi a una domanda in più. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -299,38 +716,127 @@
         "id": "pacchi-cultura-04",
         "titolo": "Viaggio nella storia",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Pergamena ritrovata negli archivi"},
-          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Data sbagliata al compito di storia"},
-          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Mappa del tesoro autentica"},
-          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Ricostruzione storica in TV"},
-          {"numero": 5, "tipo": "malus", "punti": 4, "descrizione": "Anacronismo nel tema"},
-          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Reperti trovati durante lo scavo"},
-          {"numero": 7, "tipo": "bonus", "punti": 3, "descrizione": "Intervista al professorone"},
-          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Cronologia tutta confusa"},
-          {"numero": 9, "tipo": "bonus", "punti": 9, "descrizione": "Scoperta archeologica eccezionale"},
-          {"numero": 10, "tipo": "malus", "punti": 5, "descrizione": "Tema pieno di errori"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Pergamena ritrovata negli archivi"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Data sbagliata al compito di storia"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Mappa del tesoro autentica"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Ricostruzione storica in TV"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Anacronismo nel tema"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Reperti trovati durante lo scavo"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Intervista al professorone"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Cronologia tutta confusa"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Scoperta archeologica eccezionale"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Tema pieno di errori"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-cultura-04-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Pergamena del Dottore: 9 punti se la accetti, 4 in meno se la rifiuti. La apri?",
-            "accetta": {"tipo": "aggiungi", "valore": 9, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 4, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 4,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-cultura-04-offerta-2",
             "titolo": "Lezione per tutti",
             "testo": "Tutte le squadre ricevono 3 punti. Se rifiutate, ne perdete 2 a testa. State attenti?",
-            "accetta": {"tipo": "aggiungi", "valore": 3, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 2, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 3,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-cultura-04-offerta-3",
             "titolo": "Tesoro ritrovato",
             "testo": "Un tesoro ritrovato vale 6 punti presi alla squadra in testa. Lo rivendichi?",
-            "accetta": {"tipo": "trasferisci", "valore": 6, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-04-offerta-4",
+            "titolo": "Offerta del professore",
+            "testo": "Il professore dà 6 punti se rispondi a una domanda in più. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       },
@@ -338,38 +844,353 @@
         "id": "pacchi-cultura-05",
         "titolo": "Giro del mondo",
         "pacchi": [
-          {"numero": 1, "tipo": "bonus", "punti": 5, "descrizione": "Passaporto pieno di timbri"},
-          {"numero": 2, "tipo": "malus", "punti": 3, "descrizione": "Volo cancellato"},
-          {"numero": 3, "tipo": "bonus", "punti": 8, "descrizione": "Camera con vista sull'oceano"},
-          {"numero": 4, "tipo": "bonus", "punti": 4, "descrizione": "Tramonto fotografato benissimo"},
-          {"numero": 5, "tipo": "malus", "punti": 4, "descrizione": "Valigia smarrita all'aeroporto"},
-          {"numero": 6, "tipo": "bonus", "punti": 6, "descrizione": "Cena con la gente del posto"},
-          {"numero": 7, "tipo": "bonus", "punti": 10, "descrizione": "Aurora boreale vista dal vivo"},
-          {"numero": 8, "tipo": "malus", "punti": 2, "descrizione": "Fuso orario sballato"},
-          {"numero": 9, "tipo": "bonus", "punti": 3, "descrizione": "Cartolina spedita a casa"},
-          {"numero": 10, "tipo": "malus", "punti": 5, "descrizione": "Scottatura da sole sulla spiaggia"}
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Passaporto pieno di timbri"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Volo cancellato"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Camera con vista sull'oceano"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Tramonto fotografato benissimo"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Valigia smarrita all'aeroporto"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Cena con la gente del posto"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Aurora boreale vista dal vivo"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Fuso orario sballato"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Cartolina spedita a casa"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Scottatura da sole sulla spiaggia"
+          }
         ],
         "offerte": [
           {
             "id": "pacchi-cultura-05-offerta-1",
             "titolo": "Offerta del Dottore",
             "testo": "Biglietto aereo per il giro del mondo: 10 punti se accetti, 5 in meno se rifiuti. Partiamo?",
-            "accetta": {"tipo": "aggiungi", "valore": 10, "bersaglio": "squadra"},
-            "rifiuta": {"tipo": "sottrai", "valore": 5, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 5,
+              "bersaglio": "squadra"
+            }
           },
           {
             "id": "pacchi-cultura-05-offerta-2",
             "titolo": "Partenza di gruppo",
             "testo": "Partenza di gruppo: 2 punti a tutte le squadre. Se rifiutate, ne perdete 3 a testa. Si parte?",
-            "accetta": {"tipo": "aggiungi", "valore": 2, "bersaglio": "tutte"},
-            "rifiuta": {"tipo": "sottrai", "valore": 3, "bersaglio": "tutte"}
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 2,
+              "bersaglio": "tutte"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "tutte"
+            }
           },
           {
             "id": "pacchi-cultura-05-offerta-3",
             "titolo": "Cambio di valuta",
             "testo": "Con il cambio di valuta guadagni 4 punti dalla squadra in testa. Conviene?",
-            "accetta": {"tipo": "trasferisci", "valore": 4, "bersaglio": "leader_avversario"},
-            "rifiuta": {"tipo": "nulla", "valore": 0, "bersaglio": "squadra"}
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 4,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-05-offerta-4",
+            "titolo": "Offerta del professore",
+            "testo": "Il professore dà 6 punti se rispondi a una domanda in più. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cultura-06",
+        "titolo": "Pacchi dell'aula",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Compito in classe andato bene"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Penna rossa finita"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Interrogazione rimandata"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Primo della classe"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Gesso caduto sulla cattedra"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Libro di testo trovato usato"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Campanella suonata troppo presto"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Progetto di scienze premiato"
+          },
+          {
+            "numero": 9,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Diario dimenticato a casa"
+          },
+          {
+            "numero": 10,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Ricreazione più lunga del solito"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cultura-06-offerta-1",
+            "titolo": "Offerta del bidello",
+            "testo": "Il bidello ti dà 7 punti se pulisci tu la lavagna. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-06-offerta-2",
+            "titolo": "Offerta della professoressa",
+            "testo": "La professoressa ti toglie 3 punti per una risposta imprecisa. Accetti?",
+            "accetta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-06-offerta-3",
+            "titolo": "Offerta del secchione",
+            "testo": "Rubi 5 punti alla squadra in testa con un suggerimento di nascosto. Accetti?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-cultura-07",
+        "titolo": "Pacchi del museo",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Visita guidata gratis"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Biglietto d'ingresso a prezzo pieno"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Quadro famoso visto dal vivo"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Cartolina della mostra"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Calpestare la linea di sicurezza"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Audio-guida in italiano"
+          },
+          {
+            "numero": 7,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Museo chiuso per manutenzione"
+          },
+          {
+            "numero": 8,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Copia firmata dal curatore"
+          },
+          {
+            "numero": 9,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Guardia che richiama per la foto col flash"
+          },
+          {
+            "numero": 10,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Caffè al bar del museo"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-cultura-07-offerta-1",
+            "titolo": "Offerta del curatore",
+            "testo": "Il curatore offre 8 punti se racconti l'opera al pubblico. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-07-offerta-2",
+            "titolo": "Offerta del restauratore",
+            "testo": "Cedi 3 punti per guardare un affresco da vicino. Accetti?",
+            "accetta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-cultura-07-offerta-3",
+            "titolo": "Offerta del direttore",
+            "testo": "Rubi 5 punti alla squadra in testa con un prestito speciale. Accetti?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
           }
         ]
       }
@@ -380,13 +1201,44 @@
         "titolo": "Ghigliottina: parole su parole",
         "montepremi": 100,
         "coppie": [
-          {"numero": 1, "blu": "ORDINE", "rosso": "DISORDINE", "corretta": "blu"},
-          {"numero": 2, "blu": "DOLORE", "rosso": "ONORE", "corretta": "rosso"},
-          {"numero": 3, "blu": "CHIAVE", "rosso": "SERRATURA", "corretta": "blu"},
-          {"numero": 4, "blu": "DATA", "rosso": "RICEVUTA", "corretta": "blu"},
-          {"numero": 5, "blu": "MAGICA", "rosso": "SILENZIOSA", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "ORDINE",
+            "rosso": "DISORDINE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DOLORE",
+            "rosso": "ONORE",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "CHIAVE",
+            "rosso": "SERRATURA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DATA",
+            "rosso": "RICEVUTA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "MAGICA",
+            "rosso": "SILENZIOSA",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["ORDINE", "ONORE", "CHIAVE", "DATA", "MAGICA"],
+        "indizi": [
+          "ORDINE",
+          "ONORE",
+          "CHIAVE",
+          "DATA",
+          "MAGICA"
+        ],
         "soluzione_finale": "PAROLA",
         "nota": "Le cinque parole si legano a PAROLA: parola d'ordine, parola d'onore, parola chiave, parola data, parola magica."
       },
@@ -395,13 +1247,44 @@
         "titolo": "Ghigliottina: fonte di vita",
         "montepremi": 100,
         "coppie": [
-          {"numero": 1, "blu": "VITAMINICA", "rosso": "MINERALE", "corretta": "rosso"},
-          {"numero": 2, "blu": "POTABILE", "rosso": "INFUOCATA", "corretta": "blu"},
-          {"numero": 3, "blu": "SPEZIATA", "rosso": "DOLCE", "corretta": "rosso"},
-          {"numero": 4, "blu": "SOLIDA", "rosso": "GASSATA", "corretta": "rosso"},
-          {"numero": 5, "blu": "CORRENTE", "rosso": "ARANCIONE", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "VITAMINICA",
+            "rosso": "MINERALE",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 2,
+            "blu": "POTABILE",
+            "rosso": "INFUOCATA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SPEZIATA",
+            "rosso": "DOLCE",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 4,
+            "blu": "SOLIDA",
+            "rosso": "GASSATA",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 5,
+            "blu": "CORRENTE",
+            "rosso": "ARANCIONE",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["MINERALE", "POTABILE", "DOLCE", "GASSATA", "CORRENTE"],
+        "indizi": [
+          "MINERALE",
+          "POTABILE",
+          "DOLCE",
+          "GASSATA",
+          "CORRENTE"
+        ],
         "soluzione_finale": "ACQUA",
         "nota": "Le cinque parole si legano a ACQUA: acqua minerale, acqua potabile, acqua dolce, acqua gassata, acqua corrente."
       },
@@ -410,13 +1293,44 @@
         "titolo": "Ghigliottina: sotto i piedi",
         "montepremi": 150,
         "coppie": [
-          {"numero": 1, "blu": "GALLEGGIANTE", "rosso": "FERMA", "corretta": "rosso"},
-          {"numero": 2, "blu": "PROMESSA", "rosso": "DIMENTICATA", "corretta": "blu"},
-          {"numero": 3, "blu": "SANTA", "rosso": "ELETTRICA", "corretta": "blu"},
-          {"numero": 4, "blu": "ASTRALE", "rosso": "BATTUTA", "corretta": "rosso"},
-          {"numero": 5, "blu": "NESSUNO", "rosso": "QUALCOSA", "corretta": "blu"}
+          {
+            "numero": 1,
+            "blu": "GALLEGGIANTE",
+            "rosso": "FERMA",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 2,
+            "blu": "PROMESSA",
+            "rosso": "DIMENTICATA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SANTA",
+            "rosso": "ELETTRICA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "ASTRALE",
+            "rosso": "BATTUTA",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 5,
+            "blu": "NESSUNO",
+            "rosso": "QUALCOSA",
+            "corretta": "blu"
+          }
         ],
-        "indizi": ["FERMA", "PROMESSA", "SANTA", "BATTUTA", "NESSUNO"],
+        "indizi": [
+          "FERMA",
+          "PROMESSA",
+          "SANTA",
+          "BATTUTA",
+          "NESSUNO"
+        ],
         "soluzione_finale": "TERRA",
         "nota": "Le cinque parole si legano a TERRA: terra ferma, terra promessa, terra santa, terra battuta, terra di nessuno."
       },
@@ -425,13 +1339,44 @@
         "titolo": "Ghigliottina: baffi e fusa",
         "montepremi": 150,
         "coppie": [
-          {"numero": 1, "blu": "INVISIBILE", "rosso": "NERO", "corretta": "rosso"},
-          {"numero": 2, "blu": "SELVATICO", "rosso": "MARINO", "corretta": "blu"},
-          {"numero": 3, "blu": "SVIZZERO", "rosso": "PERSIANO", "corretta": "rosso"},
-          {"numero": 4, "blu": "RANDAGIO", "rosso": "DIPLOMATICO", "corretta": "blu"},
-          {"numero": 5, "blu": "MILANESE", "rosso": "SORIANO", "corretta": "rosso"}
+          {
+            "numero": 1,
+            "blu": "INVISIBILE",
+            "rosso": "NERO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 2,
+            "blu": "SELVATICO",
+            "rosso": "MARINO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SVIZZERO",
+            "rosso": "PERSIANO",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 4,
+            "blu": "RANDAGIO",
+            "rosso": "DIPLOMATICO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "MILANESE",
+            "rosso": "SORIANO",
+            "corretta": "rosso"
+          }
         ],
-        "indizi": ["NERO", "SELVATICO", "PERSIANO", "RANDAGIO", "SORIANO"],
+        "indizi": [
+          "NERO",
+          "SELVATICO",
+          "PERSIANO",
+          "RANDAGIO",
+          "SORIANO"
+        ],
         "soluzione_finale": "GATTO",
         "nota": "Le cinque parole si legano a GATTO: gatto nero, gatto selvatico, gatto persiano, gatto randagio, gatto soriano."
       },
@@ -440,15 +1385,138 @@
         "titolo": "Ghigliottina: aria in movimento",
         "montepremi": 200,
         "coppie": [
-          {"numero": 1, "blu": "SOLARE", "rosso": "LUNARE", "corretta": "blu"},
-          {"numero": 2, "blu": "METALLICO", "rosso": "FAVOREVOLE", "corretta": "rosso"},
-          {"numero": 3, "blu": "CONTRARIO", "rosso": "ADDORMENTATO", "corretta": "blu"},
-          {"numero": 4, "blu": "TESO", "rosso": "PASTOSO", "corretta": "blu"},
-          {"numero": 5, "blu": "SPAZIALE", "rosso": "GELIDO", "corretta": "rosso"}
+          {
+            "numero": 1,
+            "blu": "SOLARE",
+            "rosso": "LUNARE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "METALLICO",
+            "rosso": "FAVOREVOLE",
+            "corretta": "rosso"
+          },
+          {
+            "numero": 3,
+            "blu": "CONTRARIO",
+            "rosso": "ADDORMENTATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "TESO",
+            "rosso": "PASTOSO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "SPAZIALE",
+            "rosso": "GELIDO",
+            "corretta": "rosso"
+          }
         ],
-        "indizi": ["SOLARE", "FAVOREVOLE", "CONTRARIO", "TESO", "GELIDO"],
+        "indizi": [
+          "SOLARE",
+          "FAVOREVOLE",
+          "CONTRARIO",
+          "TESO",
+          "GELIDO"
+        ],
         "soluzione_finale": "VENTO",
         "nota": "Le cinque parole si legano a VENTO: vento solare, vento favorevole, vento contrario, vento teso, vento gelido."
+      },
+      {
+        "id": "ghigliottina-cultura-06",
+        "titolo": "Ghigliottina: parole di carta",
+        "montepremi": 120,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "GIALLO",
+            "rosso": "NERO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "BIANCO",
+            "rosso": "ROSSO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SACRO",
+            "rosso": "PROFANO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "CONTABILE",
+            "rosso": "DIARIO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "MASTRO",
+            "rosso": "QUADERNO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "GIALLO",
+          "BIANCO",
+          "SACRO",
+          "CONTABILE",
+          "MASTRO"
+        ],
+        "soluzione_finale": "LIBRO",
+        "nota": "Le cinque parole formano tipi di LIBRO: giallo, bianco, sacro, contabile, mastro."
+      },
+      {
+        "id": "ghigliottina-cultura-07",
+        "titolo": "Ghigliottina: parole in testa",
+        "montepremi": 120,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "LETTERA",
+            "rosso": "SCRITTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "SQUADRA",
+            "rosso": "GIOCATORE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "TAVOLA",
+            "rosso": "SEDIA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "FAMIGLIA",
+            "rosso": "CASA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "STAZIONE",
+            "rosso": "TRENO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "LETTERA",
+          "SQUADRA",
+          "TAVOLA",
+          "FAMIGLIA",
+          "STAZIONE"
+        ],
+        "soluzione_finale": "CAPO",
+        "nota": "Le cinque parole si uniscono a CAPO: capolettera, caposquadra, capotavola, capofamiglia, capostazione."
       }
     ]
   }

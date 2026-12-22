@@ -346,15 +346,30 @@
     );
   }
 
+  function riconosciDomanda(domanda) {
+    if (domanda.categoria === 'Film') {
+      return 'Quale film è?';
+    }
+    if (domanda.categoria === 'Cantante') {
+      return 'Chi è il cantante?';
+    }
+    if (domanda.categoria === 'Attore') {
+      return 'Chi è l\'attore?';
+    }
+    return 'Chi o che cosa è?';
+  }
+
   function tvMusica(state) {
     const round = state.round;
     const domanda = round.current || null;
+    const riconosci = Boolean(domanda && domanda.tipo === 'riconosci');
+    const soloSchede = round.domande.length && round.domande.every(function (d) { return d.tipo === 'riconosci'; });
     if (round.stage === 'done' || round.finished) {
       return (
         tvHeader(state) +
         '<div class="tv-panel">' +
         '<h3 class="tv-title">' + esc(round.titolo) + '</h3>' +
-        '<p class="tv-info">Il Giradischi d\'Oro ha finito i brani!</p>' +
+        '<p class="tv-info">' + (soloSchede ? 'Il Giradischi d\'Oro ha finito le schede!' : 'Il Giradischi d\'Oro ha finito i brani!') + '</p>' +
         tvNextBar(state) +
         '</div>'
       );
@@ -364,6 +379,7 @@
     let body = '';
     if (round.stage === 'reveal' && round.reveal) {
       const rv = round.reveal;
+      const isRiconosciReveal = rv.tipo === 'riconosci';
       const details = rv.details
         .map(function (d) {
           return (
@@ -373,11 +389,15 @@
           );
         })
         .join('');
+      const revealTitle = isRiconosciReveal
+        ? esc(rv.soggetto || rv.titolo) + (rv.categoria ? ' <span class="badge badge--blue">' + esc(rv.categoria) + '</span>' : '')
+        : '«' + esc(rv.titolo) + '» — ' + esc(rv.artista) + ' (' + esc(rv.anno) + ')';
       body =
         '<div class="musica-reveal">' +
         '<p class="eyebrow">Rivelazione</p>' +
-        '<h3 class="tv-title">«' + esc(rv.titolo) + '» — ' + esc(rv.artista) + ' (' + esc(rv.anno) + ')</h3>' +
-        (rv.tipo === 'scelta'
+        '<h3 class="tv-title">' + revealTitle + '</h3>' +
+        (isRiconosciReveal && rv.spiegazione ? '<p class="tv-info">' + esc(rv.spiegazione) + '</p>' : '') +
+        (rv.tipo === 'scelta' || isRiconosciReveal
           ? '<p class="tv-info">Risposta giusta: <strong class="' + COLOR_NAMES[rv.corretta] + '-text">' + COLOR_LETTERS[rv.corretta] + ' · ' + esc(rv.opzioni[rv.corretta]) + '</strong>' +
             (rv.firstCorrect ? ' — primo: ' + esc(playerName(state.players, rv.firstCorrect)) : '') + '</p>'
           : '<p class="tv-info">Anno giusto: ' + (Number(rv.anno) < Number(rv.referenceYear) ? 'PRIMA' : 'DOPO') + ' del ' + esc(rv.referenceYear) + '</p>') +
@@ -401,11 +421,16 @@
             );
           })
           .join('');
-        const asked =
-          domanda.modalita === 'artista' ? 'Chi canta «' + esc(domanda.titolo || '?') + '»?' :
+        const asked = domanda.tipo === 'riconosci'
+          ? riconosciDomanda(domanda)
+          : domanda.modalita === 'artista' ? 'Chi canta «' + esc(domanda.titolo || '?') + '»?' :
           domanda.modalita === 'anno' ? 'In che anno è uscito «' + esc(domanda.titolo || '?') + '»?' :
           'Qual è il titolo del brano?';
         body =
+          (domanda.tipo === 'riconosci'
+            ? '<div class="riconosci-card"><p class="eyebrow">Indizio' + (domanda.categoria ? ' · ' + esc(domanda.categoria) : '') + '</p>' +
+              '<p class="riconosci-card__text">' + esc(domanda.indizio || '') + '</p></div>'
+            : '') +
           '<p class="tv-question">' + esc(asked) + '</p>' +
           '<div class="opzioni-grid">' + opzioni + '</div>';
       }
@@ -415,7 +440,8 @@
       '<div class="tv-panel tv-panel--musica">' +
       '<div class="tv-row">' +
       '<h3 class="tv-title">' + esc(round.titolo) + (round.decennio ? ' · ' + esc(round.decennio) : '') + '</h3>' +
-      '<span class="tv-info">Brano ' + num + ' di ' + total + ' · <span class="music-note">♪ in ascolto…</span></span>' +
+      '<span class="tv-info">' + (riconosci ? 'Scheda ' : 'Brano ') + num + ' di ' + total +
+      (riconosci ? '' : ' · <span class="music-note">♪ in ascolto…</span>') + '</span>' +
       '</div>' +
       body +
       '</div>'
@@ -701,7 +727,9 @@
         state,
         playerId,
         '<p class="ctrl__label">' +
-          (domanda.modalita === 'artista' ? 'Chi canta questo brano?' : domanda.modalita === 'anno' ? 'In che anno è uscito?' : 'Qual è il titolo?') +
+          (domanda.tipo === 'riconosci'
+            ? riconosciDomanda(domanda)
+            : domanda.modalita === 'artista' ? 'Chi canta questo brano?' : domanda.modalita === 'anno' ? 'In che anno è uscito?' : 'Qual è il titolo?') +
           '</p><div class="color-grid">' + buttons + '</div>',
         'Tempo: ' + round.remaining + '″ · rispondi in fretta per il bonus!'
       );
