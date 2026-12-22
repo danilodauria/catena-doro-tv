@@ -1,0 +1,32 @@
+name: Applica aggiornamento TV
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Scarica e applica il pacchetto
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1797964907.86edbefd81c67295/waAl4Legx3bv/catena-pausa-tv.tar.gz"
+          echo "15ce5db72d2b380a969edab57a361c5168dc5a129bcc4f4ae66f343ab7d1d9f2  /tmp/pack.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pack.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+            exit 0
+          fi
+          git commit -m "Motore 1.9.0: pausa e timer regolabile in partita"
+          git push origin HEAD:main
