@@ -77,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.8.0</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.9.0</span>
         </div>
       </div>
 
@@ -178,7 +178,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.8.0</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.9.0</span>
             </div>
             <div class="row" style="margin-top: 10px;">
               <button class="btn btn--primary" id="host-btn-connect" type="button">Schermata «Collegati» a tutto schermo</button>
@@ -193,6 +193,16 @@
           <div class="room-panel__side">
             <p class="eyebrow">Giocatori collegati (<span id="host-players-count">0</span>)</p>
             <ul class="players-list" id="host-players" aria-live="polite"></ul>
+            <div class="timer-setup">
+              <label for="host-timer-scale">Durata dei timer</label>
+              <select id="host-timer-scale">
+                <option value="0.5">Corto (metà tempo)</option>
+                <option value="1" selected>Normale</option>
+                <option value="1.5">Lungo (volta e mezza)</option>
+                <option value="2">Doppio (tempo doppio)</option>
+              </select>
+              <p class="fineprint">Si applica alla partita che stai per iniziare. In partita puoi aggiungere o togliere 10 secondi al timer attivo dalla TV.</p>
+            </div>
             <button class="btn btn--primary btn--big" id="btn-start-game" type="button" disabled>Inizia la partita</button>
             <p class="fineprint" id="host-start-hint" style="margin-top: 8px;"></p>
             <button class="btn btn--ghost btn--sm" id="host-btn-table" type="button" style="margin-top: 8px;">Gioca su questa TV (Tavolo unico)</button>
@@ -373,6 +383,16 @@
               <input class="field-input" id="table-p2" type="text" maxlength="16" value="Squadra 2" autocomplete="off">
             </div>
           </div>
+          <div class="timer-setup">
+            <label for="table-timer-scale">Durata dei timer</label>
+            <select id="table-timer-scale">
+              <option value="0.5">Corto (metà tempo)</option>
+              <option value="1" selected>Normale</option>
+              <option value="1.5">Lungo (volta e mezza)</option>
+              <option value="2">Doppio (tempo doppio)</option>
+            </select>
+            <p class="fineprint">In partita puoi mettere in pausa e aggiungere o togliere 10 secondi al timer attivo dalla TV.</p>
+          </div>
           <p class="fineprint" style="margin: 0 0 12px;">Con il telecomando: frecce per scegliere un campo, <strong>OK</strong> apre la tastiera interna a grandi tasti, <strong>Indietro/Esc</strong> la chiude.</p>
           <div class="row">
             <button class="btn btn--primary btn--big" id="btn-table-start" type="button">Inizia la partita</button>
@@ -395,7 +415,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.8.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.9.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·

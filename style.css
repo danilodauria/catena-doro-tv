@@ -2737,3 +2737,80 @@ input[type="range"] {
   font-size: clamp(0.95rem, 1.5vw, 1.25rem);
   color: var(--muted);
 }
+
+/* ===========================================================================
+ *  Pausa e timer regolabile in partita
+ * ========================================================================= */
+
+.tv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.tv-controls__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tv-controls__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tv-paused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 16px;
+  margin: 12px 0;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: rgba(247, 215, 106, 0.14);
+  border: 1px solid rgba(247, 215, 106, 0.55);
+  color: var(--gold);
+  text-align: center;
+}
+
+.tv-paused strong {
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+  letter-spacing: 0.04em;
+}
+
+.tv-paused span {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  color: var(--cream);
+}
+
+.timer-setup {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.timer-setup label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.timer-setup select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 215, 106, 0.35);
+  background: rgba(7, 11, 24, 0.6);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.timer-setup .fineprint {
+  margin: 0;
+}

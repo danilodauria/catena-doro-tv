@@ -340,7 +340,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.8.0';
+    return Storage.CORE_VERSION || '1.9.0';
   }
 
   function renderVersions() {
@@ -2445,6 +2445,13 @@
     broadcastHostLobby();
   }
 
+  /* Durata dei timer scelta nella sala d'attesa (0,5 = metà tempo, 2 = tempo doppio). */
+  function readTimeScale(selector) {
+    const select = $(selector);
+    const value = select ? Number(select.value) : 1;
+    return Number.isFinite(value) && value > 0 ? value : 1;
+  }
+
   function startHostGame() {
     if (state.hostSession) {
       return;
@@ -2474,7 +2481,7 @@
           return { id: p.playerId, name: p.name };
         }),
         packs: packs,
-        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff }
+        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#host-timer-scale') }
       });
     } catch (error) {
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
@@ -2912,7 +2919,7 @@
       game = Game.createGame({
         players: [{ id: 'p1', name: n1 }, { id: 'p2', name: n2 }],
         packs: packs,
-        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff }
+        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#table-timer-scale') }
       });
     } catch (error) {
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');

@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Schermata «Collegati» a tutto schermo sulla TV: codice stanza gigante, QR, link diretto, numero e nomi dei giocatori collegati, aggiornati in tempo reale. Si chiude con Esc o da sola quando parte la partita. Restano lo schermo sempre acceso e il segnale di nuova domanda sul telefono. PDF rigenerati."
+    "notes": "Pausa e timer regolabile: in partita la TV ferma e riprende la partita (timer, audio, avanzamenti automatici) e aggiunge o toglie 10 secondi al timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio). Restano la schermata «Collegati», lo schermo sempre acceso e il segnale di nuova domanda. PDF rigenerati."
   },
   "guides": {
     "completa": {

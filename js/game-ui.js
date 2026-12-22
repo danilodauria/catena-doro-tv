@@ -78,8 +78,21 @@
         })
         .join('') +
       '</div>' +
+      '<div class="tv-controls" role="group" aria-label="Pausa e timer">' +
+      '<button class="btn btn--sm' + (state.paused ? ' btn--primary' : ' btn--ghost') + '" type="button" data-tv-action="' + (state.paused ? 'resume' : 'pause') + '">' +
+      (state.paused ? 'Riprendi' : 'Pausa') +
+      '</button>' +
+      '<span class="tv-controls__group">' +
+      '<span class="tv-controls__label">Timer</span>' +
+      '<button class="btn btn--ghost btn--sm" type="button" data-tv-action="time-minus" aria-label="Togli 10 secondi al timer">−10″</button>' +
+      '<button class="btn btn--ghost btn--sm" type="button" data-tv-action="time-plus" aria-label="Aggiungi 10 secondi al timer">+10″</button>' +
+      '</span>' +
+      '</div>' +
       (extra || '') +
-      '</div>'
+      '</div>' +
+      (state.paused
+        ? '<div class="tv-paused" role="status"><strong>Partita in pausa</strong><span>I timer sono fermi. Premi «Riprendi» per continuare.</span></div>'
+        : '')
     );
   }
 
@@ -542,6 +555,9 @@
     if (!state || state.phase === 'lobby') {
       return ctrlFrame(state || { players: [], phaseTitle: '', turnPlayerId: null }, playerId, waiting('La partita sta per iniziare…'));
     }
+    if (state.paused) {
+      return ctrlFrame(state, playerId, waiting('Partita in pausa. Guarda la TV: si riprende con «Riprendi».'), 'Il timer è fermo.');
+    }
     if (state.phase === 'ending') {
       const sorted = (state.players || []).slice().sort(function (a, b) { return b.score - a.score; });
       const pos = sorted.findIndex(function (p) { return p.id === playerId; }) + 1;
@@ -870,7 +886,7 @@
     function syncAudio(state) {
       const Audio = global.CatenaAudio;
       const round = state.round;
-      if (!round || round.phase !== 'musica' || round.stage !== 'playing' || !round.current) {
+      if (!round || round.phase !== 'musica' || round.stage !== 'playing' || !round.current || state.paused) {
         if (audioHandle) {
           stopAudio();
         }
@@ -1000,7 +1016,7 @@
 
     function scheduleAuto(state) {
       clearTimers();
-      if (!state || state.finished) {
+      if (!state || state.finished || state.paused) {
         return;
       }
       const round = state.round;
@@ -1058,6 +1074,10 @@
       if (destroyed) {
         return { ok: false, error: 'Sessione chiusa.' };
       }
+      if (game.isPaused()) {
+        onToast('La partita è in pausa. Riprendi dalla TV.', 'error');
+        return { ok: false, error: 'La partita è in pausa.' };
+      }
       const res = game.submit(playerId, action);
       if (!res || !res.ok) {
         onToast((res && res.error) || 'Mossa non valida.', 'error');
@@ -1093,6 +1113,23 @@
       } else if (action === 'advance') {
         game.advance();
         sync();
+      } else if (action === 'pause') {
+        game.setPaused(true);
+        clearTimers();
+        stopAudio();
+        sync();
+      } else if (action === 'resume') {
+        game.setPaused(false);
+        sync();
+      } else if (action === 'time-minus' || action === 'time-plus') {
+        const res = game.adjustTime(action === 'time-plus' ? 10 : -10);
+        if (!res || !res.ok) {
+          onToast((res && res.error) || 'Timer non regolabile in questa fase.', 'error');
+          sfxForResult(false);
+        } else {
+          sfxForResult(true, 'select');
+        }
+        sync();
       } else if (action === 'restart') {
         stopAll();
         onEnded(game.getPublicState(), 'restart');
@@ -1113,7 +1150,7 @@
     }
 
     timer = setInterval(function () {
-      if (destroyed) {
+      if (destroyed || game.isPaused()) {
         return;
       }
       const changed = game.tick(1);

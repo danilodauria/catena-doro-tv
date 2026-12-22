@@ -105,6 +105,16 @@
       : ((Date.now() & 0xffffffff) ^ 0x9e3779b9);
     const rng = mulberry32(seed);
     const setsPerPhase = Math.max(1, Number((options.options && options.options.setsPerPhase) || 1));
+    const rawTimeScale = Number(options.options && options.options.timeScale);
+    const timeScale = Number.isFinite(rawTimeScale) && rawTimeScale > 0 ? Math.min(4, Math.max(0.25, rawTimeScale)) : 1;
+    /* Durata dei timer regolabile: moltiplica i secondi dei turni (es. 0,5 = metà tempo, 2 = tempo doppio). */
+    function scaledSeconds(value) {
+      const base = Number(value);
+      if (!Number.isFinite(base) || base <= 0) {
+        return value;
+      }
+      return Math.max(5, Math.round(base * timeScale));
+    }
     const allowedPhases = (options.options && options.options.phases) || PHASE_ORDER;
     const packs = (Array.isArray(options.packs) ? options.packs : []).filter(function (pack) {
       return pack && typeof pack === 'object' && pack.fasi;
@@ -128,7 +138,11 @@
       event: null,
       log: [],
       finished: false,
-      timeline: []
+      timeline: [],
+      paused: false,
+      pauseStartedAt: null,
+      pausedMs: 0,
+      timeScale: timeScale
     };
 
     function buildPhases() {
@@ -385,8 +399,8 @@
         titolo: set.titolo || 'Intesa a Catena',
         passi: passi,
         stepIndex: 0,
-        remaining: Number(set.durata) || 60,
-        durata: Number(set.durata) || 60,
+        remaining: scaledSeconds(Number(set.durata) || 60),
+        durata: scaledSeconds(Number(set.durata) || 60),
         running: passi.length > 0,
         results: [],
         finished: passi.length === 0,
@@ -704,7 +718,7 @@
         coppiaIndex: 0,
         answers: {},
         finalAnswers: {},
-        finalRemaining: 45,
+        finalRemaining: scaledSeconds(45),
         finalTimerActive: false,
         lastCoppia: null,
         stage: coppie.length ? 'coppie' : set.soluzione_finale ? 'finale' : 'done',
@@ -830,7 +844,7 @@
         if (round.soluzione_finale) {
           round.stage = 'finale';
           round.finalTimerActive = true;
-          round.finalRemaining = 45;
+          round.finalRemaining = scaledSeconds(45);
           round.answers = {};
           state.event = {
             kind: 'ghigliottina-finale-start',
@@ -838,7 +852,7 @@
             indizi: round.indizi,
             remaining: round.finalRemaining
           };
-          log('Via alla Parola Finale: 45 secondi!');
+          log('Via alla Parola Finale: ' + round.finalRemaining + ' secondi!');
         } else {
           round.stage = 'done';
           round.finished = true;
@@ -894,7 +908,7 @@
         packName: entry.packName,
         titolo: set.titolo || "Il Giradischi d'Oro",
         decennio: set.decennio || '',
-        durata_turno: Number(set.durata_turno) || 30,
+        durata_turno: scaledSeconds(Number(set.durata_turno) || 30),
         punti: {
           base: Number(set.punti && set.punti.base) || 10,
           bonus_tempo: Number(set.punti && set.punti.bonus_tempo) || 5
@@ -905,7 +919,7 @@
         firstCorrect: null,
         referenceYear: null,
         questionStartedAt: Date.now(),
-        remaining: Number(set.durata_turno) || 30,
+        remaining: scaledSeconds(Number(set.durata_turno) || 30),
         stage: domande.length ? 'playing' : 'done',
         reveal: null,
         finished: domande.length === 0
@@ -938,6 +952,7 @@
       round.firstCorrect = null;
       round.reveal = null;
       round.questionStartedAt = Date.now();
+      round.pausedMsBase = state.pausedMs;
       round.remaining = round.durata_turno;
       round.stage = 'playing';
       if (domanda && domanda.tipo === 'linea_tempo') {
@@ -1047,7 +1062,8 @@
       round.answers[playerId] = value;
       const correct = musicaCorrectChoice(domanda);
       const giusto = String(value) === String(correct);
-      const elapsed = (Date.now() - round.questionStartedAt) / 1000;
+      const pausedDelta = state.pausedMs - (Number(round.pausedMsBase) || 0) + (state.paused ? Date.now() - state.pauseStartedAt : 0);
+      const elapsed = Math.max(0, Date.now() - round.questionStartedAt - pausedDelta) / 1000;
       if (giusto && round.firstCorrect === null) {
         round.firstCorrect = playerId;
         round.timely = elapsed <= round.durata_turno / 2;
@@ -1227,7 +1243,8 @@
         event: state.event,
         log: state.log.slice(),
         timeline: state.timeline.slice(),
-        finished: state.finished
+        finished: state.finished,
+        paused: Boolean(state.paused)
       };
     }
 
@@ -1272,6 +1289,9 @@
       if (state.phase === 'ending' || state.finished) {
         return fail('La partita non è in corso.');
       }
+      if (state.paused) {
+        return fail('La partita è in pausa. Riprendi dalla TV.');
+      }
       const round = state.round;
       if (!round || round.finished) {
         return fail('La fase è già conclusa.');
@@ -1296,7 +1316,7 @@
 
     function tick(seconds) {
       const round = state.round;
-      if (!round || round.finished) {
+      if (!round || round.finished || state.paused) {
         return false;
       }
       const step = Number(seconds) > 0 ? Number(seconds) : 1;
@@ -1324,6 +1344,60 @@
         return advanceMusica();
       }
       return false;
+    }
+
+    /* Pausa: ferma i timer della partita finché non si riprende. */
+    function setPaused(paused) {
+      if (state.phase === 'ending' || state.finished) {
+        return false;
+      }
+      const next = Boolean(paused);
+      if (next === state.paused) {
+        return state.paused;
+      }
+      if (next) {
+        state.pauseStartedAt = Date.now();
+        state.paused = true;
+      } else {
+        if (state.pauseStartedAt) {
+          state.pausedMs += Date.now() - state.pauseStartedAt;
+        }
+        state.pauseStartedAt = null;
+        state.paused = false;
+      }
+      return state.paused;
+    }
+
+    function isPaused() {
+      return Boolean(state.paused);
+    }
+
+    /* Timer regolabile: aggiunge o toglie secondi al timer attivo della fase. */
+    function adjustTime(seconds) {
+      const delta = Number(seconds);
+      if (!Number.isFinite(delta) || delta === 0) {
+        return { ok: false, error: 'Secondi non validi.' };
+      }
+      const round = state.round;
+      if (!round || round.finished || state.phase === 'ending' || state.finished) {
+        return { ok: false, error: 'La partita non è in corso.' };
+      }
+      const clamp = function (value) {
+        return Math.max(5, Math.min(600, value));
+      };
+      if (round.phase === 'catena' && round.running && !round.finished) {
+        round.remaining = clamp(round.remaining + delta);
+        return { ok: true, remaining: round.remaining };
+      }
+      if (round.phase === 'ghigliottina' && round.stage === 'finale' && round.finalTimerActive && !round.finished) {
+        round.finalRemaining = clamp(round.finalRemaining + delta);
+        return { ok: true, remaining: round.finalRemaining };
+      }
+      if (round.phase === 'musica' && round.stage === 'playing' && !round.finished) {
+        round.remaining = clamp(round.remaining + delta);
+        return { ok: true, remaining: round.remaining };
+      }
+      return { ok: false, error: 'In questa fase non c\'è un timer attivo.' };
     }
 
     function addLatePlayer(name) {
@@ -1358,6 +1432,9 @@
       advance: advance,
       nextPhase: nextPhase,
       isFinished: currentRoundFinished,
+      setPaused: setPaused,
+      isPaused: isPaused,
+      adjustTime: adjustTime,
       addLatePlayer: addLatePlayer,
       phaseTitles: PHASE_TITLES
     };
