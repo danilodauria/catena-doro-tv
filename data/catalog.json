@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Telecomando sempre pronto: schermo acceso durante il gioco (Screen Wake Lock), vibrazione e riquadro «Nuova domanda!» quando arriva un compito, ripresa automatica dello schermo acceso se il browser lo sospende. PDF rigenerati."
+    "notes": "Telecomando sempre pronto: schermo acceso durante il gioco (Screen Wake Lock) e ripresa automatica se il browser lo sospende. Vibrazione e riquadro «Nuova domanda!» solo per le nuove domande del Giradischi d'Oro, non per offerte, scelte o turni senza domanda. PDF rigenerati."
   },
   "guides": {
     "completa": {

@@ -335,7 +335,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.7.0';
+    return Storage.CORE_VERSION || '1.7.1';
   }
 
   function renderVersions() {
@@ -2482,20 +2482,16 @@
   }
 
   function clientPromptKey(pub, hasAction) {
-    if (!hasAction) {
+    /* Vibrazione e avviso solo per le nuove domande del Giradischi d'Oro:
+     * non per offerte, scelte o turni senza domanda. */
+    if (!hasAction || !pub || pub.phase !== 'musica') {
       return '';
     }
     const round = pub.round || {};
-    return JSON.stringify([
-      pub.phase,
-      pub.phaseIndex,
-      pub.turnPlayerId || '',
-      round.stage || '',
-      round.qIndex === undefined ? '' : round.qIndex,
-      round.coppiaIndex === undefined ? '' : round.coppiaIndex,
-      round.stepIndex === undefined ? '' : round.stepIndex,
-      round.offerta ? 'offerta' : ''
-    ]);
+    if (round.stage !== 'playing' || !round.current) {
+      return '';
+    }
+    return JSON.stringify([pub.phaseIndex, round.qIndex]);
   }
 
   function resetClientView() {
