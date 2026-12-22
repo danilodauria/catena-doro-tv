@@ -11,7 +11,7 @@ jobs:
       - name: Scarica e applica
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 120 -o /tmp/upd.tar.gz "https://tmpfiles.org/dl/wiAxkfhKRpRl/tv147.tar.gz"
+          curl -fsSL --max-time 120 -o /tmp/upd.tar.gz "https://tmpfiles.org/dl/1797946475.6faa50b691ab905d/wiAxkfhKRpRl/tv147.tar.gz"
           tar xzf /tmp/upd.tar.gz -C .
           grep -q "CORE_VERSION = '1.4.7'" sw.js
           git config user.name "github-actions[bot]"
