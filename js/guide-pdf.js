@@ -464,7 +464,7 @@
     ]);
     doc.heading('3.5 Giocare direttamente sulla TV, senza telefoni', 2);
     doc.paragraph(
-      'Sì: il gioco funziona anche aprendo l\'indirizzo nel browser della TV, senza computer collegato. Dalla schermata iniziale il pulsante "Apri la pagina TV (?role=host)" apre direttamente la regia TV, senza scrivere l\'indirizzo a mano. Con i telefoni si sceglie "TV · Conduttore" e i telefoni entrano con il codice stanza. Se il browser della TV non supporta WebRTC o WebSocket, la sala d\'attesa mostra un avviso rosso con il motivo e il pulsante "Gioca su questa TV (Tavolo unico)". In alternativa, o se non vuoi usare i telefoni, scegli "Tavolo unico" dalla Home: la TV mostra la fase e i comandi delle due squadre, che si spostano con il telecomando.'
+      'Sì: il gioco funziona anche aprendo l\'indirizzo nel browser della TV, senza computer collegato. Dalla schermata iniziale il pulsante "Apri la pagina TV (?role=host)" apre direttamente la regia TV, senza scrivere l\'indirizzo a mano. Con i telefoni si sceglie "TV · Conduttore" e i telefoni entrano con il codice stanza. Se il browser della TV non supporta WebRTC o WebSocket, la sala d\'attesa mostra un avviso rosso con il motivo e il pulsante "Gioca su questa TV (Tavolo unico)". In alternativa, o se non vuoi usare i telefoni, scegli "Tavolo unico" dalla Home: la TV mostra la fase e i comandi delle due squadre, che si spostano con il telecomando. Se non ci sono pacchetti installati, sulla TV compare un promemoria con il pulsante "Apri Gestione Offline": scarica almeno il Pacchetto Base prima di giocare.'
     );
     doc.callout(
       'Consiglio per il telecomando',
@@ -926,8 +926,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.9" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.9.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.5.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.5.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -937,9 +937,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.4.9" e Gestione Offline con Motore 1.4.9 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.5.0" e Gestione Offline con Motore 1.5.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.4.9 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.5.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1056,7 +1056,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.9';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.5.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1401,7 +1401,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.4.9') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.5.0') + '.pdf';
   }
 
   function openGuide(variant) {

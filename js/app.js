@@ -323,6 +323,7 @@
     }
     renderVersions();
     renderHostPacks();
+    updatePackReminder();
     buildHostAudioOptions();
     if (state.offlineOpen) {
       await renderOfflinePanel();
@@ -330,7 +331,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.4.9';
+    return Storage.CORE_VERSION || '1.5.0';
   }
 
   function renderVersions() {
@@ -414,6 +415,17 @@
         );
       })
       .join('');
+  }
+
+  /* Promemoria sulla TV: invita a installare i pacchetti prima di giocare. */
+  function updatePackReminder() {
+    const missing = packsForGame().length === 0;
+    ['#host-pack-alert', '#table-pack-alert'].forEach(function (selector) {
+      const box = $(selector);
+      if (box) {
+        box.hidden = !missing;
+      }
+    });
   }
 
   function demoTraccia() {
@@ -1542,6 +1554,12 @@
     $('#host-btn-offline').addEventListener('click', function () {
       openModal('modal-offline');
     });
+    $('#host-pack-alert-offline').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
+    $('#table-pack-alert-offline').addEventListener('click', function () {
+      openModal('modal-offline');
+    });
     $('#host-packs-manage').addEventListener('click', function () {
       openModal('modal-offline');
     });
@@ -1942,6 +1960,7 @@
     const startBtn = $('#btn-start-game');
     const hint = $('#host-start-hint');
     const packs = packsForGame();
+    updatePackReminder();
     if (startBtn) {
       startBtn.disabled = Boolean(state.hostSession) || !state.hostPlayers.length || !packs.length;
       startBtn.textContent = state.hostSession ? 'Partita in corso' : 'Inizia la partita';
@@ -2335,6 +2354,7 @@
     const hint = $('#table-hint');
     const button = $('#btn-table-start');
     const packs = packsForGame();
+    updatePackReminder();
     if (hint) {
       hint.textContent = packs.length
         ? packs.length + ' pacchetti pronti: ' + packs.map(function (p) { return p.name || p.id; }).join(', ') + '.'

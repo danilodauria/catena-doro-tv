@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.4.9",
+    "version": "1.5.0",
     "releasedAt": "2026-12-22",
     "serviceWorker": "./sw.js",
-    "notes": "Tastiera interna a grandi tasti per il telecomando: si apre con OK su un campo di testo e permette di scrivere codice stanza, nome, nomi squadra, soluzione e Parola Finale senza la tastiera del browser. PDF rigenerati."
+    "notes": "Promemoria sulla TV (sala d'attesa e Tavolo unico) che invita a installare i pacchetti quiz da Gestione Offline prima di giocare, con il pulsante «Apri Gestione Offline». PDF rigenerati."
   },
   "guides": {
     "completa": {
