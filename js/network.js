@@ -135,7 +135,7 @@
         const token = Math.random().toString(36).slice(2, 12);
         const url =
           PEER_BROKER + '?key=peerjs&id=' + encodeURIComponent(self.id) +
-          '&token=' + encodeURIComponent(token) + '&version=1.11.2';
+          '&token=' + encodeURIComponent(token) + '&version=1.11.3';
         const ws = new global.WebSocket(url);
         self.ws = ws;
         const timer = setTimeout(function () {
@@ -350,6 +350,7 @@
     const localClients = new Set();
     const peerLinks = new Map(); /* clientId -> PeerLink */
     const pendingOffers = new Map(); /* connectionId -> {src, pc, candidateQueue} */
+    const hostInstance = Math.random().toString(36).slice(2) + Date.now().toString(36);
     let broker = null;
     let bc = null;
     const self = host;
@@ -394,9 +395,10 @@
       const data = message.data || {};
       const from = message.from;
       if (message.t === 'ping') {
-        /* Battito del telefono: se la TV non risponde, il telefono si ricollega. */
+        /* Battito del telefono: se la TV non risponde o si è riavviata, il
+         * telefono chiude il collegamento e si ricollega da solo. */
         if (from) {
-          reply({ room: room, from: 'host', to: from, t: 'pong', data: {} });
+          reply({ room: room, from: 'host', to: from, t: 'pong', data: { hostInstance: hostInstance } });
         }
         return;
       }
@@ -415,7 +417,7 @@
           if (viaLocal) {
             localClients.add(clientId);
           }
-          reply({ room: room, from: 'host', to: clientId, t: 'welcome', data: result });
+          reply({ room: room, from: 'host', to: clientId, t: 'welcome', data: Object.assign({}, result, { hostInstance: hostInstance }) });
           emitStatus();
         } else {
           reply({
@@ -677,6 +679,7 @@
       const state = {
         settled: false,
         welcome: null,
+        hostInstance: '',
         bc: null,
         broker: null,
         pc: null,
@@ -730,6 +733,18 @@
           return;
         }
         lastHostSeen = Date.now();
+        if (message.t === 'pong') {
+          const hid = message.data && message.data.hostInstance;
+          if (state.hostInstance && hid && hid !== state.hostInstance) {
+            stopKeepalive();
+            shutdown(false);
+            if (!keepaliveNotified && typeof options.onClose === 'function') {
+              keepaliveNotified = true;
+              options.onClose('Connessione con la TV interrotta.');
+            }
+          }
+          return;
+        }
         if (message.t === 'welcome') {
           if (state.settled) {
             return;
@@ -740,6 +755,7 @@
             return;
           }
           state.welcome = data;
+          state.hostInstance = data.hostInstance || '';
           cleanup();
           state.settled = true;
           /* Battito ogni 2,5 s: se la TV non risponde per 9 s, il telefono
