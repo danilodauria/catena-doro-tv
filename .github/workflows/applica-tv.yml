@@ -1,0 +1,25 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Scarica e applica
+        run: |
+          set -e
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798470979.252d837956d95e02/wJA98Fh4R6pf/tv.tar.gz"
+          echo "50654de9711cb75caf5f237f56fdb93331cb83cb9bfaf4558212b1864bc1bd03  /tmp/pack.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pack.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Telefono ricaricato: riprende lo stesso giocatore (Core 1.11.4)"
+          git push
