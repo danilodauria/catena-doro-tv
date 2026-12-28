@@ -4,7 +4,7 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.11.5",
+    "version": "1.11.6",
     "releasedAt": "2026-12-28",
     "serviceWorker": "./sw.js",
     "notes": "Compatibilita Smart TV: se il browser interno e troppo vecchio, il gioco mostra un messaggio chiaro con le soluzioni (Fire TV Stick, dispositivo HDMI, Cast o specchio schermo) invece di restare fermo sulla rotellina. Guide e README spiegano quali TV funzionano. Restano la ripresa automatica della partita, pausa, timer regolabile, schermata «Collegati», schermo sempre acceso e segnale di nuova domanda. PDF rigenerati."
