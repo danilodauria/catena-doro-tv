@@ -1,0 +1,29 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Scarica e applica
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798473527.c2afc88ea331d770/wbA084PIUuyV/tv.tar.gz"
+          echo "92d9e91f661452215c1ef180236f2b440159fa1a4dbcc52eb88ed49576bf5d6f  /tmp/pack.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/pack
+          tar -xzf /tmp/pack.tar.gz -C /tmp/pack
+          cp -a /tmp/pack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Motore v1.11.7: scheda Chromecast con Google TV e un solo smartphone" || true
+          git push
