@@ -510,6 +510,35 @@ a {
   gap: 16px;
 }
 
+.boot--unsupported {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 16px;
+  gap: 10px;
+  text-align: center;
+}
+
+.boot--unsupported[hidden] {
+  display: none;
+}
+
+.boot--unsupported h2 {
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+.boot--unsupported p,
+.boot--unsupported li {
+  color: var(--text, #f5f1e6);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.boot--unsupported ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
 .boot__logo {
   width: 110px;
   height: 110px;

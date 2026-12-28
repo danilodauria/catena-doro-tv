@@ -360,7 +360,7 @@
     stepList(ctx, [
       {
         title: 'Apri il gioco sulla TV',
-        text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android TV/Google TV) o Amazon Silk su Fire TV e vai all'indirizzo GitHub Pages del progetto. Su PC collegato via HDMI, usa Chrome, Edge o Firefox."
+text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android TV/Google TV) o Amazon Silk su Fire TV e vai all'indirizzo GitHub Pages del progetto. Su PC collegato via HDMI, usa Chrome, Edge o Firefox. Il browser interno deve essere recente: in caso di errore pagina o schermata bloccata usa un dispositivo HDMI (Fire TV Stick, Chromecast con Google TV, portatile) oppure trasmetti lo schermo dal telefono o dal PC."
       },
       {
         title: 'Installa la PWA (facoltativo ma consigliato)',
@@ -941,6 +941,7 @@
       ],
       rows: [
         ['La TV non trova i telefoni', 'Segui la prova rapida del paragrafo 13.1 e la tabella 13.2. In sintesi: stessa Wi-Fi, internet su TV e telefono per l\'abbinamento, codice giusto. Se la rete isola i dispositivi, usa il Tavolo unico.'],
+        ['TV: «Errore pagina» o il gioco non si apre', 'Il browser interno della TV e troppo vecchio (manca async/await o il collegamento HTTPS moderno). Samsung Tizen 2020+ e LG webOS 2020+ sono di solito compatibili; i modelli piu vecchi no. Usa un dispositivo HDMI recente (Fire TV Stick, Chromecast con Google TV, mini PC/portatile) o trasmetti lo schermo dal telefono/PC. Su Android TV aggiorna Chrome/WebView o installa Firefox.'],
         ['Nessun suono', 'Tocca un pulsante qualsiasi per sbloccare l\'audio (i browser lo richiedono). Controlla il volume del dispositivo e il cursore Volume nella sezione Audio. I browser TV piu vecchi potrebbero non supportare Web Audio.'],
         ['Il telefono si blocca durante la partita', 'Lo schermo si spegne per il risparmio energia: il giocatore non vede la domanda e non risponde in tempo. Il gioco chiede al browser di tenere lo schermo acceso (Screen Wake Lock).', 'Se sul telefono compare "Schermo sempre acceso", e gia attivo. Se compare l\'avviso che il browser non lo permette, alza il tempo di blocco schermo nelle impostazioni del telefono o tocca lo schermo ogni tanto. Tieni la scheda del gioco in primo piano.'],
         ['L\'app non parte offline', 'Apri il gioco almeno una volta con internet attivo: il Service Worker precarica il Motore. Poi installa l\'app dalla schermata Home e riapri da li.'],
@@ -961,8 +962,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.11.4" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.11.4.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.11.5" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.11.5.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -972,9 +973,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.11.4" e Gestione Offline con Motore 1.11.4 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.11.5" e Gestione Offline con Motore 1.11.5 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.11.4 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.11.5 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1034,7 +1035,7 @@
     );
     doc.heading('1. Preparazione in 6 mosse', 2);
     stepList(ctx, [
-      { title: 'Apri il gioco sulla TV', text: 'Apri l\'indirizzo del gioco sul browser della TV (o PC via HDMI) e installa la PWA se il browser lo propone.' },
+      { title: 'Apri il gioco sulla TV', text: 'Apri l\'indirizzo del gioco sul browser della TV (o PC via HDMI) e installa la PWA se il browser lo propone. Se la TV mostra «Errore pagina» o resta ferma, il browser interno è troppo vecchio: usa Fire TV Stick o un dispositivo HDMI, oppure trasmetti lo schermo dal telefono o dal PC.' },
       { title: 'Scarica i quiz offline', text: 'Apri Gestione Offline & Aggiornamenti, tocca Controlla aggiornamenti e scarica i pacchetti che vuoi usare (almeno il Pacchetto Base).' },
       { title: 'Scegli come giocare', text: 'Schermo TV + Telecomandi (HOST + CLIENT), Online con codice stanza a 4 lettere, oppure Tavolo unico con un solo dispositivo.' },
       { title: 'Forma le squadre', text: 'Da 2 a 6 squadre con un nome. Ogni squadra gioca a turno.' },
@@ -1096,7 +1097,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.11.4';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.11.5';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1441,7 +1442,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.11.4') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.11.5') + '.pdf';
   }
 
   function openGuide(variant) {

@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.11.4 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.11.5 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,7 +18,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.4).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.5).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
 > fase e quello musicale `musica.json` con 10 sfide),
@@ -52,7 +52,7 @@ catena-doro-tv/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.11.4)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.11.5)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -138,9 +138,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.11.4» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.4». |
+| Versione | Il footer mostra «Motore v1.11.5» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.5». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.11.4` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.11.5` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -156,11 +156,47 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 ### Smart TV (Samsung Tizen, LG webOS, Android TV, Google TV)
 
-Sì: il gioco si usa direttamente sulla TV, senza computer collegato. Il browser
-della TV apre l'app e mostra lo schermo condiviso; il telecomando muove il
-riquadro dorato con le frecce, **OK/Invio** conferma, **Indietro/Esc** chiude i
-pannelli o torna alla schermata precedente. Il pulsante **Schermo intero** in
-alto ingrandisce la pagina a tutto schermo.
+Sì, se il browser interno della TV è recente. Il browser della TV apre l'app e
+mostra lo schermo condiviso; il telecomando muove il riquadro dorato con le
+frecce, **OK/Invio** conferma, **Indietro/Esc** chiude i pannelli o torna alla
+schermata precedente. Il pulsante **Schermo intero** in alto ingrandisce la
+pagina a tutto schermo.
+
+**Browser interni delle Smart TV: compatibilità e soluzione.** Il gioco usa
+funzioni JavaScript e CSS moderne (`async/await`, griglia CSS). Molti browser
+installati nelle TV più vecchie non le leggono: la pagina può restare ferma,
+mostrare «Errore pagina» oppure non superare il collegamento HTTPS (TLS/SNI).
+In quel caso nessuna modifica al sito basta: si gioca con un dispositivo
+collegato via HDMI o trasmettendo lo schermo.
+
+| TV o dispositivo | Motore interno | Esito | Soluzione |
+| --- | --- | --- | --- |
+| Samsung Tizen 2020+ (5.5 o più recente) | Chromium 69+ | Funziona | Apri il browser della TV |
+| Samsung Tizen 2018–2019 (4.0 / 5.0) | Chromium 56–63 | Parziale (grafica semplificata) | Meglio un dispositivo HDMI |
+| Samsung Tizen 2015–2017 (2.3 / 2.4 / 3.0) | WebKit / Chromium 47 | Non funziona | Fire TV Stick, dispositivo HDMI o Cast |
+| LG webOS 2020+ (5.x o più recente) | Chromium 68+ | Funziona | Apri il browser della TV |
+| LG webOS 2018–2019 (4.x) | Chromium 53 | Non funziona (manca `async/await`) | Fire TV Stick, dispositivo HDMI o Cast |
+| LG webOS 2016–2017 o precedente (3.x / 2.x) | Chromium 38 / WebKit | Non funziona | Fire TV Stick, dispositivo HDMI o Cast |
+| Android TV / Google TV (Chrome o WebView aggiornati) | Chromium recente | Funziona | Aggiorna Chrome / Android WebView o installa Firefox |
+| Fire TV Stick (browser Silk o Firefox aggiornati) | Chromium recente | Funziona | Apri Silk o Firefox |
+| Philips, Hisense, TCL e altri con browser proprietario vecchio | vario | Spesso non funziona | Dispositivo HDMI o Cast dallo schermo di telefono/PC |
+
+Soluzioni che funzionano sempre con una TV anche vecchia:
+
+1. **Fire TV Stick** (o Fire TV Cube) collegato a una porta HDMI: apri Silk o
+   Firefox e vai all'indirizzo del gioco.
+2. **Chromecast con Google TV** oppure **PC/portatile collegato via HDMI**: da
+   Chrome sul PC o su Android usa menu → **Cast** → **Trasmetti scheda**.
+3. **Specchio schermo (Miracast, AirPlay, Smart View, Screen Share)**: apri il
+   gioco sul telefono o sul PC e duplica lo schermo sulla TV. Con i telefoni
+   dei giocatori si usa la modalità **TV · Conduttore** sul dispositivo
+   specchiato.
+4. **Android TV**: aggiorna Chrome e Android WebView dalle impostazioni, oppure
+   installa Firefox; se il browser resta vecchio, usa una chiavetta HDMI.
+
+Se il browser della TV è troppo vecchio, il gioco mostra un riquadro
+«Browser della TV non compatibile» con queste indicazioni al posto della
+rotellina di avvio.
 
 Due modi per giocare sulla TV:
 
@@ -317,6 +353,7 @@ Se non si collegano:
 
 | Cosa vedi | Causa probabile | Cosa fare |
 | --- | --- | --- |
+| TV: «Errore pagina» o il gioco non si apre | Browser interno della TV troppo vecchio (manca `async/await` o CSS moderno) oppure collegamento HTTPS non supportato (TLS/SNI). | Usa un dispositivo HDMI recente (Fire TV Stick, Chromecast con Google TV, portatile) o trasmetti lo schermo dal telefono/PC. Su Android TV aggiorna Chrome/WebView o installa Firefox. |
 | TV: avviso rosso «Collegamento con i telefoni non disponibile» | Il browser della TV non ha WebRTC (canale diretto) o WebSocket (abbinamento iniziale). | Premi **Gioca su questa TV (Tavolo unico)**; oppure usa un browser TV più recente o un PC collegato via HDMI. |
 | TV: «Rete: solo locale (niente internet...)» | La TV non raggiunge il broker di segnalazione (manca internet, VPN, proxy o firewall). | Prova un altro sito sulla TV, spegni VPN e proxy, riprova da un'altra rete (ad esempio l'hotspot del telefono). Senza internet resta il Tavolo unico. |
 | Telefono: «Nessuna TV ha risposto con il codice...» | Codice sbagliato, TV non in sala d'attesa, telefono senza internet o rete che blocca il collegamento diretto. | Ricontrolla il codice (4 caratteri, senza I e O), la sala d'attesa e internet sul telefono; spegni la VPN e usa la stessa Wi-Fi. |
@@ -424,12 +461,12 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.11.4` (include la fase musicale con la pagina
+Versione attuale del Core: `1.11.5` (include la fase musicale con la pagina
 Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
 collegamento online verificato e la Modalità TV con telecomando, schermo intero
 e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.11.4` → `1.11.4`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.11.5` → `1.11.5`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

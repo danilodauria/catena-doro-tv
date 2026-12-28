@@ -55,10 +55,22 @@
          Schermata di avvio
          ================================================================= -->
     <section class="screen" id="screen-boot" aria-live="polite">
-      <div class="boot">
+      <div class="boot" id="boot-loading">
         <img class="boot__logo" src="./icons/icon-192.png" alt="" width="110" height="110">
         <div class="boot__spinner" aria-hidden="true"></div>
         <p>Preparazione del palco…</p>
+      </div>
+      <div class="boot boot--unsupported" id="boot-unsupported" hidden>
+        <img class="boot__logo" src="./icons/icon-192.png" alt="" width="90" height="90">
+        <h2>Browser della TV non compatibile</h2>
+        <p>Il browser interno di questa TV non può avviare il gioco: è troppo vecchio oppure il collegamento sicuro (HTTPS) non è supportato.</p>
+        <p><strong>Come giocare sulla TV:</strong></p>
+        <ul>
+          <li>Collega alla TV un dispositivo recente via HDMI: <strong>Fire TV Stick</strong> (browser Silk o Firefox), <strong>Chromecast con Google TV</strong> o un mini PC/portatile.</li>
+          <li>Oppure usa lo <strong>specchio schermo / Cast</strong> dal telefono o dal computer.</li>
+          <li>Su Android TV aggiorna <strong>Chrome / Android WebView</strong> oppure installa Firefox.</li>
+        </ul>
+        <p>Il gioco funziona anche sul telefono e sul computer in <strong>Tavolo unico</strong>.</p>
       </div>
     </section>
 
@@ -77,7 +89,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.11.4</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.11.5</span>
         </div>
       </div>
 
@@ -178,7 +190,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.11.4</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.11.5</span>
             </div>
             <div class="row" style="margin-top: 10px;">
               <button class="btn btn--primary" id="host-btn-connect" type="button">Schermata «Collegati» a tutto schermo</button>
@@ -423,7 +435,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.11.4</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.11.5</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
@@ -631,6 +643,47 @@
 
   <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
+  <!-- Controllo compatibilita in JavaScript semplice (ES5): se il browser della
+       TV e troppo vecchio, mostra un messaggio chiaro invece della rotellina. -->
+  <script>
+    (function () {
+      'use strict';
+      var ok = true;
+      try {
+        new Function('return async function () { await 1; };');
+      } catch (error) {
+        ok = false;
+      }
+      try {
+        if (!window.Promise || !window.fetch || !window.URLSearchParams) {
+          ok = false;
+        }
+      } catch (error) {
+        ok = false;
+      }
+      function showUnsupported() {
+        var loading = document.getElementById('boot-loading');
+        var box = document.getElementById('boot-unsupported');
+        if (loading) {
+          loading.hidden = true;
+        }
+        if (box) {
+          box.hidden = false;
+        }
+      }
+      if (!ok) {
+        showUnsupported();
+        return;
+      }
+      window.setTimeout(function () {
+        var boot = document.getElementById('screen-boot');
+        var box = document.getElementById('boot-unsupported');
+        if (boot && box && !boot.hidden) {
+          showUnsupported();
+        }
+      }, 12000);
+    })();
+  </script>
   <script src="./js/audio-engine.js" defer></script>
   <script src="./js/storage-updater.js" defer></script>
   <script src="./js/guide-pdf-kit.js" defer></script>
