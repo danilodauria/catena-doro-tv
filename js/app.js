@@ -361,7 +361,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.11.3';
+    return Storage.CORE_VERSION || '1.11.4';
   }
 
   function renderVersions() {
@@ -2438,10 +2438,21 @@
     }
     const name = String(info.name || '').trim().slice(0, 16) || 'Giocatore ' + (state.hostCounters.playerSeq + 1);
     const entry = { clientId: info.clientId, playerId: '', name: name };
+    const wanted = name.trim().toLowerCase();
+    /* Se un vecchio collegamento con lo stesso nome è rimasto nella stanza
+     * (es. telefono ricaricato), il nuovo prende il suo posto e il suo
+     * giocatore, senza creare un doppione. */
+    const stale = state.hostPlayers.find(function (h) {
+      return h.clientId !== info.clientId && String(h.name).trim().toLowerCase() === wanted;
+    });
+    if (stale) {
+      state.hostPlayers = state.hostPlayers.filter(function (h) {
+        return h !== stale;
+      });
+    }
     if (state.hostSession) {
-      /* Dopo una ripresa, un telefono che rientra con lo stesso nome riprende
+      /* Dopo una ripresa o un rientro, un telefono con lo stesso nome riprende
        * il proprio giocatore (punteggio e turni restano quelli salvati). */
-      const wanted = name.trim().toLowerCase();
       const unbound = state.hostSession.game.players.find(function (p) {
         const taken = state.hostPlayers.some(function (h) {
           return h.playerId === p.id;
@@ -2450,10 +2461,14 @@
       });
       if (unbound) {
         entry.playerId = unbound.id;
+      } else if (stale && stale.playerId) {
+        entry.playerId = stale.playerId;
       } else {
         const added = state.hostSession.game.addLatePlayer(name);
         entry.playerId = added.id;
       }
+    } else if (stale && stale.playerId) {
+      entry.playerId = stale.playerId;
     } else {
       state.hostCounters.playerSeq++;
       entry.playerId = 'p' + state.hostCounters.playerSeq;
