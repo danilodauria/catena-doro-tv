@@ -962,8 +962,8 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.11.6" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.11.6.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.11.7" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.11.7.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -973,9 +973,9 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.11.6" e Gestione Offline con Motore 1.11.6 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.11.7" e Gestione Offline con Motore 1.11.7 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.11.6 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.11.7 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -995,6 +995,20 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       { title: 'Inquadra il QR con lo smartphone', text: 'Apri la fotocamera del telefono e inquadra il QR sulla TV: si apre il Telecomando con il link della stanza e il codice gia scritto. Se non puoi inquadrarlo, copia il link testuale sotto il QR oppure scrivi il codice a mano.' },
       { title: 'Collegati e gioca', text: 'Inserisci il nome del giocatore e premi "Collegati alla TV". Il telefono tiene lo schermo acceso durante la partita. Gli altri giocatori entrano con i loro telefoni usando lo stesso codice.' },
       { title: 'Se hai un solo smartphone', text: 'Non usare Cast, AirPlay o lo specchio schermo: la TV mostrerebbe il telefono invece del gioco. Tieni il Fire TV Stick acceso e usa il telefono solo come telecomando.' }
+    ]);
+
+    doc.heading('13.6 Giocare con Chromecast con Google TV e un solo smartphone', 2);
+    doc.paragraph(
+      'Chromecast con Google TV e un dispositivo HDMI con il suo sistema. Serve un browser installato sul dispositivo; il telefono fa solo il telecomando.',
+      { size: 8.8 }
+    );
+    stepList(ctx, [
+      { title: 'Collega e prepara il Chromecast', text: 'Inserisci Chromecast con Google TV in una porta HDMI della TV e accendilo. Apri Google Play e installa un browser (TV Bro, Puffin TV Browser o Chrome, se disponibile).' },
+      { title: 'Apri la regia TV', text: 'Nel browser apri l\'indirizzo GitHub Pages del gioco. Premi "Apri la pagina TV (?role=host)" e scegli "TV · Conduttore" con il telecomando del Chromecast.' },
+      { title: 'Attendi il codice stanza', text: 'Nella sala d\'attesa compare un codice di 4 caratteri e un QR. La TV resta sempre su questa schermata.' },
+      { title: 'Inquadra il QR con lo smartphone', text: 'Apri la fotocamera del telefono e inquadra il QR sulla TV: si apre il Telecomando con il link della stanza e il codice gia scritto. Se non puoi inquadrarlo, copia il link testuale sotto il QR oppure scrivi il codice a mano.' },
+      { title: 'Collegati e gioca', text: 'Inserisci il nome del giocatore e premi "Collegati alla TV". Il telefono tiene lo schermo acceso durante la partita. Gli altri giocatori entrano con i loro telefoni usando lo stesso codice.' },
+      { title: 'Se non hai un browser sul Chromecast', text: 'Usa Cast da un PC o da un secondo dispositivo per la schermata TV; il telefono resta telecomando. Non specchiare lo schermo del telefono su cui giochi.' }
     ]);
   }
 
@@ -1111,7 +1125,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.11.6';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.11.7';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1456,7 +1470,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.11.6') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.11.7') + '.pdf';
   }
 
   function openGuide(variant) {

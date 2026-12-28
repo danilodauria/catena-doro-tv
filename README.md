@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.11.6 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.11.7 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,7 +18,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.6).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.7).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
 > fase e quello musicale `musica.json` con 10 sfide),
@@ -52,7 +52,7 @@ catena-doro-tv/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.11.6)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.11.7)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -138,9 +138,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.11.6» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.6». |
+| Versione | Il footer mostra «Motore v1.11.7» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.7». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.11.6` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.11.7` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -285,6 +285,20 @@ codice già scritto.
    dispositivo collegato alla TV.
 3. Il suono arriva dalla TV; gli smartphone dei giocatori si collegano come
    controller (vedi sotto).
+
+**Giocare con un solo smartphone (Chromecast con Google TV + telefono):**
+
+1. Accendi il Chromecast con Google TV e installa un browser da Google Play
+   (TV Bro, Puffin TV Browser o Chrome, se disponibile).
+2. Apri il browser e vai all'indirizzo del gioco.
+3. Premi **Apri la pagina TV (?role=host)** e scegli **TV · Conduttore**.
+4. Nella sala d'attesa compare il codice stanza e il QR.
+5. Sul telefono apri la fotocamera e inquadra il QR: si apre il Telecomando con il
+   codice già scritto.
+6. Inserisci il nome e premi **Collegati alla TV**.
+7. Se non hai un browser sul Chromecast, usa Cast da un PC o da un secondo
+   dispositivo per la schermata TV; il telefono resta telecomando. Non specchiare
+   lo schermo del telefono su cui giochi.
 
 ### Tablet e smartphone Android
 
@@ -472,12 +486,12 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.11.6` (include la fase musicale con la pagina
+Versione attuale del Core: `1.11.7` (include la fase musicale con la pagina
 Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
 collegamento online verificato e la Modalità TV con telecomando, schermo intero
 e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.11.6` → `1.11.6`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.11.7` → `1.11.7`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 
