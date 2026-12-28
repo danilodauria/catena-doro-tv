@@ -4,7 +4,7 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.11.0",
+    "version": "1.11.1",
     "releasedAt": "2026-12-28",
     "serviceWorker": "./sw.js",
     "notes": "Ripresa automatica della partita: dopo un ricaricamento della TV o del telefono il gioco riparte da solo dal punto salvato, senza domande. La TV riusa lo stesso codice stanza, il telefono rientra con lo stesso nome e riprende il proprio giocatore; se la TV non risponde, il telefono riprova da solo per qualche minuto. L'uscita esplicita dalla partita scarta il salvataggio. Restano pausa, timer regolabile, schermata «Collegati», schermo sempre acceso e segnale di nuova domanda. PDF rigenerati."

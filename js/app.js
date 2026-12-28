@@ -361,7 +361,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.11.0';
+    return Storage.CORE_VERSION || '1.11.1';
   }
 
   function renderVersions() {
@@ -2712,6 +2712,8 @@
         }
       }
     });
+    /* Salva subito: la sessione serve anche se la TV si ricarica prima di una mossa. */
+    saveResumeSnapshot('host', true);
     const banner = $('#host-resume-banner');
     if (banner) {
       banner.hidden = !resumed;
@@ -3333,6 +3335,8 @@
         }
       }
     });
+    /* Salva subito: la sessione serve anche se la TV si ricarica prima di una mossa. */
+    saveResumeSnapshot('table', true);
     const banner = $('#table-resume-banner');
     if (banner) {
       banner.hidden = !resumed;

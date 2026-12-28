@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T14:53:17.964Z",
-  "coreVersion": "1.11.0",
+  "generatedAt": "2026-12-28T14:57:42.747Z",
+  "coreVersion": "1.11.1",
   "ageRating": "Adatto a tutti - equivalente PEGI 3",
   "generator": "tools/build-guide.js + js/guide-pdf.js",
   "guides": [
@@ -11,8 +11,8 @@
       "file": "./docs/guida-catena-doro.pdf",
       "bytes": 273334,
       "pages": 25,
-      "sha256": "b10ffc6a01385d4e79df116f4bf38e3e694aa679ed9071d4a6c0362b7725c744",
-      "coreVersion": "1.11.0"
+      "sha256": "4f8dc840e0180b9494edaa7e94d04e339cb661d2306ddab0061e4be93c00702d",
+      "coreVersion": "1.11.1"
     },
     {
       "id": "rapida",
@@ -20,8 +20,8 @@
       "file": "./docs/guida-rapida.pdf",
       "bytes": 84845,
       "pages": 3,
-      "sha256": "2379c996c614be2487b6bd78b123a574ad82ee30524e7a5c51a70b1dcffea041",
-      "coreVersion": "1.11.0"
+      "sha256": "e9ecfd7fc730c32a0bf8adf9ed7205fb06db7660cabbc36056f7921af31f4ce7",
+      "coreVersion": "1.11.1"
     }
   ]
 }
