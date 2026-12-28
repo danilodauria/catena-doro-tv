@@ -1,0 +1,29 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Scarica e applica
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798471860.287f74306cf0eaf8/wYAi8jkxrKJi/tv.tar.gz"
+          echo "763ab45dd8e1a886424f44245888c3a500aceec42d5e26ad6d6c3d41f6519025  /tmp/pack.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/pack
+          tar -xzf /tmp/pack.tar.gz -C /tmp/pack
+          cp -a /tmp/pack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Motore v1.11.5: compatibilita Smart TV e guide aggiornate" || true
+          git push
