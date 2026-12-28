@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-28",
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.9.0",
-    "releasedAt": "2026-12-22",
+    "version": "1.10.0",
+    "releasedAt": "2026-12-28",
     "serviceWorker": "./sw.js",
-    "notes": "Pausa e timer regolabile: in partita la TV ferma e riprende la partita (timer, audio, avanzamenti automatici) e aggiunge o toglie 10 secondi al timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio). Restano la schermata «Collegati», lo schermo sempre acceso e il segnale di nuova domanda. PDF rigenerati."
+    "notes": "Ripresa della partita interrotta: il gioco salva da solo la partita in corso sul dispositivo. Dopo un ricaricamento della pagina compare la richiesta di riprendere dal punto salvato (fase, punteggi, timer). In TV · Conduttore i telefoni si ricollegano con il nuovo codice stanza e lo stesso nome. Restano pausa, timer regolabile, schermata «Collegati», schermo sempre acceso e segnale di nuova domanda. PDF rigenerati."
   },
   "guides": {
     "completa": {

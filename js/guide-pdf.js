@@ -490,6 +490,14 @@
       'Durata dei timer prima della partita: nella sala d\'attesa TV e nel Tavolo unico il menu "Durata dei timer" sceglie Corto (metà tempo), Normale, Lungo (volta e mezza) o Doppio (tempo doppio). Si applica alla partita che stai per iniziare e vale per tutti i turni a tempo.',
       'La pausa ferma anche il calcolo del bonus tempo del Giradischi d\'Oro: il tempo in pausa non conta.'
     ]);
+    doc.heading('3.9 Riprendi una partita interrotta', 2);
+    doc.bullets([
+      'Il gioco salva da solo la partita in corso sul dispositivo (memoria locale del browser). Se ricarichi la pagina, chiudi il gioco o il browser si chiude per errore, alla riapertura compare una finestra: "Riprendi la partita?".',
+      'La finestra mostra modalità (TV · Conduttore oppure Tavolo unico), fase, punteggi e data del salvataggio. Premi "Riprendi partita" per continuare da dove eri rimasto: punteggi, fase, turni e secondi del timer sono quelli salvati. Il tempo trascorso a pagina chiusa non viene scalato.',
+      'Premi "Scarta" per eliminare il salvataggio e iniziare una partita nuova. Puoi anche avviare una nuova partita senza premere Scarta: il salvataggio vecchio viene sostituito.',
+      'TV · Conduttore: dopo la ripresa la TV apre una stanza nuova. I telefoni si ricollegano dalla sala d\'attesa con il nuovo codice stanza e con lo stesso nome di prima: ogni telefono riprende il proprio giocatore con i suoi punti. Un telefono che entra con un nome nuovo diventa un giocatore aggiunto.',
+      'I salvataggi più vecchi di 24 ore vengono scartati da soli. Una partita conclusa o abbandonata con "Nuova partita" cancella il salvataggio.'
+    ]);
   }
 
   function sectionRuota(ctx) {
@@ -738,7 +746,8 @@
         ['Catalogo (data/catalog.json)', 'Rete quando disponibile, copia in cache come riserva', 'Network-First: online si prende sempre la versione fresca.'],
         ['Pacchetti quiz (JSON)', 'IndexedDB + cache dinamica catena-doro-packs', 'Ogni pacchetto ha la sua versione: si puo scaricare, aggiornare o eliminare da solo.'],
         ['File MP3 personali', 'IndexedDB come Blob', 'Scaricati con il pacchetto e riprodotti offline.'],
-        ['Guide PDF (questo libretto)', 'Generate nel browser e salvate in IndexedDB; copia pubblica in docs/', 'Si rigenerano da sole quando cambia il Core o un pacchetto installato.']
+        ['Guide PDF (questo libretto)', 'Generate nel browser e salvate in IndexedDB; copia pubblica in docs/', 'Si rigenerano da sole quando cambia il Core o un pacchetto installato.'],
+        ['Partita in corso (ripresa)', 'Memoria locale del browser (localStorage, chiave catena-doro-partita)', 'Salvata da sola durante la partita; scartata quando la partita finisce o dopo 24 ore.']
       ],
       fontSize: 8.4
     });
@@ -952,8 +961,8 @@
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.9.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.9.0.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.10.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.10.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -963,9 +972,9 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.9.0" e Gestione Offline con Motore 1.9.0 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.10.0" e Gestione Offline con Motore 1.10.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.9.0 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.10.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1055,7 +1064,8 @@
       'Schermo sempre acceso (Screen Wake Lock): il telefono non si blocca mentre aspetti la domanda. Se il browser non lo permette compare un avviso.',
       'Segnale di nuova domanda: quando arriva una nuova domanda del Giradischi d\'Oro il telefono vibra, suona un breve avviso e mostra il riquadro «Nuova domanda!». Offerte, scelte e turni senza domanda non vibrano.',
       'Schermata «Collegati» sulla TV: in sala d\'attesa un pulsante apre a tutto schermo codice stanza, QR, link e numero di giocatori collegati. Esc o Indietro per chiudere; si chiude da sola quando parte la partita.',
-      'Pausa e timer regolabile: in partita la TV ha i pulsanti "Pausa"/"Riprendi" e "−10″"/"+10″" per il timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio).'
+      'Pausa e timer regolabile: in partita la TV ha i pulsanti "Pausa"/"Riprendi" e "−10″"/"+10″" per il timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio).',
+      'Ripresa partita: se ricarichi la pagina o riapri il gioco, compare "Riprendi la partita?" e riparti dal punto salvato. In TV · Conduttore i telefoni rientrano con il nuovo codice stanza e lo stesso nome. "Scarta" elimina il salvataggio; dopo 24 ore il salvataggio scade.'
     ]);
     doc.heading('4. Classificazione per eta e sicurezza', 2);
     const badgeSize = kit.drawAgeBadge(doc, doc.margin.left, doc.y + 2, 58);
@@ -1086,7 +1096,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.9.0';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.10.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1431,7 +1441,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.9.0') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.10.0') + '.pdf';
   }
 
   function openGuide(variant) {

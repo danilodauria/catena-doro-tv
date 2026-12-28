@@ -24,6 +24,10 @@
   const Neura = window.CatenaNeura;
   const AUTHOR = "Danilo D'Auria";
   const EDITION = "CATENA D'ORO: TV Party Edition";
+  /* Partita in corso salvata sul dispositivo per riprenderla dopo un ricaricamento. */
+  const RESUME_KEY = 'catena-doro-partita';
+  const RESUME_VERSION = 1;
+  const RESUME_MAX_AGE = 24 * 60 * 60 * 1000;
 
   const PHASE_LABELS = {
     ruota: 'La Ruota',
@@ -70,8 +74,11 @@
     wakeLock: null,
     wakeLockWanted: false,
     tableSession: null,
+    resumePending: null,
     lastFocus: null
   };
+
+  let resumeLastWrite = 0;
 
   /* --------------------------------------------------------------------------
    *  Utility DOM
@@ -340,7 +347,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.9.0';
+    return Storage.CORE_VERSION || '1.10.0';
   }
 
   function renderVersions() {
@@ -1768,6 +1775,28 @@
       sfx('click');
       startTableGame();
     });
+    const resumePlay = $('#btn-resume-play');
+    if (resumePlay) {
+      resumePlay.addEventListener('click', function () {
+        sfx('select');
+        const data = state.resumePending || readResumeSnapshot();
+        state.resumePending = null;
+        closeModal('modal-resume');
+        if (data) {
+          resumeSavedGame(data);
+        }
+      });
+    }
+    const resumeDiscard = $('#btn-resume-discard');
+    if (resumeDiscard) {
+      resumeDiscard.addEventListener('click', function () {
+        sfx('click');
+        state.resumePending = null;
+        clearResumeSnapshot();
+        closeModal('modal-resume');
+        toast('Partita salvata scartata.', 'success');
+      });
+    }
     $('#ctrl-leave').addEventListener('click', function () {
       sfx('click');
       leaveClient();
@@ -1785,6 +1814,14 @@
       if (document.visibilityState === 'visible' && state.client && state.wakeLockWanted) {
         requestWakeLock();
       }
+      if (document.visibilityState === 'hidden') {
+        saveResumeSnapshot('host', true);
+        saveResumeSnapshot('table', true);
+      }
+    });
+    window.addEventListener('pagehide', function () {
+      saveResumeSnapshot('host', true);
+      saveResumeSnapshot('table', true);
     });
 
     /* Form del telecomando */
@@ -2244,6 +2281,10 @@
       roomEl.textContent = net ? net.room : '····';
     }
     renderHostQr(net ? net.room : '');
+    const resumeCode = $('#host-resume-code');
+    if (resumeCode) {
+      resumeCode.textContent = net && net.room ? net.room : '····';
+    }
     const caps = Net && typeof Net.hostCapabilities === 'function' ? Net.hostCapabilities() : null;
     /* Avviso chiaro se il browser TV non ha WebRTC o WebSocket: i telefoni non si possono collegare. */
     const alertEl = $('#host-net-alert');
@@ -2399,8 +2440,21 @@
     const name = String(info.name || '').trim().slice(0, 16) || 'Giocatore ' + (state.hostCounters.playerSeq + 1);
     const entry = { clientId: info.clientId, playerId: '', name: name };
     if (state.hostSession) {
-      const added = state.hostSession.game.addLatePlayer(name);
-      entry.playerId = added.id;
+      /* Dopo una ripresa, un telefono che rientra con lo stesso nome riprende
+       * il proprio giocatore (punteggio e turni restano quelli salvati). */
+      const wanted = name.trim().toLowerCase();
+      const unbound = state.hostSession.game.players.find(function (p) {
+        const taken = state.hostPlayers.some(function (h) {
+          return h.playerId === p.id;
+        });
+        return !taken && String(p.name).trim().toLowerCase() === wanted;
+      });
+      if (unbound) {
+        entry.playerId = unbound.id;
+      } else {
+        const added = state.hostSession.game.addLatePlayer(name);
+        entry.playerId = added.id;
+      }
     } else {
       state.hostCounters.playerSeq++;
       entry.playerId = 'p' + state.hostCounters.playerSeq;
@@ -2452,6 +2506,159 @@
     return Number.isFinite(value) && value > 0 ? value : 1;
   }
 
+  /* --------------------------------------------------------------------------
+   *  Ripresa di una partita interrotta (salvata in localStorage)
+   * ------------------------------------------------------------------------ */
+
+  function clearResumeSnapshot() {
+    resumeLastWrite = 0;
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(RESUME_KEY);
+      }
+    } catch (error) {
+      /* localStorage non disponibile */
+    }
+  }
+
+  function readResumeSnapshot() {
+    try {
+      if (!window.localStorage) {
+        return null;
+      }
+      const raw = window.localStorage.getItem(RESUME_KEY);
+      if (!raw) {
+        return null;
+      }
+      const data = JSON.parse(raw);
+      if (!data || data.v !== RESUME_VERSION ||
+          (data.mode !== 'host' && data.mode !== 'table') ||
+          !data.game || typeof data.game.phase !== 'string' ||
+          !Array.isArray(data.game.players) || !data.game.players.length ||
+          !Array.isArray(data.game.phases)) {
+        clearResumeSnapshot();
+        return null;
+      }
+      if (!data.savedAt || Date.now() - data.savedAt > RESUME_MAX_AGE ||
+          data.game.finished || data.game.phase === 'ending') {
+        clearResumeSnapshot();
+        return null;
+      }
+      return data;
+    } catch (error) {
+      clearResumeSnapshot();
+      return null;
+    }
+  }
+
+  /* Salva lo stato della sessione attiva. force: scrittura subito (es. uscita). */
+  function saveResumeSnapshot(mode, force) {
+    const session = mode === 'host' ? state.hostSession : state.tableSession;
+    if (!session || !session.game || typeof session.game.serialize !== 'function') {
+      return;
+    }
+    const now = Date.now();
+    if (!force && now - resumeLastWrite < 2500) {
+      return;
+    }
+    const pub = session.getPublicState();
+    if (!pub || pub.phase === 'ending' || pub.finished) {
+      clearResumeSnapshot();
+      return;
+    }
+    const payload = {
+      v: RESUME_VERSION,
+      mode: mode,
+      savedAt: now,
+      core: (Storage && Storage.CORE_VERSION) || '',
+      game: session.game.serialize(),
+      summary: {
+        phaseTitle: pub.phaseTitle || '',
+        phaseIndex: pub.phaseIndex,
+        totalPhases: pub.totalPhases,
+        players: (pub.players || []).map(function (p) {
+          return { name: p.name, score: p.score };
+        })
+      }
+    };
+    try {
+      window.localStorage.setItem(RESUME_KEY, JSON.stringify(payload));
+      resumeLastWrite = now;
+    } catch (error) {
+      /* memoria piena: la ripresa non è disponibile, il gioco continua */
+    }
+  }
+
+  function offerResume() {
+    const data = readResumeSnapshot();
+    if (!data || !Game || !GameUi) {
+      state.resumePending = null;
+      return;
+    }
+    state.resumePending = data;
+    const text = document.getElementById('resume-text');
+    const sum = data.summary || {};
+    const players = (sum.players || [])
+      .map(function (p) {
+        return p.name + ' ' + p.score;
+      })
+      .join(' · ');
+    let html = 'C\'è una partita interrotta: <strong>' +
+      escapeHtml(data.mode === 'host' ? 'TV · Conduttore (con i telefoni)' : 'Tavolo unico') + '</strong>';
+    if (sum.phaseTitle) {
+      html += '<br>Fase: ' + escapeHtml(sum.phaseTitle) +
+        (Number.isFinite(sum.phaseIndex) && sum.totalPhases ? ' (' + (sum.phaseIndex + 1) + ' di ' + sum.totalPhases + ')' : '');
+    }
+    if (players) {
+      html += '<br>Punteggi: ' + escapeHtml(players);
+    }
+    html += '<br>Salvata il ' + escapeHtml(formatDate(data.savedAt)) + '.';
+    if (data.mode === 'host') {
+      html += '<br>Dopo la ripresa i telefoni si ricollegano con il nuovo codice stanza e lo stesso nome.';
+    }
+    if (text) {
+      text.innerHTML = html;
+    }
+    openModal('modal-resume');
+  }
+
+  function resumeSavedGame(data) {
+    if (!data || !Game || !GameUi) {
+      return;
+    }
+    let game;
+    try {
+      game = Game.restoreGame(data.game);
+    } catch (error) {
+      clearResumeSnapshot();
+      toast('Impossibile riprendere la partita salvata: ' + (error && error.message ? error.message : String(error)), 'error');
+      return;
+    }
+    if (data.mode === 'host') {
+      if (state.hostSession) {
+        state.hostSession.destroy();
+        state.hostSession = null;
+      }
+      showRole('host');
+      state.hostPlayers = [];
+      state.hostCounters = { playerSeq: 0 };
+      attachHostSession(game, true);
+      toast('Partita ripresa. I telefoni si ricollegano con il codice ' + ((state.hostNet && state.hostNet.room) || '····') + ' e lo stesso nome.', 'success');
+    } else {
+      if (state.tableSession) {
+        try {
+          state.tableSession.destroy();
+        } catch (error) {
+          /* ignora */
+        }
+        state.tableSession = null;
+      }
+      showRole('table');
+      attachTableSession(game, true);
+      toast('Partita ripresa dal punto in cui era stata interrotta.', 'success');
+    }
+  }
+
   function startHostGame() {
     if (state.hostSession) {
       return;
@@ -2487,6 +2694,10 @@
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
       return;
     }
+    attachHostSession(game, false);
+  }
+
+  function attachHostSession(game, resumed) {
     state.hostSession = GameUi.createSession({
       mode: 'host',
       game: game,
@@ -2496,6 +2707,7 @@
       onState: function (st) {
         broadcastHostLobby();
         updateNeura(st);
+        saveResumeSnapshot('host', false);
       },
       onEnded: function (publicState, reason) {
         if (!reason) {
@@ -2510,6 +2722,16 @@
         }
       }
     });
+    const banner = $('#host-resume-banner');
+    if (banner) {
+      banner.hidden = !resumed;
+    }
+    if (resumed) {
+      const code = $('#host-resume-code');
+      if (code) {
+        code.textContent = (state.hostNet && state.hostNet.room) || '····';
+      }
+    }
     $('#host-lobby').hidden = true;
     $('#host-game').hidden = false;
     renderHostLobby();
@@ -2518,6 +2740,8 @@
 
   function closeHostSession() {
     if (state.hostSession) {
+      /* Se la partita non è finita, il salvataggio resta per riprenderla. */
+      saveResumeSnapshot('host', true);
       try {
         state.hostSession.destroy();
       } catch (error) {
@@ -2532,6 +2756,10 @@
     }
     if (gameEl) {
       gameEl.hidden = true;
+    }
+    const banner = $('#host-resume-banner');
+    if (banner) {
+      banner.hidden = true;
     }
   }
 
@@ -2925,6 +3153,10 @@
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
       return;
     }
+    attachTableSession(game, false);
+  }
+
+  function attachTableSession(game, resumed) {
     state.tableSession = GameUi.createSession({
       mode: 'table',
       game: game,
@@ -2934,6 +3166,7 @@
       onToast: toast,
       onState: function (st) {
         updateNeura(st);
+        saveResumeSnapshot('table', false);
       },
       onEnded: function (publicState, reason) {
         if (reason === 'restart') {
@@ -2945,6 +3178,10 @@
         }
       }
     });
+    const banner = $('#table-resume-banner');
+    if (banner) {
+      banner.hidden = !resumed;
+    }
     const lobby = $('#table-lobby');
     const gameEl = $('#table-game');
     if (lobby) {
@@ -2957,12 +3194,18 @@
 
   function closeTable() {
     if (state.tableSession) {
+      /* Se la partita non è finita, il salvataggio resta per riprenderla. */
+      saveResumeSnapshot('table', true);
       try {
         state.tableSession.destroy();
       } catch (error) {
         /* ignora */
       }
       state.tableSession = null;
+    }
+    const banner = $('#table-resume-banner');
+    if (banner) {
+      banner.hidden = true;
     }
   }
 
@@ -3067,6 +3310,7 @@
 
     state.booted = true;
     showRole(roleFromUrl());
+    offerResume();
 
     /* Guida PDF: generazione all'avvio (poi si aggiorna da sola sugli eventi) */
     if (Guide) {

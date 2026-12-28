@@ -2577,6 +2577,33 @@ input[type="range"] {
  *  Schermata «Collegati» a tutto schermo (TV, sala d'attesa)
  * ========================================================================= */
 
+/* Avviso di partita ripresa (TV e Tavolo unico) */
+.resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  margin: 0 0 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(247, 215, 106, 0.45);
+  background: rgba(247, 215, 106, 0.12);
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.resume-banner[hidden] {
+  display: none;
+}
+
+.resume-banner strong {
+  color: var(--gold);
+}
+
+.resume-banner span {
+  color: var(--ink, #eef2ff);
+}
+
 .connect-screen {
   position: fixed;
   inset: 0;

@@ -96,7 +96,10 @@
    */
   function createGame(options) {
     options = options || {};
-    const rawPlayers = Array.isArray(options.players) ? options.players : [];
+    const restoreSource = options.restore && typeof options.restore === 'object' ? options.restore : null;
+    const rawPlayers = Array.isArray(options.players)
+      ? options.players
+      : (restoreSource && Array.isArray(restoreSource.players) ? restoreSource.players : []);
     if (!rawPlayers.length) {
       throw new Error('Serve almeno un giocatore per iniziare.');
     }
@@ -120,30 +123,68 @@
       return pack && typeof pack === 'object' && pack.fasi;
     });
 
-    const state = {
-      seed: seed,
-      createdAt: Date.now(),
-      phase: 'lobby',
-      phaseIndex: -1,
-      phases: [],
-      players: rawPlayers.map(function (player, index) {
+    let state;
+    if (restoreSource) {
+      /* Ripresa dopo un ricaricamento: si riparte dallo stato salvato, senza
+       * scalare il tempo trascorso mentre la pagina era chiusa. */
+      let snap;
+      try {
+        snap = JSON.parse(JSON.stringify(restoreSource));
+      } catch (error) {
+        throw new Error('Salvataggio della partita non valido.');
+      }
+      if (!snap || typeof snap !== 'object' ||
+          !Array.isArray(snap.players) || !snap.players.length ||
+          !Array.isArray(snap.phases) ||
+          typeof snap.phase !== 'string' || !Number.isFinite(snap.phaseIndex)) {
+        throw new Error('Salvataggio della partita non valido.');
+      }
+      snap.seed = Number.isFinite(snap.seed) ? snap.seed : seed;
+      snap.createdAt = Number.isFinite(snap.createdAt) ? snap.createdAt : Date.now();
+      snap.players = snap.players.map(function (player, index) {
         return {
           id: String(player.id || 'p' + (index + 1)),
           name: String(player.name || 'Giocatore ' + (index + 1)).slice(0, 20),
-          score: 0
+          score: Math.max(0, Number(player.score) || 0)
         };
-      }),
-      turnIndex: 0,
-      round: null,
-      event: null,
-      log: [],
-      finished: false,
-      timeline: [],
-      paused: false,
-      pauseStartedAt: null,
-      pausedMs: 0,
-      timeScale: timeScale
-    };
+      });
+      snap.turnIndex = Number.isFinite(snap.turnIndex) ? snap.turnIndex : 0;
+      snap.round = snap.round && typeof snap.round === 'object' ? snap.round : null;
+      snap.event = snap.event && typeof snap.event === 'object' ? snap.event : null;
+      snap.log = Array.isArray(snap.log) ? snap.log.slice(-8) : [];
+      snap.finished = Boolean(snap.finished);
+      snap.timeline = Array.isArray(snap.timeline) ? snap.timeline : [];
+      snap.pausedMs = Number(snap.pausedMs) || 0;
+      snap.timeScale = Number(snap.timeScale) > 0 ? snap.timeScale : 1;
+      snap.paused = Boolean(snap.paused);
+      snap.pauseStartedAt = snap.paused ? Date.now() : null;
+      state = snap;
+    } else {
+      state = {
+        seed: seed,
+        createdAt: Date.now(),
+        phase: 'lobby',
+        phaseIndex: -1,
+        phases: [],
+        players: rawPlayers.map(function (player, index) {
+          return {
+            id: String(player.id || 'p' + (index + 1)),
+            name: String(player.name || 'Giocatore ' + (index + 1)).slice(0, 20),
+            score: 0
+          };
+        }),
+        turnIndex: 0,
+        round: null,
+        event: null,
+        log: [],
+        finished: false,
+        timeline: [],
+        paused: false,
+        pauseStartedAt: null,
+        pausedMs: 0,
+        timeScale: timeScale
+      };
+    }
 
     function buildPhases() {
       const list = [];
@@ -167,7 +208,9 @@
       return list;
     }
 
-    state.phases = buildPhases();
+    if (!restoreSource) {
+      state.phases = buildPhases();
+    }
 
     /* ------------------------------------------------------------------------
      *  Helper di stato
@@ -1411,7 +1454,15 @@
     }
 
     /* La partita parte subito dalla prima fase; la sala d'attesa è gestita dall'app. */
-    startPhase(0);
+    if (!restoreSource) {
+      startPhase(0);
+    }
+
+    /* Copia completa dello stato per salvare la partita e riprenderla dopo un
+     * ricaricamento della pagina (solo dati JSON, nessuna funzione). */
+    function serialize() {
+      return JSON.parse(JSON.stringify(state));
+    }
 
     return {
       get seed() {
@@ -1436,12 +1487,21 @@
       isPaused: isPaused,
       adjustTime: adjustTime,
       addLatePlayer: addLatePlayer,
+      serialize: serialize,
       phaseTitles: PHASE_TITLES
     };
   }
 
+  function restoreGame(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') {
+      throw new Error('Salvataggio della partita non valido.');
+    }
+    return createGame({ restore: snapshot });
+  }
+
   return {
     createGame: createGame,
+    restoreGame: restoreGame,
     PHASE_ORDER: PHASE_ORDER,
     PHASE_TITLES: PHASE_TITLES,
     normalize: normalize
