@@ -1,0 +1,25 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Scarica e applica
+        run: |
+          set -e
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798470556.67cab6c1e17a740a/wrA68Qh1KrNA/tv.tar.gz"
+          echo "9e46b1e32376d8062e2a40fc29d5f7a176c356a53cfe3d8717debda8996bd868  /tmp/pack.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pack.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Riconnessione telefono: battito con la TV (Core 1.11.2)"
+          git push
