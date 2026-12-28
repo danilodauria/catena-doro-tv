@@ -77,7 +77,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.10.0</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.11.0</span>
         </div>
       </div>
 
@@ -178,7 +178,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.10.0</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.11.0</span>
             </div>
             <div class="row" style="margin-top: 10px;">
               <button class="btn btn--primary" id="host-btn-connect" type="button">Schermata «Collegati» a tutto schermo</button>
@@ -285,8 +285,8 @@
 
       <div id="host-game" hidden>
         <div class="resume-banner" id="host-resume-banner" hidden>
-          <strong>Partita ripresa</strong>
-          <span>I telefoni si ricollegano dalla sala d'attesa con il codice <strong id="host-resume-code">····</strong> e lo stesso nome di prima.</span>
+          <strong>Partita ripresa in automatico</strong>
+          <span>I telefoni si ricollegano da soli con il codice <strong id="host-resume-code">····</strong> e lo stesso nome di prima.</span>
         </div>
         <div class="neura-bar" data-neura hidden>
           <span class="neura-avatar" aria-hidden="true">N</span>
@@ -409,7 +409,7 @@
 
       <div id="table-game" hidden>
         <div class="resume-banner" id="table-resume-banner" hidden>
-          <strong>Partita ripresa</strong>
+          <strong>Partita ripresa in automatico</strong>
           <span>Si riparte dal punto in cui era stata interrotta: punteggi, fase e timer sono quelli salvati.</span>
         </div>
         <div class="neura-bar" data-neura hidden>
@@ -423,36 +423,13 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.10.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.11.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
       <span>Adatto a tutti · 3+</span>
     </span>
   </footer>
-
-  <!-- =====================================================================
-       Modale: riprendi una partita interrotta dopo un ricaricamento
-       ================================================================= -->
-  <div class="modal" id="modal-resume" role="dialog" aria-modal="true" aria-labelledby="resume-title" hidden>
-    <div class="modal__backdrop"></div>
-    <div class="modal__panel" tabindex="-1">
-      <div class="modal__head">
-        <div>
-          <p class="eyebrow">Partita interrotta</p>
-          <h2 id="resume-title">Riprendi la partita?</h2>
-        </div>
-      </div>
-      <div class="modal__body">
-        <p class="panel__text" id="resume-text"></p>
-        <div class="row" style="margin-top: 4px;">
-          <button class="btn btn--primary btn--big" id="btn-resume-play" type="button">Riprendi partita</button>
-          <button class="btn btn--ghost" id="btn-resume-discard" type="button">Scarta</button>
-        </div>
-        <p class="fineprint">Il gioco salva da solo la partita in corso sul dispositivo. Le partite più vecchie di 24 ore vengono scartate.</p>
-      </div>
-    </div>
-  </div>
 
   <!-- =====================================================================
        Modale: Gestione Offline (aggiornamenti, pacchetti, audio, spazio)

@@ -28,6 +28,10 @@
   const RESUME_KEY = 'catena-doro-partita';
   const RESUME_VERSION = 1;
   const RESUME_MAX_AGE = 24 * 60 * 60 * 1000;
+  /* Sessione del telefono salvata per rientrare da solo dopo un ricaricamento. */
+  const PHONE_KEY = 'catena-doro-telefono';
+  const PHONE_MAX_AGE = 24 * 60 * 60 * 1000;
+  const PHONE_MAX_ATTEMPTS = 15;
 
   const PHASE_LABELS = {
     ruota: 'La Ruota',
@@ -74,7 +78,10 @@
     wakeLock: null,
     wakeLockWanted: false,
     tableSession: null,
-    resumePending: null,
+    hostPreferredRoom: null,
+    reconnectTimer: null,
+    reconnectAttempts: 0,
+    reconnectWanted: false,
     lastFocus: null
   };
 
@@ -191,6 +198,7 @@
     if (!ROLE_SCREENS[role]) {
       role = 'home';
     }
+    const prevRole = state.role;
     state.role = role;
     document.body.setAttribute('data-role', role);
     $$('.screen').forEach(function (screen) {
@@ -204,15 +212,21 @@
     if (state.connectOpen && role !== 'host') {
       closeConnectScreen({ noFocus: true });
     }
-    if (role !== 'controller' && state.client) {
-      /* Uscendo dal ruolo telecomando si lascia la stanza (la TV rimuove il giocatore). */
-      try {
-        state.client.leave();
-      } catch (error) {
-        /* ignora */
+    if (role !== 'controller') {
+      stopReconnect();
+      if (prevRole === 'controller') {
+        clearPhoneSession();
       }
-      state.client = null;
-      resetClientView();
+      if (state.client) {
+        /* Uscendo dal ruolo telecomando si lascia la stanza (la TV rimuove il giocatore). */
+        try {
+          state.client.leave();
+        } catch (error) {
+          /* ignora */
+        }
+        state.client = null;
+        resetClientView();
+      }
     }
     if (role === 'host') {
       renderHostPacks();
@@ -347,7 +361,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.10.0';
+    return Storage.CORE_VERSION || '1.11.0';
   }
 
   function renderVersions() {
@@ -1775,28 +1789,6 @@
       sfx('click');
       startTableGame();
     });
-    const resumePlay = $('#btn-resume-play');
-    if (resumePlay) {
-      resumePlay.addEventListener('click', function () {
-        sfx('select');
-        const data = state.resumePending || readResumeSnapshot();
-        state.resumePending = null;
-        closeModal('modal-resume');
-        if (data) {
-          resumeSavedGame(data);
-        }
-      });
-    }
-    const resumeDiscard = $('#btn-resume-discard');
-    if (resumeDiscard) {
-      resumeDiscard.addEventListener('click', function () {
-        sfx('click');
-        state.resumePending = null;
-        clearResumeSnapshot();
-        closeModal('modal-resume');
-        toast('Partita salvata scartata.', 'success');
-      });
-    }
     $('#ctrl-leave').addEventListener('click', function () {
       sfx('click');
       leaveClient();
@@ -2393,23 +2385,30 @@
       return;
     }
     if (!state.hostNet) {
-      const room = Net.makeRoomCode();
+      /* Dopo un ricaricamento si riusa lo stesso codice stanza, così i telefoni
+       * si ricollegano da soli. Se il codice non si apre, si sceglie un codice nuovo. */
+      const preferredRaw = String(state.hostPreferredRoom || '').toUpperCase();
+      state.hostPreferredRoom = null;
+      const preferred = /^[A-Z0-9]{4}$/.test(preferredRaw) ? preferredRaw : '';
+      const rooms = preferred ? [preferred, Net.makeRoomCode()] : [Net.makeRoomCode()];
       state.hostPlayers = [];
       state.hostCounters = { playerSeq: 0 };
-      try {
-        state.hostNet = Net.createHost({
-          room: room,
-          onJoin: handleHostJoin,
-          onAction: handleHostAction,
-          onLeave: handleHostLeave,
-          onStatus: function (status) {
-            state.hostNetStatus = status;
-            renderHostLobby();
-          }
-        });
-        state.hostNetStatus = state.hostNet.status ? state.hostNet.status() : null;
-      } catch (error) {
-        state.hostNet = null;
+      for (let i = 0; i < rooms.length && !state.hostNet; i++) {
+        try {
+          state.hostNet = Net.createHost({
+            room: rooms[i],
+            onJoin: handleHostJoin,
+            onAction: handleHostAction,
+            onLeave: handleHostLeave,
+            onStatus: function (status) {
+              state.hostNetStatus = status;
+              renderHostLobby();
+            }
+          });
+          state.hostNetStatus = state.hostNet.status ? state.hostNet.status() : null;
+        } catch (error) {
+          state.hostNet = null;
+        }
       }
     }
     renderHostLobby();
@@ -2571,6 +2570,7 @@
       mode: mode,
       savedAt: now,
       core: (Storage && Storage.CORE_VERSION) || '',
+      room: mode === 'host' && state.hostNet && state.hostNet.room ? state.hostNet.room : '',
       game: session.game.serialize(),
       summary: {
         phaseTitle: pub.phaseTitle || '',
@@ -2589,37 +2589,17 @@
     }
   }
 
-  function offerResume() {
-    const data = readResumeSnapshot();
-    if (!data || !Game || !GameUi) {
-      state.resumePending = null;
+  /* Ripresa automatica all'avvio: TV riprende la partita, telefono rientra
+   * nella stanza. Nessuna domanda all'utente: il gioco riparte da solo. */
+  function autoResume() {
+    if (!Game || !GameUi) {
       return;
     }
-    state.resumePending = data;
-    const text = document.getElementById('resume-text');
-    const sum = data.summary || {};
-    const players = (sum.players || [])
-      .map(function (p) {
-        return p.name + ' ' + p.score;
-      })
-      .join(' · ');
-    let html = 'C\'è una partita interrotta: <strong>' +
-      escapeHtml(data.mode === 'host' ? 'TV · Conduttore (con i telefoni)' : 'Tavolo unico') + '</strong>';
-    if (sum.phaseTitle) {
-      html += '<br>Fase: ' + escapeHtml(sum.phaseTitle) +
-        (Number.isFinite(sum.phaseIndex) && sum.totalPhases ? ' (' + (sum.phaseIndex + 1) + ' di ' + sum.totalPhases + ')' : '');
+    if (state.role === 'controller') {
+      autoRejoinPhone();
+      return;
     }
-    if (players) {
-      html += '<br>Punteggi: ' + escapeHtml(players);
-    }
-    html += '<br>Salvata il ' + escapeHtml(formatDate(data.savedAt)) + '.';
-    if (data.mode === 'host') {
-      html += '<br>Dopo la ripresa i telefoni si ricollegano con il nuovo codice stanza e lo stesso nome.';
-    }
-    if (text) {
-      text.innerHTML = html;
-    }
-    openModal('modal-resume');
+    resumeSavedGame(readResumeSnapshot());
   }
 
   function resumeSavedGame(data) {
@@ -2639,11 +2619,21 @@
         state.hostSession.destroy();
         state.hostSession = null;
       }
+      if (state.hostNet) {
+        try {
+          state.hostNet.close();
+        } catch (error) {
+          /* ignora */
+        }
+        state.hostNet = null;
+        state.hostNetStatus = null;
+      }
+      state.hostPreferredRoom = data.room || '';
       showRole('host');
       state.hostPlayers = [];
       state.hostCounters = { playerSeq: 0 };
       attachHostSession(game, true);
-      toast('Partita ripresa. I telefoni si ricollegano con il codice ' + ((state.hostNet && state.hostNet.room) || '····') + ' e lo stesso nome.', 'success');
+      toast('Partita ripresa in automatico. I telefoni si ricollegano da soli con il codice ' + ((state.hostNet && state.hostNet.room) || '····') + '.', 'success');
     } else {
       if (state.tableSession) {
         try {
@@ -2655,7 +2645,7 @@
       }
       showRole('table');
       attachTableSession(game, true);
-      toast('Partita ripresa dal punto in cui era stata interrotta.', 'success');
+      toast('Partita ripresa in automatico dal punto salvato.', 'success');
     }
   }
 
@@ -2740,8 +2730,8 @@
 
   function closeHostSession() {
     if (state.hostSession) {
-      /* Se la partita non è finita, il salvataggio resta per riprenderla. */
-      saveResumeSnapshot('host', true);
+      /* Uscita esplicita dalla partita: si scarta il salvataggio. */
+      clearResumeSnapshot();
       try {
         state.hostSession.destroy();
       } catch (error) {
@@ -2984,10 +2974,142 @@
     }
   }
 
-  async function joinFromForm(code, name) {
-    if (!Net) {
-      toast('Modulo di rete non disponibile.', 'error');
+  /* Sessione del telefono: stanza e nome salvati per rientrare da soli. */
+  function readPhoneSession() {
+    try {
+      if (!window.localStorage) {
+        return null;
+      }
+      const raw = window.localStorage.getItem(PHONE_KEY);
+      if (!raw) {
+        return null;
+      }
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || !/^[A-Z0-9]{4}$/.test(String(data.room || '')) || !data.name) {
+        clearPhoneSession();
+        return null;
+      }
+      if (!data.savedAt || Date.now() - data.savedAt > PHONE_MAX_AGE) {
+        clearPhoneSession();
+        return null;
+      }
+      return data;
+    } catch (error) {
+      clearPhoneSession();
+      return null;
+    }
+  }
+
+  function savePhoneSession(room, name, playerId) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(PHONE_KEY, JSON.stringify({
+          v: 1,
+          room: String(room || '').toUpperCase(),
+          name: String(name || ''),
+          playerId: playerId || '',
+          savedAt: Date.now()
+        }));
+      }
+    } catch (error) {
+      /* localStorage non disponibile */
+    }
+  }
+
+  function clearPhoneSession() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(PHONE_KEY);
+      }
+    } catch (error) {
+      /* ignora */
+    }
+  }
+
+  function stopReconnect() {
+    state.reconnectWanted = false;
+    state.reconnectAttempts = 0;
+    if (state.reconnectTimer) {
+      clearTimeout(state.reconnectTimer);
+      state.reconnectTimer = null;
+    }
+  }
+
+  function setReconnectScreen(saved, reason) {
+    const lobby = $('#controller-lobby');
+    const gameEl = $('#controller-game');
+    const leaveBtn = $('#ctrl-leave');
+    if (lobby) {
+      lobby.hidden = true;
+    }
+    if (gameEl) {
+      gameEl.hidden = false;
+    }
+    if (leaveBtn) {
+      leaveBtn.hidden = false;
+    }
+    const status = $('#ctrl-conn-status');
+    if (status) {
+      status.textContent = (reason || 'Connessione con la TV interrotta.') + ' Riconnessione automatica alla stanza ' + saved.room + ' · tentativo ' + Math.max(1, state.reconnectAttempts) + ' di ' + PHONE_MAX_ATTEMPTS + '.';
+    }
+    const stage = $('#ctrl-stage');
+    if (stage) {
+      stage.innerHTML = '<div class="ctrl-wait">Riconnessione in corso alla stanza ' + escapeHtml(saved.room) + '…<br>Il gioco riprende da solo quando la TV risponde.</div>';
+    }
+  }
+
+  function attemptPhoneReconnect(reason) {
+    const saved = readPhoneSession();
+    if (!state.reconnectWanted || state.role !== 'controller' || !saved) {
+      stopReconnect();
       return;
+    }
+    if (state.reconnectAttempts >= PHONE_MAX_ATTEMPTS) {
+      stopReconnect();
+      clearPhoneSession();
+      resetClientView();
+      toast('TV non raggiungibile. Inserisci di nuovo il codice stanza per rientrare.', 'error');
+      return;
+    }
+    state.reconnectAttempts++;
+    setReconnectScreen(saved, reason);
+    joinFromForm(saved.room, saved.name, { auto: true });
+  }
+
+  function scheduleReconnect(reason) {
+    if (!state.reconnectWanted || state.role !== 'controller') {
+      return;
+    }
+    if (state.reconnectTimer) {
+      clearTimeout(state.reconnectTimer);
+    }
+    state.reconnectTimer = setTimeout(function () {
+      state.reconnectTimer = null;
+      attemptPhoneReconnect(reason);
+    }, 1600);
+  }
+
+  function autoRejoinPhone() {
+    const saved = readPhoneSession();
+    if (!saved) {
+      return;
+    }
+    state.reconnectWanted = true;
+    state.reconnectAttempts = 0;
+    attemptPhoneReconnect('Riconnessione automatica alla TV…');
+  }
+
+  async function joinFromForm(code, name, opts) {
+    const options = opts || {};
+    const auto = Boolean(options.auto);
+    if (!Net) {
+      if (!auto) {
+        toast('Modulo di rete non disponibile.', 'error');
+      }
+      return;
+    }
+    if (!auto) {
+      stopReconnect();
     }
     if (state.client) {
       try {
@@ -3004,7 +3126,7 @@
         status.textContent = 'Collegato alla TV · stanza ' + roomCode + ' · ' + (transport === 'online' ? 'rete online' : 'stessa rete locale');
       }
     };
-    if (button) {
+    if (button && !auto) {
       button.disabled = true;
       button.textContent = 'Collegamento in corso…';
     }
@@ -3025,14 +3147,36 @@
           }
         },
         onClose: function (reason) {
-          toast(reason || 'Collegamento con la TV interrotto.', 'error');
+          if (state.client !== client) {
+            return;
+          }
           state.client = null;
-          resetClientView();
+          state.clientState = null;
+          state.clientPrivate = null;
+          state.clientKey = null;
+          state.clientPromptKey = '';
+          const saved = readPhoneSession();
+          if (saved && saved.room === code && state.role === 'controller') {
+            releaseWakeLock();
+            clearClientAlert();
+            showWakeNote('');
+            if (!state.reconnectWanted) {
+              state.reconnectAttempts = 0;
+              state.reconnectWanted = true;
+            }
+            setReconnectScreen(saved, reason || 'Connessione con la TV interrotta.');
+            scheduleReconnect(reason || 'Connessione con la TV interrotta.');
+          } else {
+            resetClientView();
+            toast(reason || 'Collegamento con la TV interrotto.', 'error');
+          }
         }
       });
       state.client = client;
       state.clientKey = null;
       state.clientPromptKey = '';
+      stopReconnect();
+      savePhoneSession(code, name, client.playerId);
       startWakeLock();
       const lobby = $('#controller-lobby');
       const gameEl = $('#controller-game');
@@ -3069,9 +3213,18 @@
       } catch (error) {
         /* ignora */
       }
-      toast('Collegato alla stanza ' + code + '! Attendi che la TV inizi la partita.', 'success');
+      toast(auto ? 'Rientrato nella stanza ' + code + '!' : 'Collegato alla stanza ' + code + '! Attendi che la TV inizi la partita.', 'success');
     } catch (error) {
-      toast(error && error.message ? error.message : 'Collegamento non riuscito.', 'error');
+      const message = error && error.message ? error.message : 'Collegamento non riuscito.';
+      if (auto && state.reconnectWanted && state.role === 'controller') {
+        const note = $('#ctrl-conn-status');
+        if (note) {
+          note.textContent = 'TV non raggiungibile: riprovo tra poco…';
+        }
+        scheduleReconnect('TV non raggiungibile.');
+      } else {
+        toast(message, 'error');
+      }
     } finally {
       if (button) {
         button.disabled = false;
@@ -3081,6 +3234,8 @@
   }
 
   function leaveClient() {
+    stopReconnect();
+    clearPhoneSession();
     if (state.client) {
       try {
         state.client.leave();
@@ -3194,8 +3349,8 @@
 
   function closeTable() {
     if (state.tableSession) {
-      /* Se la partita non è finita, il salvataggio resta per riprenderla. */
-      saveResumeSnapshot('table', true);
+      /* Uscita esplicita dalla partita: si scarta il salvataggio. */
+      clearResumeSnapshot();
       try {
         state.tableSession.destroy();
       } catch (error) {
@@ -3310,7 +3465,7 @@
 
     state.booted = true;
     showRole(roleFromUrl());
-    offerResume();
+    autoResume();
 
     /* Guida PDF: generazione all'avvio (poi si aggiorna da sola sugli eventi) */
     if (Guide) {

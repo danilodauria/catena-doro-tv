@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.10.0 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.11.0 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,7 +18,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.10.0).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.0).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
 > fase e quello musicale `musica.json` con 10 sfide),
@@ -52,7 +52,7 @@ catena-doro-tv/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.10.0)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.11.0)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -138,9 +138,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.10.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.10.0». |
+| Versione | Il footer mostra «Motore v1.11.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.0». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.10.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.11.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -185,11 +185,12 @@ Due modi per giocare sulla TV:
   automatici) e **−10″**/**+10″** per regolare il timer attivo. Nella sala
   d'attesa e nel Tavolo unico il menu **Durata dei timer** sceglie Corto,
   Normale, Lungo o Doppio prima di iniziare. La partita in corso si salva
-  da sola sul dispositivo: dopo un ricaricamento della pagina compare
-  **Riprendi la partita?** con fase, punteggi e data. **Riprendi partita**
-  riparte dal punto salvato (in TV · Conduttore i telefoni rientrano con il
-  nuovo codice stanza e lo stesso nome); **Scarta** elimina il salvataggio e
-  dopo 24 ore il salvataggio scade.
+  da sola sul dispositivo e riparte **in automatico** dopo un ricaricamento
+  della TV o del telefono: nessuna domanda. La TV riusa lo stesso codice
+  stanza; il telefono rientra da solo con lo stesso nome e riprende il
+  proprio giocatore, riprovando per circa due minuti se la TV non risponde.
+  Uscire dalla partita scarta il salvataggio; dopo 24 ore il salvataggio
+  scade.
 - **Solo TV (Tavolo unico):** nessun telefono e nessuna rete. Dalla Home scegli
   **Tavolo unico**, oppure dalla sala d'attesa premi **Gioca su questa TV
   (Tavolo unico)**. I comandi delle due squadre compaiono sotto la fase e si
@@ -322,7 +323,7 @@ Se non si collegano:
 | Telefono: «Il codice stanza deve avere 4 caratteri...» | Codice incompleto o con simboli. | Scrivi 4 lettere o numeri, per esempio `ABCD`. |
 | Telefono: «La stanza è piena (massimo 8 giocatori)» | Ci sono già 8 giocatori collegati. | Attendi oppure riapri la Regia TV per un nuovo codice. |
 | Telefono: «Ingresso rifiutato dalla TV» | La TV ha cambiato ruolo o chiuso la stanza. | Tieni la TV sulla sala d'attesa e riprova con il codice mostrato. |
-| Telefono: «Connessione con la TV interrotta» | TV chiusa, schermo spento, Wi-Fi caduta o rete che blocca il traffico diretto. | Tieni lo schermo della TV acceso e avvicina i dispositivi alla Wi-Fi; rientra con il codice. |
+| Telefono: «Connessione con la TV interrotta» | TV chiusa, schermo spento, Wi-Fi caduta o rete che blocca il traffico diretto. | Il telefono riprova da solo per circa due minuti. Tieni lo schermo della TV acceso e avvicina i dispositivi alla Wi-Fi; se non basta, rientra con il codice. |
 | Telefono: «La TV ha chiuso la stanza» | La TV è uscita dalla sala d'attesa. | Riapri la sala d'attesa sulla TV e usa il nuovo codice. |
 | Si collega, ma il canale non regge | Wi-Fi aziendale o ospite, reti diverse o 4G con firewall. | Usa la stessa Wi-Fi di casa oppure gioca in Tavolo unico. |
 
@@ -423,12 +424,12 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.10.0` (include la fase musicale con la pagina
+Versione attuale del Core: `1.11.0` (include la fase musicale con la pagina
 Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
 collegamento online verificato e la Modalità TV con telecomando, schermo intero
 e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.10.0` → `1.10.1`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.11.0` → `1.11.1`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 
