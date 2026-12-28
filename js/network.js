@@ -135,7 +135,7 @@
         const token = Math.random().toString(36).slice(2, 12);
         const url =
           PEER_BROKER + '?key=peerjs&id=' + encodeURIComponent(self.id) +
-          '&token=' + encodeURIComponent(token) + '&version=1.11.1';
+          '&token=' + encodeURIComponent(token) + '&version=1.11.2';
         const ws = new global.WebSocket(url);
         self.ws = ws;
         const timer = setTimeout(function () {
@@ -393,6 +393,13 @@
       }
       const data = message.data || {};
       const from = message.from;
+      if (message.t === 'ping') {
+        /* Battito del telefono: se la TV non risponde, il telefono si ricollega. */
+        if (from) {
+          reply({ room: room, from: 'host', to: from, t: 'pong', data: {} });
+        }
+        return;
+      }
       if (message.t === 'join') {
         const clientId = String(from || '');
         if (!clientId) {
@@ -678,6 +685,16 @@
         closed: false
       };
       let timeout = null;
+      let keepalive = null;
+      let lastHostSeen = 0;
+      let keepaliveNotified = false;
+
+      function stopKeepalive() {
+        if (keepalive) {
+          clearInterval(keepalive);
+          keepalive = null;
+        }
+      }
 
       function cleanup() {
         if (timeout) {
@@ -712,6 +729,7 @@
         if (message.to && message.to !== clientId && message.to !== 'all') {
           return;
         }
+        lastHostSeen = Date.now();
         if (message.t === 'welcome') {
           if (state.settled) {
             return;
@@ -724,6 +742,25 @@
           state.welcome = data;
           cleanup();
           state.settled = true;
+          /* Battito ogni 2,5 s: se la TV non risponde per 9 s, il telefono
+           * chiude il collegamento e l'app avvia la riconnessione automatica. */
+          stopKeepalive();
+          lastHostSeen = Date.now();
+          keepalive = setInterval(function () {
+            if (state.closed) {
+              stopKeepalive();
+              return;
+            }
+            sendEnvelope({ room: room, from: clientId, to: 'host', t: 'ping', data: {} }, false);
+            if (Date.now() - lastHostSeen > 9000) {
+              stopKeepalive();
+              shutdown(false);
+              if (!keepaliveNotified && typeof options.onClose === 'function') {
+                keepaliveNotified = true;
+                options.onClose('Connessione con la TV interrotta.');
+              }
+            }
+          }, 2500);
           reportStatus({ connected: true });
           resolve(api);
           return;
@@ -932,6 +969,7 @@
         }
         state.closed = true;
         cleanup();
+        stopKeepalive();
         const leaveMsg = { room: room, from: clientId, to: 'host', t: 'leave', data: {} };
         if (postLeave && channelOpen()) {
           try {
