@@ -1,0 +1,29 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  applica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Scarica e applica
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798472814.a2773d37a54e3d0c/wMA381mDTAYt/tv.tar.gz"
+          echo "2a9a29e9466ab7f3e8dfdbd45e5b023c1ab4ecd91475cf4917db44722820ba43  /tmp/pack.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/pack
+          tar -xzf /tmp/pack.tar.gz -C /tmp/pack
+          cp -a /tmp/pack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Motore v1.11.6: scheda Fire TV con un solo smartphone" || true
+          git push
