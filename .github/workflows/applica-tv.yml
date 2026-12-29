@@ -22,7 +22,7 @@ jobs:
       - name: Scarica e verifica il pacchetto
         run: |
           set -euo pipefail
-          curl -fsSL --max-time 120 "https://tmpfiles.org/dl/wQAXETpciBZb/catena-site.tar.gz" -o "$RUNNER_TEMP/site.tar.gz"
+          curl -fsSL --max-time 120 "https://tmpfiles.org/dl/1798559412.e7cd745ea0a1438c/wQAXETpciBZb/catena-site.tar.gz" -o "$RUNNER_TEMP/site.tar.gz"
           echo "3f2059cdb6f1f72c2f98e92cc1164176340513eff3157f851d6b2b140c5de51e  $RUNNER_TEMP/site.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/site.tar.gz" -C .
           rm -f .github/workflows/applica-tv.yml
