@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.12.0",
+    "version": "1.13.0",
     "releasedAt": "2026-12-29",
     "serviceWorker": "./sw.js",
-    "notes": "Prepara il gioco con un solo tocco: scarica tutti i quiz mancanti. Tre nuovi pacchetti (Bambini e Famiglia, Sport, Enogastronomia). Torneo su piu serate con punti cumulativi salvati sul dispositivo. Guida essenziale in-app, riquadro «Novita di questa versione», pagina di compatibilita TV senza JavaScript e anteprima del link quando si condivide il gioco. PDF rigenerati."
+    "notes": "Riconoscimento automatico del Giocatore singolo: con un solo smartphone collegato la partita si adatta (testi, turni, Intesa a Catena con indizi, offerte e premiazione). Scelta dei pacchetti in gioco e delle sfide per fase (1-3), cosi i nuovi pacchetti si possono provare subito. Tavolo unico con opzione Giocatore singolo o due squadre. Icona della ruota ricentrata e non tagliata."
   },
   "guides": {
     "completa": {

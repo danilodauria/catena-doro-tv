@@ -3001,3 +3001,45 @@ input[type="range"] {
     display: none;
   }
 }
+
+/* ============================================================================
+ *  Versione 1.13.0 — Giocatore singolo e scelta pacchetti
+ * ========================================================================== */
+.pack-choice-block {
+  margin: 12px 0;
+}
+.pack-choice {
+  display: grid;
+  gap: 6px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid rgba(247, 215, 106, 0.22);
+  border-radius: 12px;
+  background: rgba(7, 11, 24, 0.4);
+}
+.pack-choice__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  color: var(--text, #f4f1e8);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+.pack-choice__item:hover {
+  background: rgba(247, 215, 106, 0.1);
+}
+.pack-choice__item input {
+  width: 18px;
+  height: 18px;
+  accent-color: #f7d76a;
+  flex: 0 0 auto;
+}
+.secret-word--clue {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+}

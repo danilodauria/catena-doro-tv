@@ -64,6 +64,7 @@
       '<div class="game-head__left">' +
       '<span class="badge">Fase ' + ((state.phaseIndex || 0) + 1) + ' di ' + (state.totalPhases || 0) + '</span>' +
       '<h2 class="game-head__title">' + esc(state.phaseTitle || '') + '</h2>' +
+      (state.solo ? '<span class="badge badge--green">Giocatore singolo</span>' : '') +
       '</div>' +
       '<div class="game-players">' +
       players
@@ -133,7 +134,7 @@
       banner +
       '<div class="tv-row">' +
       '<span class="tv-info">Consonante: +' + round.punti_consonante + ' punti · Vocale: −' + round.costo_vocale + ' punti</span>' +
-      '<span class="tv-turn">Tocca a <strong>' + esc(turnName) + '</strong></span>' +
+      '<span class="tv-turn">' + (state.solo ? 'Gioca <strong>' + esc(turnName) + '</strong>' : 'Tocca a <strong>' + esc(turnName) + '</strong>') + '</span>' +
       '</div>' +
       (round.suggerimento ? '<p class="tv-hint">Indizio del conduttore: ' + esc(round.suggerimento) + '</p>' : '') +
       '<div class="used-letters">' +
@@ -158,7 +159,7 @@
     const results = round.results
       .map(function (r) {
         return (
-          '<li>' + esc(playerName(state.players, r.playerId)) + ': «' + esc(r.parola) + '» ' +
+          '<li>' + (state.solo ? '' : esc(playerName(state.players, r.playerId)) + ': ') + '«' + esc(r.parola) + '» ' +
           (r.esito === 'indovinato'
             ? '<strong class="ok-text">indovinato (+' + r.delta + ')</strong>'
             : '<span>' + (r.esito === 'tempo' ? 'tempo scaduto' : 'passa') + '</span>') +
@@ -184,10 +185,12 @@
       '<p class="eyebrow">Passo ' + (round.stepIndex + 1) + ' di ' + round.passi.length + ' · Categoria: ' + esc(passo ? passo.categoria : '') + '</p>' +
       (passo && passo.indizio ? '<p class="tv-hint">' + esc(passo.indizio) + '</p>' : '') +
       '<div class="tv-row">' +
-      '<span class="tv-turn">Suggerisce <strong>' + esc(turnName) + '</strong></span>' +
+      (state.solo
+        ? '<span class="tv-turn">Indovina la parola<strong> ' + esc(turnName) + '</strong></span>'
+        : '<span class="tv-turn">Suggerisce <strong>' + esc(turnName) + '</strong></span>') +
       '<span class="tv-timer' + (round.remaining <= 10 ? ' is-urgent' : '') + '">' + round.remaining + '″</span>' +
       '</div>' +
-      (passo && passo.vietate && passo.vietate.length
+      (passo && passo.vietate && passo.vietate.length && !state.solo
         ? '<div class="used-letters"><span class="used-letters__label">Parole vietate:</span> ' +
           passo.vietate
             .map(function (v) {
@@ -228,7 +231,7 @@
       const votes = state.players
         .map(function (p) {
           const v = round.votes[p.id];
-          return '<li>' + esc(p.name) + ': ' + (v ? (v === 'accetta' ? '<strong class="ok-text">ACCETTA</strong>' : '<strong class="ko-text">RIFIUTA</strong>') : '<span class="tv-info">sta votando…</span>') + '</li>';
+          return '<li>' + esc(p.name) + ': ' + (v ? (v === 'accetta' ? '<strong class="ok-text">ACCETTA</strong>' : '<strong class="ko-text">RIFIUTA</strong>') : '<span class="tv-info">' + (state.solo ? 'sta scegliendo…' : 'sta votando…') + '</span>') + '</li>';
         })
         .join('');
       middle =
@@ -248,7 +251,7 @@
       middle =
         '<div class="tv-banner ' + (result.accepted ? 'tv-banner--ok' : 'tv-banner--warn') + '">' +
         'Offerta «' + esc(result.titolo) + '» ' + (result.accepted ? 'ACCETTATA' : 'RIFIUTATA') +
-        ' (' + result.accetta + ' sì, ' + result.rifiuta + ' no)</div>' +
+        (state.solo ? '' : ' (' + result.accetta + ' sì, ' + result.rifiuta + ' no)') + '</div>' +
         '<ul class="tv-list">' + (details || '<li>Nessun effetto sui punteggi.</li>') + '</ul>';
     }
 
@@ -285,9 +288,11 @@
         tvHeader(state) +
         '<div class="tv-panel">' +
         '<p class="eyebrow">' + esc(round.titolo) + ' · Parola Finale</p>' +
-        '<div class="tv-row"><span class="tv-timer is-urgent">' + round.finalRemaining + '″</span><span class="tv-info">Risposte inviate: ' + submitted + ' / ' + state.players.length + '</span></div>' +
+        '<div class="tv-row"><span class="tv-timer is-urgent">' + round.finalRemaining + '″</span><span class="tv-info">' + (state.solo ? 'Risposta inviata: ' + submitted + ' / 1' : 'Risposte inviate: ' + submitted + ' / ' + state.players.length) + '</span></div>' +
         '<ul class="tv-list tv-list--big">' + indizi + '</ul>' +
-        '<p class="tv-hint">Scrivete la Parola Finale sul telefono, in segreto! Chi indovina vince il proprio montepremi.</p>' +
+        '<p class="tv-hint">' + (state.solo
+          ? 'Scrivi la Parola Finale sul telefono. Se indovini vinci il tuo montepremi.'
+          : 'Scrivete la Parola Finale sul telefono, in segreto! Chi indovina vince il proprio montepremi.') + '</p>' +
         '</div>'
       );
     }
@@ -353,7 +358,9 @@
       '<div class="versus__side versus__side--blu">BLU<br><strong>' + esc(coppia ? coppia.blu : '') + '</strong></div>' +
       '<div class="versus__side versus__side--rosso">ROSSO<br><strong>' + esc(coppia ? coppia.rosso : '') + '</strong></div>' +
       '</div>' +
-      '<p class="tv-info">Risposte ricevute: ' + answered + ' / ' + state.players.length + ' · Chi sbaglia dimezza il proprio montepremi, chi indovina guadagna 10 punti.</p>' +
+      '<p class="tv-info">' + (state.solo
+        ? 'Scegli BLU o ROSSO: se sbagli dimezzi il montepremi, se indovini guadagni 10 punti.'
+        : 'Risposte ricevute: ' + answered + ' / ' + state.players.length + ' · Chi sbaglia dimezza il proprio montepremi, chi indovina guadagna 10 punti.') + '</p>' +
       '<div class="tv-row">' + pots + '</div>' +
       '</div>'
     );
@@ -396,7 +403,7 @@
       const details = rv.details
         .map(function (d) {
           return (
-            '<li>' + esc(playerName(state.players, d.playerId)) + ': ' +
+            '<li>' + (state.solo ? '' : esc(playerName(state.players, d.playerId)) + ': ') +
             (d.giusto ? '<strong class="ok-text">giusto ' + (d.delta ? '(+' + d.delta + ')' : '') + '</strong>' : '<span class="ko-text">no</span>') +
             '</li>'
           );
@@ -412,7 +419,7 @@
         (isRiconosciReveal && rv.spiegazione ? '<p class="tv-info">' + esc(rv.spiegazione) + '</p>' : '') +
         (rv.tipo === 'scelta' || isRiconosciReveal
           ? '<p class="tv-info">Risposta giusta: <strong class="' + COLOR_NAMES[rv.corretta] + '-text">' + COLOR_LETTERS[rv.corretta] + ' · ' + esc(rv.opzioni[rv.corretta]) + '</strong>' +
-            (rv.firstCorrect ? ' — primo: ' + esc(playerName(state.players, rv.firstCorrect)) : '') + '</p>'
+            (rv.firstCorrect && !state.solo ? ' — primo: ' + esc(playerName(state.players, rv.firstCorrect)) : '') + '</p>'
           : '<p class="tv-info">Anno giusto: ' + (Number(rv.anno) < Number(rv.referenceYear) ? 'PRIMA' : 'DOPO') + ' del ' + esc(rv.referenceYear) + '</p>') +
         '<ul class="tv-list">' + details + '</ul>' +
         '</div>';
@@ -474,17 +481,20 @@
   function tvEnding(state, winners) {
     const ranking = (state.event && state.event.ranking) || (state.players || []).slice().sort(function (a, b) { return b.score - a.score; });
     const medals = ['🥇', '🥈', '🥉'];
+    const solo = Boolean(state.solo);
     return (
       '<div class="tv-panel tv-panel--ending">' +
-      '<p class="eyebrow">Premiazione</p>' +
-      '<h2 class="tv-ending-title">' + (winners.length > 1 ? 'Pareggio al vertice!' : 'Vince ' + esc(winners[0] ? winners[0].name : '—') + '!') + '</h2>' +
+      '<p class="eyebrow">' + (solo ? 'Risultato finale' : 'Premiazione') + '</p>' +
+      '<h2 class="tv-ending-title">' + (solo
+        ? 'Partita conclusa, ' + esc(winners[0] ? winners[0].name : '—') + '!'
+        : (winners.length > 1 ? 'Pareggio al vertice!' : 'Vince ' + esc(winners[0] ? winners[0].name : '—') + '!')) + '</h2>' +
       '<ol class="ranking">' +
       ranking
         .map(function (p, index) {
           return (
             '<li class="ranking__row' + (index === 0 ? ' is-first' : '') + '">' +
-            '<span class="ranking__pos">' + (medals[index] || index + 1) + '</span>' +
-            '<span class="ranking__name">' + esc(p.name) + '</span>' +
+            '<span class="ranking__pos">' + (solo ? '★' : (medals[index] || index + 1)) + '</span>' +
+            '<span class="ranking__name">' + (solo ? 'Punteggio finale' : esc(p.name)) + '</span>' +
             '<span class="ranking__score">' + p.score + ' punti</span>' +
             '</li>'
           );
@@ -541,6 +551,7 @@
       '<div class="ctrl__head">' +
       '<div class="ctrl__me"><strong>' + esc(me.name) + '</strong><span>' + me.score + ' punti</span></div>' +
       '<span class="badge' + (isTurn ? '' : ' badge--muted') + '">' + esc(state.phaseTitle || '') + '</span>' +
+      (state.solo ? '<span class="badge badge--green">Solo</span>' : '') +
       '</div>' +
       '<div class="ctrl__body">' + inner + (hint ? '<p class="ctrl__hint">' + hint + '</p>' : '') + '</div>' +
       '</div>'
@@ -562,6 +573,9 @@
       const sorted = (state.players || []).slice().sort(function (a, b) { return b.score - a.score; });
       const pos = sorted.findIndex(function (p) { return p.id === playerId; }) + 1;
       const me = state.players.find(function (p) { return p.id === playerId; }) || { score: 0 };
+      if (state.solo) {
+        return ctrlFrame(state, playerId, '<div class="ctrl-result"><div class="ctrl-result__pos">Partita conclusa</div><div class="ctrl-result__pts">' + me.score + ' punti</div></div>', 'Guarda la TV per il risultato finale!');
+      }
       return ctrlFrame(state, playerId, '<div class="ctrl-result"><div class="ctrl-result__pos">' + pos + '° posto</div><div class="ctrl-result__pts">' + me.score + ' punti</div></div>', 'La partita è finita: guarda la TV per la premiazione!');
     }
     const round = state.round;
@@ -605,6 +619,21 @@
       if (!priv || !priv.isSuggeritore || !priv.passo) {
         return ctrlFrame(state, playerId, waiting('Suggerisce ' + name + '. Ascolta e indovina!'), 'Tempo: ' + round.remaining + '″');
       }
+      if (state.solo || (priv && priv.solo)) {
+        const indizio = priv && priv.passo && priv.passo.indizio ? priv.passo.indizio : (passo && passo.indizio) || '';
+        return ctrlFrame(
+          state,
+          playerId,
+          '<p class="ctrl__label">Indovina la parola</p>' +
+            '<div class="secret-word secret-word--clue">' + esc(indizio || 'Leggi l\'indizio sulla TV e indovina!') + '</div>' +
+            (passo && passo.categoria ? '<p class="ctrl__label">Categoria: ' + esc(passo.categoria) + '</p>' : '') +
+            '<div class="ctrl__row ctrl__row--big">' +
+            '<button class="btn btn--primary" type="button" data-act="catena-esito" data-esito="indovinato">Indovinato! +10</button>' +
+            '<button class="btn btn--ghost" type="button" data-act="catena-esito" data-esito="passa">Passa</button>' +
+            '</div>',
+          'Tempo rimasto: ' + round.remaining + '″ · parola ' + (round.stepIndex + 1) + ' di ' + round.passi.length
+        );
+      }
       const vietate = (passo && Array.isArray(passo.vietate) ? passo.vietate : [])
         .map(function (v) {
           return '<span class="tag tag--forbidden">' + esc(v) + '</span>';
@@ -643,7 +672,7 @@
             '<button class="btn btn--primary" type="button" data-act="offerta" data-voto="accetta">Accetta</button>' +
             '<button class="btn btn--ghost" type="button" data-act="offerta" data-voto="rifiuta">Rifiuta</button>' +
             '</div>',
-          'Vota anche tu: la maggioranza decide.'
+          state.solo ? 'Scegli se accettare o rifiutare: la tua scelta decide.' : 'Vota anche tu: la maggioranza decide.'
         );
       }
       if (!isTurn) {
@@ -688,7 +717,7 @@
       }
       const answered = round.answers && round.answers[playerId];
       if (answered) {
-        return ctrlFrame(state, playerId, waiting('Hai scelto ' + (answered === 'blu' ? 'BLU' : 'ROSSO') + '. Attendi gli altri…'));
+        return ctrlFrame(state, playerId, waiting('Hai scelto ' + (answered === 'blu' ? 'BLU' : 'ROSSO') + (state.solo ? '.' : '. Attendi gli altri…')));
       }
       return ctrlFrame(
         state,
@@ -747,7 +776,7 @@
             ? riconosciDomanda(domanda)
             : domanda.modalita === 'artista' ? 'Chi canta questo brano?' : domanda.modalita === 'anno' ? 'In che anno è uscito?' : 'Qual è il titolo?') +
           '</p><div class="color-grid">' + buttons + '</div>',
-        'Tempo: ' + round.remaining + '″ · rispondi in fretta per il bonus!'
+        'Tempo: ' + round.remaining + '″ · ' + (state.solo ? 'rispondi in fretta per il bonus tempo!' : 'rispondi in fretta per il bonus!')
       );
     }
     return ctrlFrame(state, playerId, waiting('Attendi…'));

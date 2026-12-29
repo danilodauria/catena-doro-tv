@@ -69,6 +69,7 @@
     hostNet: null,
     hostNetStatus: null,
     hostPlayers: [],
+    packChoices: { host: {}, table: {} },
     hostCounters: { playerSeq: 0 },
     connectOpen: false,
     connectWasFullscreen: false,
@@ -357,6 +358,8 @@
     }
     renderVersions();
     renderHostPacks();
+    renderPackChoice('host');
+    renderPackChoice('table');
     updatePackReminder();
     buildHostAudioOptions();
     renderPrepareButtons();
@@ -366,7 +369,7 @@
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.12.0';
+    return Storage.CORE_VERSION || '1.13.0';
   }
 
   function renderVersions() {
@@ -2125,6 +2128,44 @@
       stopHostAudio('Riproduzione fermata.');
     });
 
+    ['host', 'table'].forEach(function (where) {
+      const box = $('#' + where + '-pack-choice');
+      if (box) {
+        box.addEventListener('change', function (event) {
+          const input = event.target && event.target.closest ? event.target.closest('[data-pack-choice]') : null;
+          if (!input) {
+            return;
+          }
+          state.packChoices[where][input.getAttribute('data-pack-choice')] = input.checked;
+          if (where === 'host') {
+            renderHostLobby();
+          } else {
+            prepareTableLobby();
+          }
+          sfx('select');
+        });
+      }
+    });
+    const tableModeSelect = $('#table-mode');
+    if (tableModeSelect) {
+      tableModeSelect.addEventListener('change', function () {
+        sfx('select');
+        prepareTableLobby();
+      });
+    }
+    ['#host-sets-per-phase', '#table-sets-per-phase'].forEach(function (selector) {
+      const select = $(selector);
+      if (select) {
+        select.addEventListener('change', function () {
+          if (selector === '#host-sets-per-phase') {
+            renderHostLobby();
+          } else {
+            prepareTableLobby();
+          }
+        });
+      }
+    });
+
     $('#pill-neura').addEventListener('click', toggleNeura);
 
     /* Nuovi pulsanti di gioco (STEP 3) */
@@ -2326,6 +2367,76 @@
       });
   }
 
+  /* Pacchetti scelti nella sala d'attesa (host o Tavolo unico). */
+  function selectedPacksForGame(where) {
+    const choices = (state.packChoices && state.packChoices[where]) || {};
+    return (state.records || [])
+      .filter(function (record) {
+        const pack = record && record.data;
+        return pack && pack.fasi && Object.keys(pack.fasi).length > 0 && choices[record.id] !== false;
+      })
+      .map(function (record) {
+        return record.data;
+      });
+  }
+
+  function readSetsPerPhase(selector) {
+    const select = $(selector);
+    const value = select ? Number(select.value) : 1;
+    return Number.isFinite(value) ? Math.max(1, Math.min(3, Math.round(value))) : 1;
+  }
+
+  function renderPackChoice(where) {
+    const host = $('#' + where + '-pack-choice');
+    if (!host) {
+      return;
+    }
+    const records = (state.records || []).filter(function (record) {
+      return record && record.data && record.data.fasi && Object.keys(record.data.fasi).length > 0;
+    });
+    if (!records.length) {
+      host.innerHTML = '<p class="fineprint">Installa almeno un pacchetto per scegliere cosa giocare.</p>';
+      return;
+    }
+    const choices = (state.packChoices && state.packChoices[where]) || {};
+    host.innerHTML = records
+      .map(function (record) {
+        const checked = choices[record.id] !== false;
+        return (
+          '<label class="pack-choice__item">' +
+          '<input type="checkbox" data-pack-choice="' + escapeHtml(record.id) + '"' + (checked ? ' checked' : '') + '>' +
+          '<span>' + escapeHtml(record.name || record.id) + '</span>' +
+          '</label>'
+        );
+      })
+      .join('');
+  }
+
+  function tableSelectedMode() {
+    const select = $('#table-mode');
+    return select && select.value === '1' ? 1 : 2;
+  }
+
+  function syncTableMode() {
+    const solo = tableSelectedMode() === 1;
+    const field = $('#table-p2-field');
+    const input = $('#table-p2');
+    if (field) {
+      field.hidden = solo;
+    }
+    if (input) {
+      input.disabled = solo;
+    }
+    const p1 = $('#table-p1');
+    if (p1 && document.activeElement !== p1) {
+      if (solo && p1.value === 'Squadra 1') {
+        p1.value = 'Giocatore 1';
+      } else if (!solo && p1.value === 'Giocatore 1') {
+        p1.value = 'Squadra 1';
+      }
+    }
+  }
+
   function lobbyPublicState() {
     return {
       phase: 'lobby',
@@ -2336,6 +2447,8 @@
       players: state.hostPlayers.map(function (p) {
         return { id: p.playerId, name: p.name, score: 0 };
       }),
+      solo: state.hostPlayers.length === 1,
+      playerCount: state.hostPlayers.length,
       turnPlayerId: null,
       round: null,
       event: null,
@@ -2683,21 +2796,42 @@
         : '<li class="empty">Nessun giocatore ancora. I telefoni entrano con il codice qui a fianco.</li>';
     }
     renderHostConnect();
+    renderPackChoice('host');
+    const modeBadge = $('#host-mode-badge');
+    if (modeBadge) {
+      modeBadge.classList.remove('badge--green', 'badge--muted', 'badge--blue');
+      if (state.hostPlayers.length === 1) {
+        modeBadge.textContent = 'Riconosciuto: 1 smartphone · Giocatore singolo';
+        modeBadge.classList.add('badge--green');
+      } else if (state.hostPlayers.length > 1) {
+        modeBadge.textContent = 'Riconosciuto: ' + state.hostPlayers.length + ' smartphone · Multiplayer';
+        modeBadge.classList.add('badge--blue');
+      } else {
+        modeBadge.textContent = 'In attesa di smartphone';
+        modeBadge.classList.add('badge--muted');
+      }
+    }
     const startBtn = $('#btn-start-game');
     const hint = $('#host-start-hint');
-    const packs = packsForGame();
+    const allPacks = packsForGame();
+    const packs = selectedPacksForGame('host');
     updatePackReminder();
     if (startBtn) {
       startBtn.disabled = Boolean(state.hostSession) || !state.hostPlayers.length || !packs.length;
       startBtn.textContent = state.hostSession ? 'Partita in corso' : 'Inizia la partita';
     }
     if (hint) {
-      if (!packs.length) {
+      if (!allPacks.length) {
         hint.textContent = 'Nessun pacchetto quiz installato: apri Gestione Offline e scarica almeno il Pacchetto Base.';
+      } else if (!packs.length) {
+        hint.textContent = 'Seleziona almeno un pacchetto in «Pacchetti in gioco».';
       } else if (!state.hostPlayers.length) {
         hint.textContent = 'Serve almeno un giocatore collegato. In alternativa scegli la modalità Tavolo unico dalla Home.';
       } else {
-        hint.textContent = packs.length + ' pacchetti pronti · ' + state.hostPlayers.length + ' giocator' + (state.hostPlayers.length === 1 ? 'e' : 'i') + ' · 5 fasi in gioco.';
+        const solo = state.hostPlayers.length === 1;
+        hint.textContent = packs.length + ' pacchetti selezionati · ' + state.hostPlayers.length + ' giocator' + (solo ? 'e' : 'i') +
+          ' · modalità ' + (solo ? 'Giocatore singolo' : 'Multiplayer') + ' automatica · ' +
+          readSetsPerPhase('#host-sets-per-phase') + (readSetsPerPhase('#host-sets-per-phase') === 1 ? ' sfida' : ' sfide') + ' per fase.';
       }
     }
     if (!state.hostSession && state.role === 'host') {
@@ -2820,7 +2954,11 @@
       state.hostCounters.playerSeq++;
       entry.playerId = 'p' + state.hostCounters.playerSeq;
     }
+    const wasSolo = state.hostPlayers.length === 1;
     state.hostPlayers.push(entry);
+    if (state.hostSession && wasSolo) {
+      toast('Secondo smartphone collegato: modalità Multiplayer.', 'success');
+    }
     renderHostLobby();
     setTimeout(function () {
       broadcastHostLobby();
@@ -3019,10 +3157,14 @@
       toast('Motore di gioco non disponibile.', 'error');
       return;
     }
-    const packs = packsForGame();
+    const packs = selectedPacksForGame('host');
     if (!packs.length) {
-      toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
-      openModal('modal-offline');
+      if (!packsForGame().length) {
+        toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
+        openModal('modal-offline');
+      } else {
+        toast('Seleziona almeno un pacchetto in «Pacchetti in gioco».', 'error');
+      }
       return;
     }
     if (!state.hostPlayers.length) {
@@ -3040,7 +3182,7 @@
           return { id: p.playerId, name: p.name };
         }),
         packs: packs,
-        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#host-timer-scale') }
+        options: { setsPerPhase: readSetsPerPhase('#host-sets-per-phase'), seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#host-timer-scale') }
       });
     } catch (error) {
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');
@@ -3624,12 +3766,21 @@
   function prepareTableLobby() {
     const hint = $('#table-hint');
     const button = $('#btn-table-start');
-    const packs = packsForGame();
+    const allPacks = packsForGame();
+    const packs = selectedPacksForGame('table');
     updatePackReminder();
+    syncTableMode();
+    renderPackChoice('table');
     if (hint) {
-      hint.textContent = packs.length
-        ? packs.length + ' pacchetti pronti: ' + packs.map(function (p) { return p.name || p.id; }).join(', ') + '.'
-        : 'Nessun pacchetto installato: apri Gestione Offline e scarica almeno il Pacchetto Base.';
+      if (!allPacks.length) {
+        hint.textContent = 'Nessun pacchetto installato: apri Gestione Offline e scarica almeno il Pacchetto Base.';
+      } else if (!packs.length) {
+        hint.textContent = 'Seleziona almeno un pacchetto in «Pacchetti in gioco».';
+      } else {
+        hint.textContent = packs.length + ' pacchetti selezionati: ' + packs.map(function (p) { return p.name || p.id; }).join(', ') + '. ' +
+          (tableSelectedMode() === 1 ? 'Modalità Giocatore singolo.' : 'Modalità due squadre.') + ' ' +
+          readSetsPerPhase('#table-sets-per-phase') + (readSetsPerPhase('#table-sets-per-phase') === 1 ? ' sfida' : ' sfide') + ' per fase.';
+      }
     }
     if (button) {
       button.disabled = !packs.length;
@@ -3649,10 +3800,14 @@
       toast('Motore di gioco non disponibile.', 'error');
       return;
     }
-    const packs = packsForGame();
+    const packs = selectedPacksForGame('table');
     if (!packs.length) {
-      toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
-      openModal('modal-offline');
+      if (!packsForGame().length) {
+        toast('Installa almeno un pacchetto quiz prima di iniziare.', 'error');
+        openModal('modal-offline');
+      } else {
+        toast('Seleziona almeno un pacchetto in «Pacchetti in gioco».', 'error');
+      }
       return;
     }
     if (state.tableSession) {
@@ -3664,14 +3819,18 @@
       state.tableSession = null;
     }
     stopHostAudio('');
-    const n1 = (($('#table-p1') && $('#table-p1').value) || '').trim() || 'Squadra 1';
+    const tableMode = tableSelectedMode();
+    const n1 = (($('#table-p1') && $('#table-p1').value) || '').trim() || (tableMode === 1 ? 'Giocatore 1' : 'Squadra 1');
     const n2 = (($('#table-p2') && $('#table-p2').value) || '').trim() || 'Squadra 2';
+    const tablePlayers = tableMode === 1
+      ? [{ id: 'p1', name: n1 }]
+      : [{ id: 'p1', name: n1 }, { id: 'p2', name: n2 }];
     let game;
     try {
       game = Game.createGame({
-        players: [{ id: 'p1', name: n1 }, { id: 'p2', name: n2 }],
+        players: tablePlayers,
         packs: packs,
-        options: { setsPerPhase: 1, seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#table-timer-scale') }
+        options: { setsPerPhase: readSetsPerPhase('#table-sets-per-phase'), seed: Date.now() & 0x7fffffff, timeScale: readTimeScale('#table-timer-scale') }
       });
     } catch (error) {
       toast('Impossibile iniziare la partita: ' + (error && error.message ? error.message : String(error)), 'error');

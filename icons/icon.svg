@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Catena d'Oro: ruota della fortuna">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%">
       <stop offset="0%" stop-color="#16224a"/>
       <stop offset="100%" stop-color="#050814"/>
     </radialGradient>
@@ -10,8 +10,10 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="96" fill="url(#bg)"/>
-  <circle cx="256" cy="272" r="186" fill="none" stroke="url(#gold)" stroke-width="12"/>
-  <g transform="translate(256 272)">
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#ffd666" stroke-opacity="0.22" stroke-width="18"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#ffe27a" stroke-opacity="0.5" stroke-width="8"/>
+  <circle cx="256" cy="256" r="166" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <g transform="translate(256 256)">
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#f7d76a" transform="rotate(0)"/>
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#a8791f" transform="rotate(30)"/>
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#f7d76a" transform="rotate(60)"/>
@@ -24,9 +26,9 @@
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#a8791f" transform="rotate(270)"/>
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#f7d76a" transform="rotate(300)"/>
     <path d="M0 0 L0 -160 A160 160 0 0 1 80 -138.6 Z" fill="#a8791f" transform="rotate(330)"/>
-    <circle cx="0" cy="0" r="40" fill="#070b18" stroke="url(#gold)" stroke-width="14"/>
+    <circle cx="0" cy="0" r="40" fill="#070b18" stroke="url(#gold)" stroke-width="12"/>
     <circle cx="0" cy="0" r="10" fill="#f7d76a"/>
   </g>
-  <path d="M256 28 L296 84 L216 84 Z" fill="#e0483f" stroke="#ffe27a" stroke-width="6" stroke-linejoin="round"/>
-  <circle cx="256" cy="272" r="206" fill="none" stroke="#f7d76a" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#ffe27a" stroke-opacity="0.75" stroke-width="4" stroke-dasharray="2 22" stroke-linecap="round"/>
+  <path d="M256 36 L286 84 L226 84 Z" fill="#e0483f" stroke="#ffe27a" stroke-width="6" stroke-linejoin="round"/>
 </svg>

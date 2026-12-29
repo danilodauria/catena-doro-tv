@@ -241,6 +241,13 @@
       }
     }
 
+    /* Riconoscimento automatico: con un solo giocatore collegato la partita
+     * passa in modalità Giocatore singolo. Il numero di giocatori è la fonte
+     * di verità: se entra un secondo telefono si torna al multiplayer. */
+    function isSolo() {
+      return state.players.length === 1;
+    }
+
     function currentPlayer() {
       return state.players[((state.turnIndex % state.players.length) + state.players.length) % state.players.length];
     }
@@ -303,7 +310,9 @@
         kind: 'phase-intro',
         phase: 'ruota',
         title: PHASE_TITLES.ruota,
-        detail: 'A turno, scegliete una lettera dal telefono. Le consonanti fanno guadagnare punti, le vocali costano.'
+        detail: isSolo()
+          ? 'Scegli una lettera dal telefono: le consonanti fanno guadagnare punti, le vocali costano.'
+          : 'A turno, scegliete una lettera dal telefono. Le consonanti fanno guadagnare punti, le vocali costano.'
       };
       log('Fase 1: La Ruota degli Indizi (' + state.round.categoria + ')');
     }
@@ -387,6 +396,17 @@
           });
         }
         log(actor.name + ' prova la lettera ' + letter + ': non c\'è.');
+        if (isSolo()) {
+          return setEvent({
+            kind: 'ruota-letter',
+            ok: false,
+            letter: letter,
+            count: 0,
+            by: playerId,
+            nextPlayerId: actor.id,
+            message: 'La lettera ' + letter + ' non è nella frase: riprova.'
+          });
+        }
         const next = nextPlayer();
         return setEvent({
           kind: 'ruota-letter',
@@ -416,6 +436,15 @@
           return setEvent({ kind: 'ruota-solved', ok: true, by: playerId, bonus: 10 });
         }
         log(actor.name + ' tenta la soluzione ma sbaglia.');
+        if (isSolo()) {
+          return setEvent({
+            kind: 'ruota-wrong-solve',
+            ok: false,
+            by: playerId,
+            nextPlayerId: actor.id,
+            message: 'Soluzione sbagliata: riprova.'
+          });
+        }
         const next = nextPlayer();
         return setEvent({
           kind: 'ruota-wrong-solve',
@@ -453,7 +482,9 @@
         kind: 'phase-intro',
         phase: 'catena',
         title: PHASE_TITLES.catena,
-        detail: 'Il suggeritore vede la parola segreta sul telefono. La squadra deve indovinarla senza usare le parole vietate.'
+        detail: isSolo()
+          ? 'Leggi l\'indizio e indovina la parola. Rispondi dal telefono.'
+          : 'Il suggeritore vede la parola segreta sul telefono. La squadra deve indovinarla senza usare le parole vietate.'
       };
       log('Fase 2: ' + state.round.titolo);
     }
@@ -567,6 +598,13 @@
       if (tipo === 'nulla') {
         return details;
       }
+      /* In modalità Giocatore singolo non ci sono avversari: un trasferimento
+       * diventa un bonus per il giocatore, così l'effetto non si perde. */
+      if (tipo === 'trasferisci' && isSolo()) {
+        addScore(targetId, valore);
+        details.push({ playerId: targetId, delta: valore });
+        return details;
+      }
       if (tipo === 'aggiungi') {
         targetsFor().forEach(function (id) {
           addScore(id, valore);
@@ -616,7 +654,9 @@
         kind: 'phase-intro',
         phase: 'pacchi',
         title: PHASE_TITLES.pacchi,
-        detail: 'A turno, apri un pacco dal telefono: può regalare o togliere punti. Poi tutta la stanza vota l\'offerta.'
+        detail: isSolo()
+          ? 'Apri un pacco dal telefono: può regalare o togliere punti. Poi decidi se accettare l\'offerta.'
+          : 'A turno, apri un pacco dal telefono: può regalare o togliere punti. Poi tutta la stanza vota l\'offerta.'
       };
       log('Fase 3: ' + state.round.titolo);
     }
@@ -775,7 +815,9 @@
         kind: 'phase-intro',
         phase: 'ghigliottina',
         title: PHASE_TITLES.ghigliottina,
-        detail: 'Per ogni coppia scegli Blu o Rosso: chi sbaglia dimezza il proprio montepremi. Poi la Parola Finale.'
+        detail: isSolo()
+          ? 'Per ogni coppia scegli Blu o Rosso: se sbagli dimezzi il montepremi. Poi la Parola Finale.'
+          : 'Per ogni coppia scegli Blu o Rosso: chi sbaglia dimezza il proprio montepremi. Poi la Parola Finale.'
       };
       log('Fase 4: ' + state.round.titolo);
     }
@@ -975,8 +1017,12 @@
           phase: 'musica',
           title: PHASE_TITLES.musica,
           detail: prima && prima.tipo === 'riconosci'
-            ? 'Riconosci il personaggio: leggi l\'indizio sulla TV e rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.'
-            : 'Ascolta il brano: rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.'
+            ? (isSolo()
+                ? 'Riconosci il personaggio: leggi l\'indizio sulla TV e rispondi dal telefono con il pulsante colorato giusto. Rispondi in fretta per il bonus.'
+                : 'Riconosci il personaggio: leggi l\'indizio sulla TV e rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.')
+            : (isSolo()
+                ? 'Ascolta il brano: rispondi dal telefono con il pulsante colorato giusto. Rispondi in fretta per il bonus.'
+                : 'Ascolta il brano: rispondi dal telefono con il pulsante colorato giusto. Chi arriva prima prende il bonus.')
         };
       } else {
         state.event = { kind: 'phase-intro', phase: 'musica', title: PHASE_TITLES.musica, detail: 'Nessun brano disponibile.' };
@@ -1187,7 +1233,7 @@
       }
       const entry = state.phases[index];
       state.phase = entry.phase;
-      state.turnIndex = index % state.players.length;
+      state.turnIndex = isSolo() ? 0 : index % state.players.length;
       state.event = null;
       if (entry.phase === 'ruota') {
         setupRuota(entry.sets[0]);
@@ -1281,6 +1327,8 @@
         players: state.players.map(function (p) {
           return { id: p.id, name: p.name, score: p.score };
         }),
+        solo: isSolo(),
+        playerCount: state.players.length,
         turnPlayerId: state.round && state.phase !== 'ending' && state.phase !== 'lobby' ? currentPlayer().id : null,
         round: publicRound(),
         event: state.event,
@@ -1299,13 +1347,29 @@
       }
       if (round.phase === 'catena' && !round.finished) {
         const actor = currentPlayer();
-        base.isSuggeritore = actor.id === playerId;
-        base.passo = {
-          numero: round.stepIndex + 1,
-          totale: round.passi.length,
-          categoria: (currentPasso() && currentPasso().categoria) || '',
-          parola: actor.id === playerId && currentPasso() ? currentPasso().parola : null
-        };
+        const passo = currentPasso();
+        if (isSolo()) {
+          /* Giocatore singolo: nessun suggeritore. Il telefono mostra
+           * l'indizio pubblico (non la parola segreta) e il giocatore
+           * indovina. */
+          base.isSuggeritore = true;
+          base.solo = true;
+          base.passo = {
+            numero: round.stepIndex + 1,
+            totale: round.passi.length,
+            categoria: (passo && passo.categoria) || '',
+            indizio: (passo && passo.indizio) || '',
+            parola: null
+          };
+        } else {
+          base.isSuggeritore = actor.id === playerId;
+          base.passo = {
+            numero: round.stepIndex + 1,
+            totale: round.passi.length,
+            categoria: (passo && passo.categoria) || '',
+            parola: actor.id === playerId && passo ? passo.parola : null
+          };
+        }
       }
       /* L'Ultima Ghigliottina: ogni giocatore riceve solo la PROPRIA parola
        * finale già inviata (lo stato pubblico non contiene finalAnswers). */

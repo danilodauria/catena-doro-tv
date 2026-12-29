@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.12.0 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.13.0 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,7 +18,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.12.0).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.13.0).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > sette pacchetti quiz: i quattro ufficiali alla 1.1.0 (tre classici con 7 set
 > per fase e quello musicale `musica.json` con 10 sfide) più tre nuovi alla
@@ -53,7 +53,7 @@ catena-doro/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.12.0)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.13.0)
 ├── compatibilita.html          # Pagina TV senza JavaScript: Fire TV, Chromecast, HDMI, Cast
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
@@ -144,9 +144,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.12.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.12.0». |
+| Versione | Il footer mostra «Motore v1.13.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.13.0». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.12.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.13.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -402,6 +402,23 @@ La stessa prova, in forma breve, è nel libretto PDF al paragrafo 13.1, con la t
 
 ---
 
+## Giocatore singolo automatico, scelta pacchetti e icona
+
+- **Riconoscimento automatico:** la TV conta gli smartphone collegati alla stanza.
+  Con **un solo telefono** la partita passa in modalità **Giocatore singolo**:
+  testi al singolare, nessun passaggio di turno, Intesa a Catena con indizio al
+  posto della parola segreta, offerte decise dal giocatore, premiazione con
+  punteggio finale. Con due o più telefoni resta il Multiplayer. Se entra un
+  secondo telefono durante la partita, il gioco torna Multiplayer e lo segnala.
+- **Tavolo unico:** il menu **Giocatori** permette di scegliere Due squadre o
+  Giocatore singolo.
+- **Pacchetti in gioco:** nella sala d'attesa TV e nel Tavolo unico puoi
+  togliere la spunta ai pacchetti che non vuoi e lasciare solo quelli nuovi
+  (Bambini e Famiglia, Sport, Enogastronomia) per provarli subito.
+- **Sfide per fase:** menu con 1 (partita breve), 2 o 3 sfide per ciascuna fase.
+- **Icona della ruota:** ruota ricentrata con margini su tutti i lati, sia per
+  l'icona normale sia per quella maskable; aggiornati anche logo guida e SVG.
+
 ## Prepara il gioco, Torneo e Aiuto rapido
 
 - **Prepara il gioco (un tocco):** il pulsante nella Home, nella sala d'attesa,
@@ -524,14 +541,14 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.12.0` (include la fase musicale con la pagina
+Versione attuale del Core: `1.13.0` (include la fase musicale con la pagina
 Riconosci, i pacchetti ufficiali 1.1.0 e i tre nuovi pacchetti 1.0.0, Prepara il
 gioco, il Torneo su più serate, l'Aiuto rapido, il riquadro Novità, la pagina
 compatibilita.html, l'anteprima dei link, le guide PDF, gli STEP 3 completi,
 Neura, il collegamento online verificato e la Modalità TV con telecomando,
 schermo intero e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.12.0` → `1.12.1`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.13.0` → `1.14.0`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

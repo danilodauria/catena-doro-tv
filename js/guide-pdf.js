@@ -498,6 +498,15 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       'Tavolo unico: ricaricando la pagina la partita riparte da sola dallo stesso punto.',
       'Uscire dalla partita con "Cambia ruolo", "Torna alla Home" o "Esci dalla stanza" scarta il salvataggio. I salvataggi più vecchi di 24 ore vengono scartati da soli; una partita conclusa cancella il salvataggio.'
     ]);
+    doc.heading('3.10 Giocatore singolo automatico e scelta dei pacchetti', 2);
+    doc.bullets([
+      'Riconoscimento automatico: la TV conta gli smartphone collegati alla stanza. Con un solo telefono la partita passa da sola in modalità Giocatore singolo; con due o più telefoni resta Multiplayer. La sala d\'attesa mostra il riquadro «Riconosciuto: 1 smartphone · Giocatore singolo» o «Multiplayer».',
+      'Cosa cambia in Giocatore singolo: i testi usano il singolare, non si parla di turni o attesa degli altri. Nella Ruota un errore non fa passare il turno. Nell\'Intesa a Catena il telefono mostra l\'indizio e il giocatore indovina la parola. Nei Pacchi l\'offerta la decide il giocatore e un eventuale trasferimento diventa un bonus. Nella Ghigliottina e nel Giradischi d\'Oro si risponde da soli e la premiazione mostra il punteggio finale.',
+      'Se un secondo smartphone entra durante una partita già iniziata, il gioco torna in modalità Multiplayer e lo segnala.',
+      'Scelta dei pacchetti: nella sala d\'attesa TV e nel Tavolo unico c\'è l\'elenco «Pacchetti in gioco» con una casella per ogni pacchetto installato. Togli la spunta ai pacchetti che non vuoi e lascia solo quelli nuovi, per esempio Bambini e Famiglia, Sport o Enogastronomia, per provarli subito.',
+      'Sfide per fase: il menu «Sfide per fase» permette di scegliere 1 (partita breve), 2 o 3 sfide per ciascuna fase. Con piu sfide la partita dura di piu e usa piu quiz.',
+      'Tavolo unico: il menu «Giocatori» permette di scegliere Due squadre oppure Giocatore singolo.'
+    ]);
   }
 
   function sectionRuota(ctx) {
@@ -974,8 +983,8 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.12.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.12.0.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.13.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.13.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -985,9 +994,9 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.12.0" e Gestione Offline con Motore 1.12.0 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.13.0" e Gestione Offline con Motore 1.13.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.12.0 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.13.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1108,6 +1117,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       'Pausa e timer regolabile: in partita la TV ha i pulsanti "Pausa"/"Riprendi" e "−10″"/"+10″" per il timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio).',
       'Ripresa automatica: se la TV o il telefono si ricaricano o si bloccano, il gioco riparte da solo dal punto salvato. La TV riusa lo stesso codice stanza; il telefono rientra da solo con lo stesso nome e riprova se la TV non risponde. Uscire dalla partita scarta il salvataggio; dopo 24 ore il salvataggio scade.',
       'Torneo: dalla Home o dalla sala d\'attesa apri Torneo, scrivi un nome e gioca piu partite. Alla premiazione i punti si sommano ai giocatori o alle squadre con lo stesso nome; classifica e ultime partite restano salvate sul dispositivo.',
+      'Giocatore singolo automatico: con un solo smartphone collegato il gioco adatta testi, turni, Intesa a Catena, offerte e premiazione a una sola persona. Nella sala d\'attesa e nel Tavolo unico puoi scegliere i pacchetti in gioco e quante sfide fare per fase (1, 2 o 3).',
       'Aiuto rapido: il pulsante Aiuto nella barra in alto apre la guida essenziale dentro il gioco, anche offline, con i collegamenti alle guide PDF e alla pagina compatibilita.html senza JavaScript.'
     ]);
     doc.heading('4. Classificazione per eta e sicurezza', 2);
@@ -1139,7 +1149,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.12.0';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.13.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1484,7 +1494,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.12.0') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.13.0') + '.pdf';
   }
 
   function openGuide(variant) {

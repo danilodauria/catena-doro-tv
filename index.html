@@ -105,7 +105,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.12.0</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.13.0</span>
         </div>
       </div>
 
@@ -143,6 +143,7 @@
       <div class="features" aria-label="Punti di forza">
         <span class="feature-chip"><strong>0</strong> server richiesti</span>
         <span class="feature-chip"><strong>7</strong> pacchetti quiz pronti</span>
+        <span class="feature-chip"><strong>Solo</strong> o multiplayer automatico</span>
         <span class="feature-chip"><strong>5</strong> fasi di gioco</span>
         <span class="feature-chip"><strong>Torneo</strong> punti su più serate</span>
         <span class="feature-chip"><strong>PDF</strong> guida auto-aggiornante</span>
@@ -212,7 +213,8 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.12.0</span>
+              <span class="badge badge--muted" id="host-mode-badge">In attesa di smartphone</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.13.0</span>
             </div>
             <div class="row" style="margin-top: 10px;">
               <button class="btn btn--primary" id="host-btn-connect" type="button">Schermata «Collegati» a tutto schermo</button>
@@ -227,7 +229,17 @@
           <div class="room-panel__side">
             <p class="eyebrow">Giocatori collegati (<span id="host-players-count">0</span>)</p>
             <ul class="players-list" id="host-players" aria-live="polite"></ul>
+            <div class="pack-choice-block">
+              <p class="eyebrow">Pacchetti in gioco</p>
+              <div class="pack-choice" id="host-pack-choice"></div>
+            </div>
             <div class="timer-setup">
+              <label for="host-sets-per-phase">Sfide per fase</label>
+              <select id="host-sets-per-phase">
+                <option value="1" selected>1 (partita breve)</option>
+                <option value="2">2</option>
+                <option value="3">3 (partita lunga)</option>
+              </select>
               <label for="host-timer-scale">Durata dei timer</label>
               <select id="host-timer-scale">
                 <option value="0.5">Corto (metà tempo)</option>
@@ -414,15 +426,33 @@
           </div>
           <div class="table-setup">
             <div class="controller-form">
+              <label for="table-mode">Giocatori</label>
+              <select id="table-mode">
+                <option value="2" selected>Due squadre (sfida a 2)</option>
+                <option value="1">Giocatore singolo (solo)</option>
+              </select>
+              <p class="fineprint">Scegli «Giocatore singolo» per una partita adatta a una sola persona. Con la TV e gli smartphone il riconoscimento è automatico: un solo telefono collegato attiva la modalità Giocatore singolo.</p>
+            </div>
+            <div class="controller-form">
               <label for="table-p1">Nome squadra 1</label>
               <input class="field-input" id="table-p1" type="text" maxlength="16" value="Squadra 1" autocomplete="off">
             </div>
-            <div class="controller-form">
+            <div class="controller-form" id="table-p2-field">
               <label for="table-p2">Nome squadra 2</label>
               <input class="field-input" id="table-p2" type="text" maxlength="16" value="Squadra 2" autocomplete="off">
             </div>
           </div>
+          <div class="pack-choice-block">
+            <p class="eyebrow">Pacchetti in gioco</p>
+            <div class="pack-choice" id="table-pack-choice"></div>
+          </div>
           <div class="timer-setup">
+            <label for="table-sets-per-phase">Sfide per fase</label>
+            <select id="table-sets-per-phase">
+              <option value="1" selected>1 (partita breve)</option>
+              <option value="2">2</option>
+              <option value="3">3 (partita lunga)</option>
+            </select>
             <label for="table-timer-scale">Durata dei timer</label>
             <select id="table-timer-scale">
               <option value="0.5">Corto (metà tempo)</option>
@@ -459,7 +489,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.12.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.13.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
