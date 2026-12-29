@@ -1,0 +1,1041 @@
+{
+  "schema": 1,
+  "id": "enogastronomia",
+  "name": "Enogastronomia",
+  "version": "1.0.0",
+  "releasedAt": "2026-12-29",
+  "license": "CC BY-SA 4.0",
+  "language": "it-IT",
+  "description": "Dalla pasta al caffè, dal mercato alla cantina: sapori, piatti tipici, ingredienti e detti a tavola per le serate tra buongustai.",
+  "assets": [],
+  "fasi": {
+    "ruota": [
+      {
+        "id": "ruota-enogastronomia-1",
+        "categoria": "Proverbio",
+        "frase": "A TAVOLA NON SI INVECCHIA",
+        "suggerimento": "Si dice che a tavola in compagnia si stia sempre bene.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      },
+      {
+        "id": "ruota-enogastronomia-2",
+        "categoria": "Cucina",
+        "frase": "IL CIBO È CULTURA",
+        "suggerimento": "Ogni piatto racconta la storia e le tradizioni di un popolo.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-enogastronomia-3",
+        "categoria": "Cucina",
+        "frase": "FATTO IN CASA",
+        "suggerimento": "Preparato con le proprie mani, come in famiglia.",
+        "punti_consonante": 100,
+        "costo_vocale": 50
+      },
+      {
+        "id": "ruota-enogastronomia-4",
+        "categoria": "Cucina",
+        "frase": "LA CUCINA È UN'ARTE",
+        "suggerimento": "Chi cucina bene esprime creatività e passione.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-enogastronomia-5",
+        "categoria": "Detto popolare",
+        "frase": "PAN E VINO FA BUON SANGUE",
+        "suggerimento": "Detto di una volta: pane e vino davano forza e salute.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      }
+    ],
+    "catena": [
+      {
+        "id": "catena-enogastronomia-1",
+        "titolo": "Sapori italiani",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "PESTO",
+            "categoria": "Salsa",
+            "indizio": "Salsa ligure a base di basilico, pinoli e olio.",
+            "vietate": [
+              "basilico",
+              "pinoli",
+              "Genova"
+            ]
+          },
+          {
+            "parola": "RISOTTO",
+            "categoria": "Primo",
+            "indizio": "Primo piatto di riso mantecato, giallo allo zafferano.",
+            "vietate": [
+              "riso",
+              "zafferano",
+              "mantecato"
+            ]
+          },
+          {
+            "parola": "LASAGNE",
+            "categoria": "Primo",
+            "indizio": "Paste a sfoglia alternate a ragù e besciamella.",
+            "vietate": [
+              "sfoglia",
+              "ragù",
+              "forno"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-enogastronomia-2",
+        "titolo": "La frutta",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "MELA",
+            "categoria": "Frutta",
+            "indizio": "Può essere rossa o verde, croccante e dolce.",
+            "vietate": [
+              "rossa",
+              "verde",
+              "albero"
+            ]
+          },
+          {
+            "parola": "LIMONE",
+            "categoria": "Frutta",
+            "indizio": "Agrume giallo, usato anche per il succo.",
+            "vietate": [
+              "agrume",
+              "giallo",
+              "succo"
+            ]
+          },
+          {
+            "parola": "FRAGOLA",
+            "categoria": "Frutta",
+            "indizio": "Piccola, rossa e con i semini in superficie.",
+            "vietate": [
+              "rossa",
+              "primavera",
+              "semini"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-enogastronomia-3",
+        "titolo": "Verdura",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "POMODORO",
+            "categoria": "Verdura",
+            "indizio": "Rosso e succoso, protagonista del sugo.",
+            "vietate": [
+              "sugo",
+              "rosso",
+              "insalata"
+            ]
+          },
+          {
+            "parola": "ZUCCHINA",
+            "categoria": "Verdura",
+            "indizio": "Ortaggio lungo e verde, ottimo alla griglia.",
+            "vietate": [
+              "verde",
+              "griglia",
+              "orto"
+            ]
+          },
+          {
+            "parola": "CARCIOFO",
+            "categoria": "Verdura",
+            "indizio": "Ortaggio spinoso con le foglie a cuore.",
+            "vietate": [
+              "spinoso",
+              "foglie",
+              "primavera"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-enogastronomia-4",
+        "titolo": "Dolci italiani",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "PANETTONE",
+            "categoria": "Dolce",
+            "indizio": "Grande lievitato natalizio con uvetta e canditi.",
+            "vietate": [
+              "Natale",
+              "uvetta",
+              "canditi"
+            ]
+          },
+          {
+            "parola": "CROSTATA",
+            "categoria": "Dolce",
+            "indizio": "Base di pasta frolla con marmellata sopra.",
+            "vietate": [
+              "marmellata",
+              "frolla",
+              "forno"
+            ]
+          },
+          {
+            "parola": "GELATO",
+            "categoria": "Dolce",
+            "indizio": "Freddo, in cono o coppetta, fatto di latte o frutta.",
+            "vietate": [
+              "freddo",
+              "cono",
+              "coppetta"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-enogastronomia-5",
+        "titolo": "Bevande",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "ESPRESSO",
+            "categoria": "Caffè",
+            "indizio": "Caffè corto e forte, servito in tazzina.",
+            "vietate": [
+              "tazzina",
+              "caffè",
+              "corto"
+            ]
+          },
+          {
+            "parola": "CAPPUCCINO",
+            "categoria": "Caffè",
+            "indizio": "Caffè con latte montato e schiuma.",
+            "vietate": [
+              "latte",
+              "schiuma",
+              "colazione"
+            ]
+          },
+          {
+            "parola": "SPREMUTA",
+            "categoria": "Bevanda",
+            "indizio": "Succo fatto al momento con la frutta.",
+            "vietate": [
+              "arancia",
+              "succo",
+              "frutta"
+            ]
+          }
+        ]
+      }
+    ],
+    "pacchi": [
+      {
+        "id": "pacchi-enogastronomia-01",
+        "titolo": "Il pranzo della domenica",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Antipasto misto della casa"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Pasta al forno ancora fumante"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Tovaglia macchiata di sugo"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Vino della casa gradito"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Bottone della camicia saltato"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Arrosto con le patate"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Dolce fatto dalla nonna"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Ammazzacaffè troppo forte"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Tisana e biscotti sul divano"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Penne a lavare i piatti"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-enogastronomia-01-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 6 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-01-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 5 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-01-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere una prelibatezza o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-enogastronomia-02",
+        "titolo": "La cena in pizzeria",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Pizza margherita appena sfornata"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Fior di latte filante"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Bordo bruciacchiato"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Focaccia per tutti"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Bibita versata sul tavolo"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Pizza con ingredienti a scelta"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Tiramisù in due cucchiai"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Camiciere che dimentica il conto"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Conto diviso alla perfezione"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Sbriciolatura di biscotti sul tavolo"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-enogastronomia-02-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 7 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-02-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 6 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-02-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere una prelibatezza o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-enogastronomia-03",
+        "titolo": "Il mercato del sabato",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Cesto di frutta di stagione"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Pomodori profumati"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Borsa della spesa che si rompe"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Miele del produttore locale"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Pesce che non è freschissimo"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Formaggio tagliato al momento"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Verdura per la settimana"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Coda alla bancarella"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Assaggio gratis dal contadino"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Uova rotte nel sacchetto"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-enogastronomia-03-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 8 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-03-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 7 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 7,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-03-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere una prelibatezza o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-enogastronomia-04",
+        "titolo": "La degustazione in cantina",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Calice di rosso ben abboccato"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Tagliere di salumi e formaggi"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Tappo che si sbriciola"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Bottiglia etichettata anni fa"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Grissini finiti troppo presto"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Pane casereccio fragrante"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Olio extravergine da assaggiare"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Vino versato sulla tovaglia"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Cesto con prodotti tipici in regalo"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Brindisi con bicchiere vuoto"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-enogastronomia-04-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 9 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-04-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 8 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 8,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-04-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere una prelibatezza o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-enogastronomia-05",
+        "titolo": "La merenda golosa",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Cornetto appena sfornato"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Cioccolata calda con panna"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Briciole sulla maglietta"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Torta tagliata a fette grandi"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Zucchero rovesciato"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Gelato artigianale in coppetta"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Frutta fresca a fette"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Caffè troppo amaro"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Confettura fatta in casa"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Panna montata finita"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-enogastronomia-05-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 10 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-05-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 9 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 9,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-enogastronomia-05-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere una prelibatezza o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 11,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      }
+    ],
+    "ghigliottina": [
+      {
+        "id": "ghigliottina-enogastronomia-01",
+        "titolo": "Ghigliottina: buon bicchiere",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "DA TAVOLA",
+            "rosso": "DA PISCINA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DA DESSERT",
+            "rosso": "DA COLAZIONE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "SANTO",
+            "rosso": "PROFANO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DELLA CASA",
+            "rosso": "DEL GIARDINO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "IN BOTTIGLIA",
+            "rosso": "IN LATTINA",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "DA TAVOLA",
+          "DA DESSERT",
+          "SANTO",
+          "DELLA CASA",
+          "IN BOTTIGLIA"
+        ],
+        "soluzione_finale": "VINO",
+        "nota": "Le cinque parole si legano a VINO: vino da tavola, vino da dessert, vino santo, vino della casa, vino in bottiglia."
+      },
+      {
+        "id": "ghigliottina-enogastronomia-02",
+        "titolo": "Ghigliottina: in cucina",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "AL DENTE",
+            "rosso": "AL ROVESCIO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "FRESCA",
+            "rosso": "STAGIONATA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "FROLLA",
+            "rosso": "BISCOTTATA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "SFOGLIA",
+            "rosso": "VELINA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "ALL'UOVO",
+            "rosso": "AL POMODORO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "AL DENTE",
+          "FRESCA",
+          "FROLLA",
+          "SFOGLIA",
+          "ALL'UOVO"
+        ],
+        "soluzione_finale": "PASTA",
+        "nota": "Le cinque parole si legano a PASTA: pasta al dente, pasta fresca, pasta frolla, pasta sfoglia, pasta all'uovo."
+      },
+      {
+        "id": "ghigliottina-enogastronomia-03",
+        "titolo": "Ghigliottina: sulla tavola",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "D'OLIVA",
+            "rosso": "DI BURRO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "EXTRAVERGINE",
+            "rosso": "EXTRAFORTE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI SEMI",
+            "rosso": "DI FRUTTA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DI GIRASOLE",
+            "rosso": "DI CASTAGNE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "ESSENZIALE",
+            "rosso": "FONDAMENTALE",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "D'OLIVA",
+          "EXTRAVERGINE",
+          "DI SEMI",
+          "DI GIRASOLE",
+          "ESSENZIALE"
+        ],
+        "soluzione_finale": "OLIO",
+        "nota": "Le cinque parole si legano a OLIO: olio d'oliva, olio extravergine, olio di semi, olio di girasole, olio essenziale."
+      },
+      {
+        "id": "ghigliottina-enogastronomia-04",
+        "titolo": "Ghigliottina: dolci e salati",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "INTEGRALE",
+            "rosso": "NATURALE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DI MAIS",
+            "rosso": "DI RISO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI MANDORLE",
+            "rosso": "DI NOCI",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "BIANCA",
+            "rosso": "NERA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "PER FRIGGERE",
+            "rosso": "PER DORMIRE",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "INTEGRALE",
+          "DI MAIS",
+          "DI MANDORLE",
+          "BIANCA",
+          "PER FRIGGERE"
+        ],
+        "soluzione_finale": "FARINA",
+        "nota": "Le cinque parole si legano a FARINA: farina integrale, farina di mais, farina di mandorle, farina bianca, farina per friggere."
+      },
+      {
+        "id": "ghigliottina-enogastronomia-05",
+        "titolo": "Ghigliottina: pausa caffè",
+        "montepremi": 200,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "ESPRESSO",
+            "rosso": "ALLUNGATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "MACCHIATO",
+            "rosso": "SBATTUTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "LUNGO",
+            "rosso": "STRETTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "FREDDO",
+            "rosso": "TIEBIDO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "RISTRETTO",
+            "rosso": "CORRETTO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "ESPRESSO",
+          "MACCHIATO",
+          "LUNGO",
+          "FREDDO",
+          "RISTRETTO"
+        ],
+        "soluzione_finale": "CAFFÈ",
+        "nota": "Le cinque parole si legano a CAFFÈ: caffè espresso, caffè macchiato, caffè lungo, caffè freddo, caffè ristretto."
+      }
+    ]
+  }
+}

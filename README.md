@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.11.7 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.12.0 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -18,10 +18,11 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.11.7).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.12.0).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
-> quattro pacchetti quiz alla versione 1.1.0 (tre classici con 7 set per
-> fase e quello musicale `musica.json` con 10 sfide),
+> sette pacchetti quiz: i quattro ufficiali alla 1.1.0 (tre classici con 7 set
+> per fase e quello musicale `musica.json` con 10 sfide) più tre nuovi alla
+> 1.0.0 (Bambini e Famiglia, Sport, Enogastronomia, 5 set per fase),
 > interfaccia TV/telefono/tavolo (`index.html`, `style.css`, `js/app.js`,
 > `js/game-ui.js`), motore audio (`js/audio-engine.js`), gestione offline e
 > aggiornamenti granulari (`js/storage-updater.js`), **guide PDF
@@ -47,12 +48,13 @@ classificazione un capitolo intero con i riferimenti normativi.
 ## Alberatura del repository
 
 ```
-catena-doro-tv/
+catena-doro/
 ├── index.html                  # [STEP 2] Schermo HOST, controller, modali Guida e Offline
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.11.7)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.12.0)
+├── compatibilita.html          # Pagina TV senza JavaScript: Fire TV, Chromecast, HDMI, Cast
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -70,6 +72,7 @@ catena-doro-tv/
 │   ├── icon-512.png            # [STEP 1] Icona PWA 512x512
 │   ├── icon-maskable-512.png   # [STEP 1] Icona maskable (Android / TV)
 │   ├── apple-touch-icon.png    # [STEP 1] Icona iOS 180x180
+│   ├── og-preview.png          # Anteprima 1200x630 per i link condivisi
 │   └── logo-guide.jpg          # Logo incorporato nelle guide PDF
 ├── js/
 │   ├── audio-engine.js         # [STEP 2] Web Audio API: effetti, melodie, MP3
@@ -91,6 +94,9 @@ catena-doro-tv/
         ├── cinema-tv.json      # [STEP 1] Pacchetto Cinema & TV
         ├── cultura.json        # [STEP 1] Pacchetto Cultura Generale
         ├── musica.json         # [STEP 1] Pacchetto Musicale: Il Giradischi d'Oro
+        ├── bambini.json        # Pacchetto Bambini e Famiglia
+        ├── sport.json          # Pacchetto Sport
+        ├── enogastronomia.json # Pacchetto Enogastronomia
         └── audio/              # [STEP 1] Cartella per MP3 propri (.gitkeep)
 ```
 
@@ -104,7 +110,7 @@ Il gioco è pubblicato dal robot `.github/workflows/pages.yml` su GitHub Pages
 all'indirizzo:
 
 ```
-https://danilodauria.github.io/catena-doro-tv/
+https://danilodauria.github.io/catena-doro/
 ```
 
 Ogni push sul branch `main` fa partire tutto da solo:
@@ -138,9 +144,9 @@ Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e 
 
 | Controllo | Cosa deve succedere |
 | --- | --- |
-| Versione | Il footer mostra «Motore v1.11.7» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.11.7». |
+| Versione | Il footer mostra «Motore v1.12.0» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.12.0». |
 | Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
-| Cache | In **Cache Storage** compare `catena-doro-core-1.11.7` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.12.0` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
 | Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
 | Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
 | Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
@@ -196,7 +202,10 @@ Soluzioni che funzionano sempre con una TV anche vecchia:
 
 Se il browser della TV è troppo vecchio, il gioco mostra un riquadro
 «Browser della TV non compatibile» con queste indicazioni al posto della
-rotellina di avvio.
+rotellina di avvio. In più c'è la pagina **`compatibilita.html`**: HTML
+semplice e nessun JavaScript, si legge anche sui browser TV più vecchi e
+riporta tutte le soluzioni (Fire TV Stick, Chromecast con Google TV, HDMI,
+Cast, specchio schermo, Tavolo unico).
 
 Due modi per giocare sulla TV:
 
@@ -393,6 +402,35 @@ La stessa prova, in forma breve, è nel libretto PDF al paragrafo 13.1, con la t
 
 ---
 
+## Prepara il gioco, Torneo e Aiuto rapido
+
+- **Prepara il gioco (un tocco):** il pulsante nella Home, nella sala d'attesa,
+  nel Tavolo unico e in Gestione Offline scarica in sequenza tutti i pacchetti
+  mancanti o da aggiornare. Durante il download mostra l'avanzamento
+  («Preparazione 2/7 · Sport»). Se il download si interrompe, si riparte dal
+  pulsante. A download finito i quiz funzionano anche senza internet.
+- **Torneo su più serate:** dal pulsante **Torneo** (Home, sala d'attesa TV,
+  Tavolo unico) si crea un torneo con un nome. Alla premiazione di ogni partita
+  (TV + telefoni oppure Tavolo unico) i punti si sommano ai giocatori o alle
+  squadre con lo stesso nome; il pannello mostra classifica, partite giocate e
+  le ultime 4 partite. I dati restano nel browser del dispositivo
+  (`localStorage`, chiave `catena-doro-torneo`). Si può azzerare la classifica
+  mantenendo il nome oppure chiudere il torneo.
+- **Aiuto rapido dentro il gioco:** il pulsante **Aiuto** nella barra in alto
+  (e **Aiuto rapido** nella Home) apre una guida essenziale in HTML, anche
+  offline: partire in 3 mosse, collegare TV e telefoni, soluzioni per TV
+  vecchie, Fire TV e Chromecast, le 5 fasi in breve, torneo e guide.
+- **Novità di questa versione:** nel pannello **Guida PDF** compare un riquadro
+  con versione e note del catalogo (`core.notes`), così dopo un aggiornamento si
+  vede subito cosa è cambiato.
+
+## Anteprima dei link condivisi
+
+`index.html` include i tag Open Graph e Twitter Card con titolo, descrizione e
+immagine `icons/og-preview.png` (1200x630). Condividendo il link su WhatsApp,
+Telegram o social compare l'anteprima con il nome del gioco invece del solo
+indirizzo. Gli URL canonici puntano a `https://danilodauria.github.io/catena-doro/`.
+
 ## Neura, la conduttrice virtuale (opzionale, spenta di default)
 
 **Idea.** Un conduttore in più, sempre disponibile, che accompagna la serata
@@ -486,12 +524,14 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.11.7` (include la fase musicale con la pagina
-Riconosci, i pacchetti 1.1.0, le guide PDF, gli STEP 3 completi, Neura, il
-collegamento online verificato e la Modalità TV con telecomando, schermo intero
-e Tavolo unico diretto sulla TV).
+Versione attuale del Core: `1.12.0` (include la fase musicale con la pagina
+Riconosci, i pacchetti ufficiali 1.1.0 e i tre nuovi pacchetti 1.0.0, Prepara il
+gioco, il Torneo su più serate, l'Aiuto rapido, il riquadro Novità, la pagina
+compatibilita.html, l'anteprima dei link, le guide PDF, gli STEP 3 completi,
+Neura, il collegamento online verificato e la Modalità TV con telecomando,
+schermo intero e Tavolo unico diretto sulla TV).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.11.7` → `1.11.7`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.12.0` → `1.12.1`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 

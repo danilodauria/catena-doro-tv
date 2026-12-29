@@ -33,7 +33,7 @@ const APP_NAME = 'catena-doro';
  * e con CORE_VERSION in js/storage-updater.js. Cambiandola, il browser installa
  * il nuovo Service Worker e la vecchia cache del Core viene rimossa in activate.
  */
-const CORE_VERSION = '1.11.7';
+const CORE_VERSION = '1.12.0';
 
 const CACHE_PREFIX = `${APP_NAME}-`;
 const CORE_CACHE = `${CACHE_PREFIX}core-${CORE_VERSION}`;
@@ -76,6 +76,7 @@ const CORE_ASSETS = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/logo-guide.jpg',
+  './compatibilita.html',
   './docs/guida-catena-doro.pdf',
   './docs/guida-rapida.pdf',
   './docs/guida-meta.json'

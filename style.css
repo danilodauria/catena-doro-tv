@@ -2870,3 +2870,134 @@ input[type="range"] {
 .timer-setup .fineprint {
   margin: 0;
 }
+
+/* ----------------------------------------------------------------------------
+ *  Aiuto rapido, Torneo, Novità di versione
+ * -------------------------------------------------------------------------- */
+
+.guide-news {
+  margin-bottom: 14px;
+}
+
+.guide-news h3,
+.help-grid h3,
+.torneo-history h3 {
+  color: var(--gold);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.help-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.help-grid .panel {
+  padding: 14px 16px;
+}
+
+.help-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.help-steps li + li {
+  margin-top: 6px;
+}
+
+.help-grid + .row {
+  margin-top: 14px;
+}
+
+.torneo-setup {
+  margin: 14px 0 10px;
+}
+
+.torneo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.torneo-head strong {
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+.torneo-standings {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.torneo-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 11, 24, 0.5);
+  border: 1px solid var(--line-soft);
+}
+
+.torneo-row.is-first {
+  border-color: rgba(247, 215, 106, 0.55);
+  background: rgba(247, 215, 106, 0.1);
+}
+
+.torneo-row__pos {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.torneo-row__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.torneo-row__meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.torneo-row__pts {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.torneo-history {
+  margin: 0 0 14px;
+}
+
+.torneo-history ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.torneo-history li + li {
+  margin-top: 6px;
+}
+
+.torneo-actions {
+  margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+  .torneo-row {
+    grid-template-columns: 32px 1fr auto;
+  }
+  .torneo-row__meta {
+    display: none;
+  }
+}

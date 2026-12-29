@@ -1,0 +1,1041 @@
+{
+  "schema": 1,
+  "id": "bambini",
+  "name": "Bambini e Famiglia",
+  "version": "1.0.0",
+  "releasedAt": "2026-12-29",
+  "license": "CC BY-SA 4.0",
+  "language": "it-IT",
+  "description": "Fiabe, giochi, merende e famiglia: domande semplici e allegre pensate per giocare insieme ai più piccoli, da 6 anni in su con un adulto che legge.",
+  "assets": [],
+  "fasi": {
+    "ruota": [
+      {
+        "id": "ruota-bambini-1",
+        "categoria": "Fiaba",
+        "frase": "IL GATTO CON GLI STIVALI",
+        "suggerimento": "La fiaba del gatto furbo che porta fortuna al suo padrone.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-bambini-2",
+        "categoria": "Modo di dire",
+        "frase": "L'UNIONE FA LA FORZA",
+        "suggerimento": "Insieme si ottiene molto più che da soli.",
+        "punti_consonante": 100,
+        "costo_vocale": 50
+      },
+      {
+        "id": "ruota-bambini-3",
+        "categoria": "Frase famosa",
+        "frase": "TUTTI PER UNO UNO PER TUTTI",
+        "suggerimento": "Il motto dei moschettieri nei romanzi di Alexandre Dumas.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      },
+      {
+        "id": "ruota-bambini-4",
+        "categoria": "Proverbio",
+        "frase": "NON È TUTTO ORO QUELLO CHE LUCCICA",
+        "suggerimento": "Le apparenze possono ingannare: guarda bene prima di giudicare.",
+        "punti_consonante": 250,
+        "costo_vocale": 125
+      },
+      {
+        "id": "ruota-bambini-5",
+        "categoria": "Proverbio",
+        "frase": "IL MONDO È BELLO PERCHÉ È VARIO",
+        "suggerimento": "Ogni persona e ogni cosa ha il suo valore.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      }
+    ],
+    "catena": [
+      {
+        "id": "catena-bambini-1",
+        "titolo": "Animali del bosco",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "SCOIATTOLO",
+            "categoria": "Animale",
+            "indizio": "Sale sugli alberi e nasconde le nocciole.",
+            "vietate": [
+              "albero",
+              "nocciola",
+              "coda"
+            ]
+          },
+          {
+            "parola": "RICCIO",
+            "categoria": "Animale",
+            "indizio": "Ha il corpo pieno di spine e si arrotola.",
+            "vietate": [
+              "spine",
+              "arrotola",
+              "bosco"
+            ]
+          },
+          {
+            "parola": "VOLPE",
+            "categoria": "Animale",
+            "indizio": "È rossa, furba e ha la coda lunga.",
+            "vietate": [
+              "rossa",
+              "coda",
+              "furba"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-bambini-2",
+        "titolo": "Giochi all'aperto",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "NASCONDINO",
+            "categoria": "Gioco",
+            "indizio": "Si conta fino a dieci e poi si cercano gli amici.",
+            "vietate": [
+              "contare",
+              "cercare",
+              "dieci"
+            ]
+          },
+          {
+            "parola": "ALTALENA",
+            "categoria": "Gioco",
+            "indizio": "Va avanti e indietro, sospesa a due corde.",
+            "vietate": [
+              "dondola",
+              "corde",
+              "giù"
+            ]
+          },
+          {
+            "parola": "SCIVOLO",
+            "categoria": "Gioco",
+            "indizio": "Si sale dalla scaletta e si scende veloci.",
+            "vietate": [
+              "scaletta",
+              "discesa",
+              "parco"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-bambini-3",
+        "titolo": "Dolci e merende",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "GELATO",
+            "categoria": "Dolce",
+            "indizio": "Si mangia in cono o in coppetta, al fresco.",
+            "vietate": [
+              "cono",
+              "coppetta",
+              "freddo"
+            ]
+          },
+          {
+            "parola": "BISCOTTO",
+            "categoria": "Dolce",
+            "indizio": "Piccolo e croccante, ideale con il latte o il tè.",
+            "vietate": [
+              "tè",
+              "latte",
+              "croccante"
+            ]
+          },
+          {
+            "parola": "CIOCCOLATA",
+            "categoria": "Bevanda",
+            "indizio": "Bevanda calda e dolce fatta con il cacao.",
+            "vietate": [
+              "cacao",
+              "calda",
+              "tazza"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-bambini-4",
+        "titolo": "Cartoni e fantasia",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "CARTONE",
+            "categoria": "Animazione",
+            "indizio": "Si guarda in TV ed è disegnato.",
+            "vietate": [
+              "TV",
+              "disegnato",
+              "animazione"
+            ]
+          },
+          {
+            "parola": "MARIONETTA",
+            "categoria": "Gioco",
+            "indizio": "Si muove tirando dei fili.",
+            "vietate": [
+              "fili",
+              "teatro",
+              "muove"
+            ]
+          },
+          {
+            "parola": "SUPEREROE",
+            "categoria": "Fantasia",
+            "indizio": "Salva il mondo con i suoi poteri speciali.",
+            "vietate": [
+              "poteri",
+              "mantello",
+              "salva"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-bambini-5",
+        "titolo": "La famiglia",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "NONNO",
+            "categoria": "Famiglia",
+            "indizio": "È il papà dei tuoi genitori.",
+            "vietate": [
+              "papà",
+              "genitori",
+              "vecchio"
+            ]
+          },
+          {
+            "parola": "CUGINA",
+            "categoria": "Famiglia",
+            "indizio": "È la figlia di uno zio o di una zia.",
+            "vietate": [
+              "zia",
+              "zio",
+              "figlia"
+            ]
+          },
+          {
+            "parola": "FRATELLO",
+            "categoria": "Famiglia",
+            "indizio": "Ha gli stessi genitori di te ed è maschio.",
+            "vietate": [
+              "madre",
+              "padre",
+              "maschio"
+            ]
+          }
+        ]
+      }
+    ],
+    "pacchi": [
+      {
+        "id": "pacchi-bambini-01",
+        "titolo": "La festa di compleanno",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Palloncini colorati per tutti"
+          },
+          {
+            "numero": 2,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Candeline soffiate troppo tardi"
+          },
+          {
+            "numero": 3,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Torta con la sorpresa dentro"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Musica per ballare"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Pacco regalo scartato per sbaglio"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Biglietto per il cinema"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Caramelle alla festa"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Coriandoli nelle scarpe"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Primo premio al gioco delle sedie"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Bicchiere di succo rovesciato"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-bambini-01-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 6 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 6,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-01-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 5 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 5,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-01-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un tesoro o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-bambini-02",
+        "titolo": "La gita al parco",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Merenda sull'erba"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Pallone nuovo"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Formica curiosa nella merenda"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Giro sull'altalena"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Ginocchio sbucciato"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Aquilone nel cielo"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Gara di corsa vinta"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Nuvola che porta pioggia"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Foto ricordo con gli amici"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Scarpe piene di sabbia"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-bambini-02-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 7 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-02-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 6 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-02-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un tesoro o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-bambini-03",
+        "titolo": "L'ora della merenda",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Pane e marmellata"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Frullato di frutta"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Latte versato sul tavolo"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Biscotti fatti in casa"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Mela troppo acerba"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Torta della nonna"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Succo d'arancia"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Briciole ovunque"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Merenda condivisa"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Pancia troppo piena"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-bambini-03-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 8 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-03-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 7 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 7,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-03-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un tesoro o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-bambini-04",
+        "titolo": "La sera dei giochi da tavolo",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Mossa da campione"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Dado fortunato"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Carta pescata per sbaglio"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Pedina che salta in testa"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Risata che fa perdere il turno"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Puzzle completato"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Punteggio bonus"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Carte mescolate male"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Vittoria della partita"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Pedina caduta sotto il tavolo"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-bambini-04-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 9 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-04-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 8 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 8,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-04-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un tesoro o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-bambini-05",
+        "titolo": "La giornata di pioggia",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Film preferito in TV"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Disegni a colori"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Ombrello dimenticato"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Castelli di cuscini"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Calzini bagnati"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Storia letta insieme"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 3,
+            "descrizione": "Cioccolata calda"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Pallone finito in giardino"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Pomeriggio di giochi"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Tuono che fa sobbalzare"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-bambini-05-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 10 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-05-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 9 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 9,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-bambini-05-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un tesoro o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 11,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      }
+    ],
+    "ghigliottina": [
+      {
+        "id": "ghigliottina-bambini-01",
+        "titolo": "Ghigliottina: a tavola con il pane",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "BURRO",
+            "rosso": "PEPE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "INTEGRALE",
+            "rosso": "MINERALE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "TOSTATO",
+            "rosso": "TOSTAPANE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "RAFFERMO",
+            "rosso": "RAFFREDDATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "COTTO",
+            "rosso": "CRUDO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "BURRO",
+          "INTEGRALE",
+          "TOSTATO",
+          "RAFFERMO",
+          "COTTO"
+        ],
+        "soluzione_finale": "PANE",
+        "nota": "Le cinque parole si legano a PANE: pane e burro, pane integrale, pane tostato, pane raffermo, pane cotto."
+      },
+      {
+        "id": "ghigliottina-bambini-02",
+        "titolo": "Ghigliottina: magie di bambina",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "DI MIELE",
+            "rosso": "DI NOZZE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "PIENA",
+            "rosso": "VUOTA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "NUOVA",
+            "rosso": "VECCHIA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "CRESCENTE",
+            "rosso": "ROTANTE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "PARK",
+            "rosso": "CITY",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "DI MIELE",
+          "PIENA",
+          "NUOVA",
+          "CRESCENTE",
+          "PARK"
+        ],
+        "soluzione_finale": "LUNA",
+        "nota": "Le cinque parole si legano a LUNA: luna di miele, luna piena, luna nuova, luna crescente, luna park."
+      },
+      {
+        "id": "ghigliottina-bambini-03",
+        "titolo": "Ghigliottina: il gatto di casa",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "PERSIANO",
+            "rosso": "ROMANO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "SORIANO",
+            "rosso": "SICILIANO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "NERO",
+            "rosso": "ROSSO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "STIVALI",
+            "rosso": "GUANTI",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "MIAO",
+            "rosso": "BAU",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "PERSIANO",
+          "SORIANO",
+          "NERO",
+          "STIVALI",
+          "MIAO"
+        ],
+        "soluzione_finale": "GATTO",
+        "nota": "Le cinque parole si legano a GATTO: gatto persiano, gatto soriano, gatto nero, gatto con gli stivali, verso del gatto."
+      },
+      {
+        "id": "ghigliottina-bambini-04",
+        "titolo": "Ghigliottina: torniamo a scuola",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "MATERNA",
+            "rosso": "NOTTURNA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "GUIDA",
+            "rosso": "STRADA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "ELEMENTARE",
+            "rosso": "FONDAMENTALE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "MEDIA",
+            "rosso": "PICCOLA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "SUPERIORE",
+            "rosso": "INFERIORE",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "MATERNA",
+          "GUIDA",
+          "ELEMENTARE",
+          "MEDIA",
+          "SUPERIORE"
+        ],
+        "soluzione_finale": "SCUOLA",
+        "nota": "Le cinque parole si legano a SCUOLA: scuola materna, scuola guida, scuola elementare, scuola media, scuola superiore."
+      },
+      {
+        "id": "ghigliottina-bambini-05",
+        "titolo": "Ghigliottina: questione di tempo",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "LIBERO",
+            "rosso": "OCCUPATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "PERSO",
+            "rosso": "TROVATO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "PIENO",
+            "rosso": "VUOTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DETERMINATO",
+            "rosso": "PRECISO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "STRETTO",
+            "rosso": "LARGO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "LIBERO",
+          "PERSO",
+          "PIENO",
+          "DETERMINATO",
+          "STRETTO"
+        ],
+        "soluzione_finale": "TEMPO",
+        "nota": "Le cinque parole si legano a TEMPO: tempo libero, tempo perso, tempo pieno, tempo determinato, tempo stretto."
+      }
+    ]
+  }
+}

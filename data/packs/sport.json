@@ -1,0 +1,1041 @@
+{
+  "schema": 1,
+  "id": "sport",
+  "name": "Sport",
+  "version": "1.0.0",
+  "releasedAt": "2026-12-29",
+  "license": "CC BY-SA 4.0",
+  "language": "it-IT",
+  "description": "Calcio, pallavolo, atletica, montagna e sport d'acqua: frasi celebri, sport da indovinare, pacchi e ghigliottine per chi vive di campo e di palestra.",
+  "assets": [],
+  "fasi": {
+    "ruota": [
+      {
+        "id": "ruota-sport-1",
+        "categoria": "Modo di dire",
+        "frase": "A PASSO DI CARICA",
+        "suggerimento": "Andare molto veloci, come un cavallo al galoppo.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-sport-2",
+        "categoria": "Sport",
+        "frase": "FARE SQUADRA",
+        "suggerimento": "Giocare insieme per un obiettivo comune.",
+        "punti_consonante": 100,
+        "costo_vocale": 50
+      },
+      {
+        "id": "ruota-sport-3",
+        "categoria": "Proverbio sportivo",
+        "frase": "LA VITTORIA HA MOLTI PADRI",
+        "suggerimento": "Quando una squadra vince, tutti vogliono prenderne il merito.",
+        "punti_consonante": 250,
+        "costo_vocale": 125
+      },
+      {
+        "id": "ruota-sport-4",
+        "categoria": "Sport",
+        "frase": "IL CAMPO È DI TUTTI",
+        "suggerimento": "Nello sport c'è posto per ognuno, senza esclusioni.",
+        "punti_consonante": 150,
+        "costo_vocale": 75
+      },
+      {
+        "id": "ruota-sport-5",
+        "categoria": "Sport",
+        "frase": "TESTA E CUORE IN CAMPO",
+        "suggerimento": "Dare tutto con la mente e con i sentimenti.",
+        "punti_consonante": 200,
+        "costo_vocale": 100
+      }
+    ],
+    "catena": [
+      {
+        "id": "catena-sport-1",
+        "titolo": "Sport con la palla",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "PALLAVOLO",
+            "categoria": "Sport",
+            "indizio": "Si gioca in due squadre con una rete e una palla.",
+            "vietate": [
+              "rete",
+              "palla",
+              "squadre"
+            ]
+          },
+          {
+            "parola": "BASKET",
+            "categoria": "Sport",
+            "indizio": "Si segna infilando la palla in un canestro.",
+            "vietate": [
+              "canestro",
+              "palla",
+              "rimbalzo"
+            ]
+          },
+          {
+            "parola": "RUGBY",
+            "categoria": "Sport",
+            "indizio": "Si gioca con una palla ovale e si corre con le mani.",
+            "vietate": [
+              "ovale",
+              "meta",
+              "placcaggio"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-sport-2",
+        "titolo": "Sport d'acqua",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "NUOTO",
+            "categoria": "Sport",
+            "indizio": "Si pratica in piscina o in mare, a stile libero o dorso.",
+            "vietate": [
+              "piscina",
+              "mare",
+              "braccia"
+            ]
+          },
+          {
+            "parola": "VELA",
+            "categoria": "Sport",
+            "indizio": "Si pratica sul mare sfruttando il vento.",
+            "vietate": [
+              "vento",
+              "barca",
+              "mare"
+            ]
+          },
+          {
+            "parola": "CANOTTAGGIO",
+            "categoria": "Sport",
+            "indizio": "In barca con i remi, in coppia o in squadra.",
+            "vietate": [
+              "remi",
+              "barca",
+              "fiume"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-sport-3",
+        "titolo": "Sport in montagna",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "SCI",
+            "categoria": "Sport",
+            "indizio": "Si scende sulla neve con due assi ai piedi.",
+            "vietate": [
+              "neve",
+              "piste",
+              "inverno"
+            ]
+          },
+          {
+            "parola": "ARRAMPICATA",
+            "categoria": "Sport",
+            "indizio": "Si sale su una parete usando mani e piedi.",
+            "vietate": [
+              "parete",
+              "roccia",
+              "corda"
+            ]
+          },
+          {
+            "parola": "TREKKING",
+            "categoria": "Sport",
+            "indizio": "Camminata lunga tra sentieri e montagne.",
+            "vietate": [
+              "cammino",
+              "sentiero",
+              "zaino"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-sport-4",
+        "titolo": "Attrezzi e luoghi",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "PALESTRA",
+            "categoria": "Luogo",
+            "indizio": "Si allenano forza e resistenza con macchine e pesi.",
+            "vietate": [
+              "pesi",
+              "allenamento",
+              "palestra"
+            ]
+          },
+          {
+            "parola": "STADIO",
+            "categoria": "Luogo",
+            "indizio": "Grande impianto con tribune dove si giocano le partite.",
+            "vietate": [
+              "partita",
+              "tribune",
+              "tifo"
+            ]
+          },
+          {
+            "parola": "PISCINA",
+            "categoria": "Luogo",
+            "indizio": "Vasca d'acqua dove si nuota o si gioca a pallanuoto.",
+            "vietate": [
+              "acqua",
+              "vasca",
+              "nuoto"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catena-sport-5",
+        "titolo": "Parole del calcio",
+        "durata": 60,
+        "passi": [
+          {
+            "parola": "ARBITRO",
+            "categoria": "Calcio",
+            "indizio": "Fischia falli e assegna i cartellini.",
+            "vietate": [
+              "fischietto",
+              "fallo",
+              "cartellino"
+            ]
+          },
+          {
+            "parola": "PORTIERE",
+            "categoria": "Calcio",
+            "indizio": "È l'unico che può prendere la palla con le mani.",
+            "vietate": [
+              "mani",
+              "rete",
+              "guanti"
+            ]
+          },
+          {
+            "parola": "TIFOSO",
+            "categoria": "Calcio",
+            "indizio": "Segue la squadra e canta dagli spalti.",
+            "vietate": [
+              "spalti",
+              "squadra",
+              "cori"
+            ]
+          }
+        ]
+      }
+    ],
+    "pacchi": [
+      {
+        "id": "pacchi-sport-01",
+        "titolo": "La partita di calcio",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Gol segnato su calcio d'angolo"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Parata spettacolare del portiere"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Cartellino giallo per proteste"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Rigore calciato all'incrocio"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Palo colpito a porta vuota"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Numero di classe in dribbling"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Triplice fischio finale"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Fuorigioco segnalato"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Vittoria al novantesimo"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Autogol sfortunato"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-sport-01-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 7 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 7,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-01-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 6 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 6,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-01-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un trofeo o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-sport-02",
+        "titolo": "Il torneo di pallavolo",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Battuta vincente"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Muro a due mani"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Palla mandata in rete"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Schiacciata potente"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Ricezione fuori posto"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Set vinto con un ace"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Palleggio perfetto"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Doppio fallo in battuta"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Tie-break vinto"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Pallonetto che cade fuori"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-sport-02-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 8 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 8,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-02-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 7 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 7,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-02-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un trofeo o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-sport-03",
+        "titolo": "La gara di atletica",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Partenza scattante dai blocchi"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Corsa velocissima in curva"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Falsa partenza"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Testa d'oro sul traguardo"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Scarpa slacciata"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Staffetta senza errori"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Record personale migliorato"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Fatica a metà gara"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Medaglia d'oro"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Corsia sbagliata alla partenza"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-sport-03-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 9 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 9,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-03-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 8 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 8,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-03-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un trofeo o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-sport-04",
+        "titolo": "La settimana in palestra",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Riscaldamento completo"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Nuovo record di flessioni"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Muscoli indolenziti"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Sessione di stretching"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Borraccia dimenticata"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Allenamento di gruppo"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Pesi rimessi a posto"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Corda rotta durante il salto"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 9,
+            "descrizione": "Obiettivo settimanale raggiunto"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Sveglia puntata troppo tardi"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-sport-04-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 10 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 10,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-04-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 9 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 9,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-04-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un trofeo o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 11,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pacchi-sport-05",
+        "titolo": "La giornata sulla neve",
+        "pacchi": [
+          {
+            "numero": 1,
+            "tipo": "bonus",
+            "punti": 6,
+            "descrizione": "Discesa pulita"
+          },
+          {
+            "numero": 2,
+            "tipo": "bonus",
+            "punti": 5,
+            "descrizione": "Neve fresca e sole"
+          },
+          {
+            "numero": 3,
+            "tipo": "malus",
+            "punti": 3,
+            "descrizione": "Sci incrociati"
+          },
+          {
+            "numero": 4,
+            "tipo": "bonus",
+            "punti": 8,
+            "descrizione": "Curva perfetta"
+          },
+          {
+            "numero": 5,
+            "tipo": "malus",
+            "punti": 2,
+            "descrizione": "Guanto caduto sullo skilift"
+          },
+          {
+            "numero": 6,
+            "tipo": "bonus",
+            "punti": 7,
+            "descrizione": "Cioccolata calda in baita"
+          },
+          {
+            "numero": 7,
+            "tipo": "bonus",
+            "punti": 4,
+            "descrizione": "Slalom tra i paletti"
+          },
+          {
+            "numero": 8,
+            "tipo": "malus",
+            "punti": 4,
+            "descrizione": "Neve nelle scarpe"
+          },
+          {
+            "numero": 9,
+            "tipo": "bonus",
+            "punti": 10,
+            "descrizione": "Snowboard sul half-pipe"
+          },
+          {
+            "numero": 10,
+            "tipo": "malus",
+            "punti": 5,
+            "descrizione": "Caduta seduta sulla neve"
+          }
+        ],
+        "offerte": [
+          {
+            "id": "pacchi-sport-05-offerta-1",
+            "titolo": "Offerta del Dottore",
+            "testo": "Il Dottore offre 11 punti subito se rinunci al prossimo pacco. Accetti?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 11,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 2,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-05-offerta-2",
+            "titolo": "Scambio alla pari",
+            "testo": "Rubi 10 punti alla squadra in testa al tabellone. Affare fatto?",
+            "accetta": {
+              "tipo": "trasferisci",
+              "valore": 10,
+              "bersaglio": "leader_avversario"
+            },
+            "rifiuta": {
+              "tipo": "nulla",
+              "valore": 0,
+              "bersaglio": "squadra"
+            }
+          },
+          {
+            "id": "pacchi-sport-05-offerta-3",
+            "titolo": "Pacco misterioso",
+            "testo": "Un pacco extra sigillato: può nascondere un trofeo o una beffa. Lo apri?",
+            "accetta": {
+              "tipo": "aggiungi",
+              "valore": 12,
+              "bersaglio": "squadra"
+            },
+            "rifiuta": {
+              "tipo": "sottrai",
+              "valore": 3,
+              "bersaglio": "squadra"
+            }
+          }
+        ]
+      }
+    ],
+    "ghigliottina": [
+      {
+        "id": "ghigliottina-sport-01",
+        "titolo": "Ghigliottina: con la palla",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "AL VOLO",
+            "rosso": "A TERRA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "AL BALZO",
+            "rosso": "AL SALTO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI NEVE",
+            "rosso": "DI SABBIA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "MEDICINALE",
+            "rosso": "VELENOSA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "AL CANESTRO",
+            "rosso": "AL CIELO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "AL VOLO",
+          "AL BALZO",
+          "DI NEVE",
+          "MEDICINALE",
+          "AL CANESTRO"
+        ],
+        "soluzione_finale": "PALLA",
+        "nota": "Le cinque parole si legano a PALLA: palla al volo, palla al balzo, palla di neve, palla medicinale, palla al canestro."
+      },
+      {
+        "id": "ghigliottina-sport-02",
+        "titolo": "Ghigliottina: prendere al volo",
+        "montepremi": 100,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "DA PESCA",
+            "rosso": "DA CUCINA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "A MAGLIE",
+            "rosso": "A PUNTI",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI SICUREZZA",
+            "rosso": "DI PERICOLO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DI SALVATAGGIO",
+            "rosso": "DI PERDIZIONE",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "DELLA PORTA",
+            "rosso": "DEL SOFFITTO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "DA PESCA",
+          "A MAGLIE",
+          "DI SICUREZZA",
+          "DI SALVATAGGIO",
+          "DELLA PORTA"
+        ],
+        "soluzione_finale": "RETE",
+        "nota": "Le cinque parole si legano a RETE: rete da pesca, rete a maglie, rete di sicurezza, rete di salvataggio, rete della porta."
+      },
+      {
+        "id": "ghigliottina-sport-03",
+        "titolo": "Ghigliottina: il campo da gioco",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "SPORTIVO",
+            "rosso": "SCOLASTICO",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DA TENNIS",
+            "rosso": "DA CUCINA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI GOLF",
+            "rosso": "DI PESCA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DI GARA",
+            "rosso": "DI FESTA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "DI ALLENAMENTO",
+            "rosso": "DI RIPOSO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "SPORTIVO",
+          "DA TENNIS",
+          "DI GOLF",
+          "DI GARA",
+          "DI ALLENAMENTO"
+        ],
+        "soluzione_finale": "CAMPO",
+        "nota": "Le cinque parole si legano a CAMPO: campo sportivo, campo da tennis, campo di golf, campo di gara, campo di allenamento."
+      },
+      {
+        "id": "ghigliottina-sport-04",
+        "titolo": "Ghigliottina: si parte",
+        "montepremi": 150,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "CICLABILE",
+            "rosso": "TELEFONICA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "DI SCI",
+            "rosso": "DI LANA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI PATRINAGGIO",
+            "rosso": "DI POESIA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "DI ATLETICA",
+            "rosso": "DI CUCINA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "DI DANZA",
+            "rosso": "DI PITTURA",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "CICLABILE",
+          "DI SCI",
+          "DI PATRINAGGIO",
+          "DI ATLETICA",
+          "DI DANZA"
+        ],
+        "soluzione_finale": "PISTA",
+        "nota": "Le cinque parole si legano a PISTA: pista ciclabile, pista da sci, pista di pattinaggio, pista di atletica, pista da ballo."
+      },
+      {
+        "id": "ghigliottina-sport-05",
+        "titolo": "Ghigliottina: giocare insieme",
+        "montepremi": 200,
+        "coppie": [
+          {
+            "numero": 1,
+            "blu": "NAZIONALE",
+            "rosso": "SCOLASTICA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 2,
+            "blu": "AVVERSARIA",
+            "rosso": "AMICA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 3,
+            "blu": "DI CASA",
+            "rosso": "DI CAMPAGNA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 4,
+            "blu": "IN TRASFERTA",
+            "rosso": "IN VACANZA",
+            "corretta": "blu"
+          },
+          {
+            "numero": 5,
+            "blu": "DI RISERVA",
+            "rosso": "DI FERRO",
+            "corretta": "blu"
+          }
+        ],
+        "indizi": [
+          "NAZIONALE",
+          "AVVERSARIA",
+          "DI CASA",
+          "IN TRASFERTA",
+          "DI RISERVA"
+        ],
+        "soluzione_finale": "SQUADRA",
+        "nota": "Le cinque parole si legano a SQUADRA: squadra nazionale, squadra avversaria, squadra di casa, squadra in trasferta, squadra di riserva."
+      }
+    ]
+  }
+}

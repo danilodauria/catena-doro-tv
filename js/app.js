@@ -25,6 +25,8 @@
   const AUTHOR = "Danilo D'Auria";
   const EDITION = "CATENA D'ORO: TV Party Edition";
   /* Partita in corso salvata sul dispositivo per riprenderla dopo un ricaricamento. */
+  const TOURNAMENT_KEY = 'catena-doro-torneo';
+  const TOURNAMENT_MAX_HISTORY = 20;
   const RESUME_KEY = 'catena-doro-partita';
   const RESUME_VERSION = 1;
   const RESUME_MAX_AGE = 24 * 60 * 60 * 1000;
@@ -56,6 +58,8 @@
     sw: null,
     updateReport: null,
     installing: {},
+    preparing: null,
+    tournament: null,
     offlineOpen: false,
     guideOpen: false,
     audioHandle: null,
@@ -355,13 +359,14 @@
     renderHostPacks();
     updatePackReminder();
     buildHostAudioOptions();
+    renderPrepareButtons();
     if (state.offlineOpen) {
       await renderOfflinePanel();
     }
   }
 
   function installedCoreVersion() {
-    return Storage.CORE_VERSION || '1.11.7';
+    return Storage.CORE_VERSION || '1.12.0';
   }
 
   function renderVersions() {
@@ -415,7 +420,7 @@
     if (!records.length) {
       host.innerHTML =
         '<div class="empty-state">' +
-        '<p>Nessun pacchetto quiz installato su questo dispositivo. Apri <strong>Gestione Offline</strong> e scarica i pacchetti gratuiti (Base, Cinema &amp; TV, Cultura Generale, Musicale): bastano pochi secondi.</p>' +
+        '<p>Nessun pacchetto quiz installato su questo dispositivo. Premi <strong>Prepara il gioco</strong> (o apri <strong>Gestione Offline</strong>) e scarica i pacchetti gratuiti del catalogo: bastano pochi secondi.</p>' +
         '<button class="btn btn--primary btn--sm" type="button" data-host-action="open-offline">Installa i pacchetti</button>' +
         '</div>';
       return;
@@ -594,6 +599,255 @@
   }
 
   /* --------------------------------------------------------------------------
+   *  Prepara il gioco: scarica in sequenza i quiz mancanti o da aggiornare
+   * ------------------------------------------------------------------------ */
+
+  function packsToPrepare() {
+    const entries = state.catalog && Array.isArray(state.catalog.packs) ? state.catalog.packs : [];
+    return entries.filter(function (entry) {
+      const status = catalogPackStatus(entry);
+      return status.key === 'missing' || status.key === 'update';
+    });
+  }
+
+  function renderPrepareButtons() {
+    const busy = Boolean(state.preparing);
+    const todo = packsToPrepare();
+    $$('[data-prepare-packs]').forEach(function (button) {
+      if (busy) {
+        button.disabled = true;
+        button.textContent = 'Preparazione ' + state.preparing.done + '/' + state.preparing.total +
+          (state.preparing.current ? ' · ' + state.preparing.current : '');
+      } else {
+        button.disabled = todo.length === 0 || !state.catalog;
+        button.textContent = !state.catalog
+          ? 'Prepara il gioco'
+          : todo.length
+            ? 'Prepara il gioco (' + todo.length + ' quiz)'
+            : 'Quiz già pronti';
+      }
+    });
+  }
+
+  async function prepareAllPacks() {
+    if (state.preparing) {
+      return;
+    }
+    if (!state.catalog) {
+      toast('Catalogo non disponibile: collegati a internet e riprova.', 'error');
+      return;
+    }
+    const todo = packsToPrepare();
+    if (!todo.length) {
+      toast('Tutti i quiz sono già pronti sul dispositivo.', 'success');
+      renderPrepareButtons();
+      return;
+    }
+    if (navigator.onLine === false) {
+      toast('Sei offline: collegati a internet per scaricare i quiz.', 'error');
+      return;
+    }
+    state.preparing = { done: 0, total: todo.length, current: '' };
+    let currentId = null;
+    renderPrepareButtons();
+    sfx('click');
+    try {
+      for (let i = 0; i < todo.length; i++) {
+        const entry = todo[i];
+        currentId = entry.id;
+        state.preparing.current = entry.name || entry.id;
+        state.installing[entry.id] = 'Preparazione del download…';
+        renderPrepareButtons();
+        if (state.offlineOpen) {
+          renderOfflinePacks();
+        }
+        await Storage.installPack(entry, function (progress) {
+          state.installing[entry.id] = (progress && progress.message) || 'Download in corso…';
+          renderPrepareButtons();
+          if (state.offlineOpen) {
+            renderOfflinePacks();
+          }
+        });
+        delete state.installing[entry.id];
+        currentId = null;
+        state.preparing.done = i + 1;
+        renderPrepareButtons();
+        if (state.offlineOpen) {
+          renderOfflinePacks();
+        }
+      }
+      await loadData();
+      toast('Quiz pronti: ' + todo.length + ' pacchetti installati. Ora puoi giocare anche senza internet.', 'success');
+      sfx('correct');
+      if (state.offlineOpen) {
+        await renderOfflinePanel();
+      }
+    } catch (error) {
+      if (currentId) {
+        delete state.installing[currentId];
+      }
+      await loadData();
+      toast('Download interrotto: ' + (error && error.message ? error.message : String(error)) + '. Premi di nuovo «Prepara il gioco» per riprovare.', 'error');
+      sfx('wrong');
+    } finally {
+      state.preparing = null;
+      renderPrepareButtons();
+      if (state.offlineOpen) {
+        renderOfflinePacks();
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   *  Torneo: punti cumulativi su più partite (salvati sul dispositivo)
+   * ------------------------------------------------------------------------ */
+
+  function loadTournament() {
+    try {
+      if (!window.localStorage) {
+        return null;
+      }
+      const raw = window.localStorage.getItem(TOURNAMENT_KEY);
+      if (!raw) {
+        return null;
+      }
+      const data = JSON.parse(raw);
+      if (!data || data.v !== 1 || typeof data.name !== 'string' || !data.name.trim() || !Array.isArray(data.players)) {
+        window.localStorage.removeItem(TOURNAMENT_KEY);
+        return null;
+      }
+      return {
+        v: 1,
+        name: data.name.trim(),
+        createdAt: data.createdAt || Date.now(),
+        updatedAt: data.updatedAt || Date.now(),
+        players: data.players
+          .filter(function (p) { return p && typeof p.name === 'string'; })
+          .map(function (p) {
+            return { name: p.name, points: Math.max(0, Number(p.points) || 0), games: Math.max(0, Number(p.games) || 0) };
+          }),
+        history: Array.isArray(data.history) ? data.history.slice(0, TOURNAMENT_MAX_HISTORY) : []
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveTournament() {
+    try {
+      if (window.localStorage && state.tournament) {
+        window.localStorage.setItem(TOURNAMENT_KEY, JSON.stringify(state.tournament));
+      }
+    } catch (error) {
+      /* memoria piena: il torneo resta valido per questa sessione */
+    }
+  }
+
+  function removeTournament() {
+    state.tournament = null;
+    try {
+      if (window.localStorage) {
+        window.localStorage.removeItem(TOURNAMENT_KEY);
+      }
+    } catch (error) {
+      /* ignora */
+    }
+  }
+
+  function renderTorneoButtons() {
+    const t = state.tournament;
+    const label = t ? 'Torneo: ' + (t.name.length > 18 ? t.name.slice(0, 17) + '…' : t.name) : 'Torneo';
+    $$('[data-open-torneo]').forEach(function (button) {
+      button.textContent = label;
+    });
+  }
+
+  function recordTournamentGame(players, mode) {
+    if (!state.tournament || !Array.isArray(players) || !players.length) {
+      return;
+    }
+    const t = state.tournament;
+    const scores = players.map(function (p) {
+      return {
+        name: String((p && p.name) || '').trim() || 'Giocatore',
+        score: Math.max(0, Number(p && p.score) || 0)
+      };
+    });
+    scores.forEach(function (item) {
+      let row = t.players.find(function (p) {
+        return p.name.toLowerCase() === item.name.toLowerCase();
+      });
+      if (!row) {
+        row = { name: item.name, points: 0, games: 0 };
+        t.players.push(row);
+      }
+      row.points += item.score;
+      row.games += 1;
+    });
+    t.history = [{
+      at: Date.now(),
+      mode: mode === 'table' ? 'Tavolo unico' : 'TV + telefoni',
+      scores: scores.slice().sort(function (a, b) { return b.score - a.score; })
+    }].concat(t.history).slice(0, TOURNAMENT_MAX_HISTORY);
+    t.updatedAt = Date.now();
+    saveTournament();
+    renderTorneoButtons();
+    const modal = $('#modal-torneo');
+    if (modal && !modal.hidden) {
+      renderTorneoPanel();
+    }
+    toast('Torneo «' + t.name + '»: punti aggiornati.', 'success');
+  }
+
+  function renderTorneoPanel() {
+    const body = $('#torneo-body');
+    if (!body) {
+      return;
+    }
+    const t = state.tournament;
+    if (!t) {
+      body.innerHTML =
+        '<p class="panel__text">Il torneo somma i punti di più partite sullo stesso dispositivo. Scrivi un nome, gioca una partita (TV + telefoni oppure Tavolo unico) e alla premiazione i punti si aggiungono da soli ai giocatori o alle squadre con lo stesso nome. Nessun account, nessun server: resta tutto in questo browser.</p>' +
+        '<div class="controller-form torneo-setup">' +
+        '<label for="torneo-nome">Nome del torneo</label>' +
+        '<input class="field-input" id="torneo-nome" type="text" maxlength="30" placeholder="Es. Serata del venerdì" autocomplete="off" aria-describedby="torneo-help">' +
+        '</div>' +
+        '<div class="row"><button class="btn btn--primary" type="button" data-torneo-action="start">Inizia torneo</button></div>' +
+        '<p class="fineprint" id="torneo-help" style="margin-top: 10px;">Puoi iniziare il torneo prima o durante una partita: i punti della partita in corso contano se il torneo è attivo quando la partita finisce.</p>';
+      return;
+    }
+    const ranking = t.players.slice().sort(function (a, b) {
+      return b.points - a.points || a.name.localeCompare(b.name);
+    });
+    const standings = ranking.length
+      ? '<ol class="torneo-standings">' + ranking.map(function (p, index) {
+          return '<li class="torneo-row"' + (index === 0 ? ' is-first' : '') + '>' +
+            '<span class="torneo-row__pos">' + (index + 1) + '°</span>' +
+            '<span class="torneo-row__name">' + escapeHtml(p.name) + '</span>' +
+            '<span class="torneo-row__meta">' + p.games + (p.games === 1 ? ' partita' : ' partite') + '</span>' +
+            '<strong class="torneo-row__pts">' + p.points + ' punti</strong>' +
+            '</li>';
+        }).join('') + '</ol>'
+      : '<p class="panel__text">Nessuna partita registrata. Inizia una partita: al termine i punti compariranno qui.</p>';
+    const recent = t.history.slice(0, 4).map(function (game) {
+      return '<li><span class="fineprint">' + formatDate(game.at) + ' · ' + escapeHtml(game.mode) + '</span><br>' +
+        game.scores.map(function (s) { return escapeHtml(s.name) + ' ' + s.score; }).join(' · ') + '</li>';
+    }).join('');
+    body.innerHTML =
+      '<div class="torneo-head">' +
+      '<span class="badge badge--green">In corso</span>' +
+      '<strong>' + escapeHtml(t.name) + '</strong>' +
+      '<span class="fineprint">' + t.history.length + (t.history.length === 1 ? ' partita' : ' partite') + ' · aggiornato ' + formatDate(t.updatedAt) + '</span>' +
+      '</div>' +
+      standings +
+      (recent ? '<div class="torneo-history"><h3>Ultime partite</h3><ul>' + recent + '</ul></div>' : '') +
+      '<div class="row torneo-actions">' +
+      '<button class="btn btn--ghost btn--sm" type="button" data-torneo-action="reset">Azzera punti</button>' +
+      '<button class="btn btn--danger btn--sm" type="button" data-torneo-action="close">Chiudi torneo</button>' +
+      '</div>';
+  }
+
+  /* --------------------------------------------------------------------------
    *  Modale Gestione Offline
    * ------------------------------------------------------------------------ */
 
@@ -621,6 +875,9 @@
       if (Guide) {
         Guide.ensureFresh({}).then(renderGuidePanel);
       }
+    }
+    if (id === 'modal-torneo') {
+      renderTorneoPanel();
     }
     sfx('nav');
   }
@@ -925,6 +1182,7 @@
       state.catalog = report.catalog;
       state.updateReport = report;
       state.records = await Storage.getPackRecords();
+      renderPrepareButtons();
       const updates = (report.catalog.packs || []).filter(function (entry) {
         const status = catalogPackStatus(entry);
         return status.key === 'update' || status.key === 'missing';
@@ -1087,6 +1345,15 @@
     if (regen) {
       regen.disabled = Boolean(info.busy);
       regen.textContent = info.busy ? 'Rigenerazione in corso…' : 'Rigenera ora';
+    }
+    const core = state.catalog && state.catalog.core ? state.catalog.core : null;
+    const newsVersion = $('#news-version');
+    if (newsVersion) {
+      newsVersion.textContent = core && core.version ? 'v' + core.version : '—';
+    }
+    const newsNotes = $('#news-notes');
+    if (newsNotes) {
+      newsNotes.textContent = (core && core.notes) || 'Nessuna nota per questa versione.';
     }
   }
 
@@ -1446,6 +1713,9 @@
         return;
       }
       if (key === 'Escape') {
+        if (event.defaultPrevented) {
+          return;
+        }
         if (isKeyboardOpen()) {
           event.preventDefault();
           closeModal('modal-keyboard');
@@ -1659,6 +1929,82 @@
     $('#btn-offline-open').addEventListener('click', function () {
       openModal('modal-offline');
     });
+    const openHelp = function () {
+      openModal('modal-help');
+    };
+    const helpTop = $('#btn-help-open');
+    if (helpTop) {
+      helpTop.addEventListener('click', openHelp);
+    }
+    const helpHome = $('#btn-home-help');
+    if (helpHome) {
+      helpHome.addEventListener('click', openHelp);
+    }
+    $$('[data-open-torneo]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        sfx('select');
+        openModal('modal-torneo');
+      });
+    });
+    $$('[data-prepare-packs]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        prepareAllPacks();
+      });
+    });
+    ['help', 'torneo'].forEach(function (name) {
+      const modal = document.getElementById('modal-' + name);
+      if (!modal) {
+        return;
+      }
+      modal.addEventListener('click', function (event) {
+        if (event.target && event.target.getAttribute && event.target.getAttribute('data-close') === name) {
+          closeModal('modal-' + name);
+        }
+      });
+    });
+    const torneoBody = $('#torneo-body');
+    if (torneoBody) {
+      torneoBody.addEventListener('click', function (event) {
+        const button = event.target && event.target.closest ? event.target.closest('[data-torneo-action]') : null;
+        if (!button) {
+          return;
+        }
+        const action = button.getAttribute('data-torneo-action');
+        if (action === 'start') {
+          const input = $('#torneo-nome');
+          const name = ((input && input.value) || '').trim();
+          if (!name) {
+            toast('Scrivi un nome per il torneo.', 'error');
+            if (input) {
+              input.focus();
+            }
+            return;
+          }
+          state.tournament = { v: 1, name: name.slice(0, 30), createdAt: Date.now(), updatedAt: Date.now(), players: [], history: [] };
+          saveTournament();
+          renderTorneoPanel();
+          renderTorneoButtons();
+          sfx('correct');
+          toast('Torneo «' + state.tournament.name + '» iniziato: gioca una partita e i punti si sommeranno da soli.', 'success');
+        } else if (action === 'reset') {
+          if (state.tournament && window.confirm('Azzerare i punti del torneo «' + state.tournament.name + '»? Il nome resta.')) {
+            state.tournament.players = [];
+            state.tournament.history = [];
+            state.tournament.updatedAt = Date.now();
+            saveTournament();
+            renderTorneoPanel();
+            toast('Punti del torneo azzerati.', 'success');
+          }
+        } else if (action === 'close') {
+          if (state.tournament && window.confirm('Chiudere il torneo «' + state.tournament.name + '»? I punti salvati andranno persi.')) {
+            removeTournament();
+            renderTorneoPanel();
+            renderTorneoButtons();
+            toast('Torneo chiuso.', 'success');
+          }
+        }
+      });
+    }
 
     $('#modal-guide').addEventListener('click', function (event) {
       if (event.target && event.target.getAttribute && event.target.getAttribute('data-close') === 'guide') {
@@ -1671,17 +2017,18 @@
       }
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        if (state.connectOpen) {
-          event.preventDefault();
-          closeConnectScreen();
-          return;
-        }
-        if (state.offlineOpen) {
-          closeModal('modal-offline');
-        } else if (state.guideOpen) {
-          closeModal('modal-guide');
-        }
+      if (event.key !== 'Escape') {
+        return;
+      }
+      if (state.connectOpen) {
+        event.preventDefault();
+        closeConnectScreen();
+        return;
+      }
+      const dialog = openDialog();
+      if (dialog) {
+        event.preventDefault();
+        closeModal(dialog.id);
       }
     });
 
@@ -2703,6 +3050,7 @@
   }
 
   function attachHostSession(game, resumed) {
+    let torneoRecorded = false;
     state.hostSession = GameUi.createSession({
       mode: 'host',
       game: game,
@@ -2713,6 +3061,10 @@
         broadcastHostLobby();
         updateNeura(st);
         saveResumeSnapshot('host', false);
+        if (st && st.phase === 'ending' && st.finished && !torneoRecorded) {
+          torneoRecorded = true;
+          recordTournamentGame(st.players, 'host');
+        }
       },
       onEnded: function (publicState, reason) {
         if (!reason) {
@@ -3329,6 +3681,7 @@
   }
 
   function attachTableSession(game, resumed) {
+    let torneoRecorded = false;
     state.tableSession = GameUi.createSession({
       mode: 'table',
       game: game,
@@ -3339,6 +3692,10 @@
       onState: function (st) {
         updateNeura(st);
         saveResumeSnapshot('table', false);
+        if (st && st.phase === 'ending' && st.finished && !torneoRecorded) {
+          torneoRecorded = true;
+          recordTournamentGame(st.players, 'table');
+        }
       },
       onEnded: function (publicState, reason) {
         if (reason === 'restart') {
@@ -3434,6 +3791,8 @@
     renderOnlinePill();
     renderAudioPill();
     renderVersions();
+    state.tournament = loadTournament();
+    renderTorneoButtons();
 
     try {
       await Storage.init();

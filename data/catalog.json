@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.11.7",
-    "releasedAt": "2026-12-28",
+    "version": "1.12.0",
+    "releasedAt": "2026-12-29",
     "serviceWorker": "./sw.js",
-    "notes": "Compatibilita Smart TV: se il browser interno e troppo vecchio, il gioco mostra un messaggio chiaro con le soluzioni (Fire TV Stick, dispositivo HDMI, Cast o specchio schermo) invece di restare fermo sulla rotellina. Guide e README spiegano quali TV funzionano. Restano la ripresa automatica della partita, pausa, timer regolabile, schermata «Collegati», schermo sempre acceso e segnale di nuova domanda. PDF rigenerati."
+    "notes": "Prepara il gioco con un solo tocco: scarica tutti i quiz mancanti. Tre nuovi pacchetti (Bambini e Famiglia, Sport, Enogastronomia). Torneo su piu serate con punti cumulativi salvati sul dispositivo. Guida essenziale in-app, riquadro «Novita di questa versione», pagina di compatibilita TV senza JavaScript e anteprima del link quando si condivide il gioco. PDF rigenerati."
   },
   "guides": {
     "completa": {
@@ -116,6 +116,78 @@
         "riconosci"
       ],
       "description": "Quiz musicale in stile gioco da tavolo e sfida a pulsanti: 28 brani originali sintetizzati con la Web Audio API (anni '60-'10), la pagina Riconosci (cantanti, attori e film musicali) e la linea del tempo."
+    },
+    {
+      "id": "bambini",
+      "name": "Bambini e Famiglia",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-29",
+      "file": "./data/packs/bambini.json",
+      "bytes": 28282,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "bambini",
+        "famiglia",
+        "fiabe",
+        "giochi",
+        "merende"
+      ],
+      "description": "Fiabe, giochi, merende e famiglia: domande semplici e allegre pensate per giocare insieme ai più piccoli, da 6 anni in su con un adulto che legge."
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-29",
+      "file": "./data/packs/sport.json",
+      "bytes": 28512,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "calcio",
+        "pallavolo",
+        "atletica",
+        "montagna",
+        "sport d'acqua"
+      ],
+      "description": "Calcio, pallavolo, atletica, montagna e sport d'acqua: frasi celebri, sport da indovinare, pacchi e ghigliottine per chi vive di campo e di palestra."
+    },
+    {
+      "id": "enogastronomia",
+      "name": "Enogastronomia",
+      "version": "1.0.0",
+      "releasedAt": "2026-12-29",
+      "file": "./data/packs/enogastronomia.json",
+      "bytes": 28932,
+      "minCoreVersion": "1.0.0",
+      "license": "CC BY-SA 4.0",
+      "sets": {
+        "ruota": 5,
+        "catena": 5,
+        "pacchi": 5,
+        "ghigliottina": 5
+      },
+      "tags": [
+        "cucina",
+        "vino",
+        "dolci",
+        "caffè",
+        "mercato"
+      ],
+      "description": "Dalla pasta al caffè, dal mercato alla cantina: sapori, piatti tipici, ingredienti e detti a tavola per le serate tra buongustai."
     }
   ]
 }

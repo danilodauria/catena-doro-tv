@@ -372,11 +372,11 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       },
       {
         title: 'Scarica i pacchetti quiz che vuoi usare',
-        text: 'Esempio: Pacchetto Base, Cinema & TV, Cultura Generale e Pacchetto Musicale. Ogni pacchetto si salva in memoria (IndexedDB) e nella cache del Service Worker: da quel momento non serve più internet.'
+        text: 'Il modo più rapido è il pulsante Prepara il gioco nella Home: scarica in un tocco tutti i quiz mancanti. In alternativa apri Gestione Offline e scegli i singoli pacchetti: Base, Cinema & TV, Cultura Generale, Musicale, Bambini e Famiglia, Sport, Enogastronomia. Ogni pacchetto si salva in memoria (IndexedDB) e nella cache del Service Worker: da quel momento non serve più internet.'
       },
       {
-        title: 'Apri la guida PDF',
-        text: 'Dallo stesso pannello o dal pulsante "Guida" apri il Libretto completo o la Guida rapida: puoi vederli a schermo, scaricarli e stamparli. Si rigenerano da soli quando installi, aggiorni o elimini un quiz o aggiorni il motore.'
+        title: 'Apri la guida PDF o l\'aiuto rapido',
+        text: 'Dallo stesso pannello o dal pulsante "Guida" apri il Libretto completo o la Guida rapida: puoi vederli a schermo, scaricarli e stamparli. Si rigenerano da soli quando installi, aggiorni o elimini un quiz o aggiorni il motore. Il pulsante Aiuto nella barra in alto apre la guida essenziale dentro il gioco, anche offline; il pannello Guida mostra anche il riquadro Novità di questa versione.'
       },
       {
         title: 'Scegli lo schermo TV e avvia la partita',
@@ -724,6 +724,17 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       { title: 'Con bambini piccoli', text: 'Un adulto fa da lettore per le domande scritte; le fasi Ruota, Intesa e Giradischi d\'Oro sono le piu adatte perche si basano su ascolto e parole semplici.' },
       { title: 'Fair play', text: 'Una sola risposta per turno, niente suggerimenti fuori dalle regole, il conduttore e arbitro e le sue decisioni sono definitive. Chi vince offre la rivincita!' }
     ]);
+    doc.heading('9.2 Torneo su piu serate', 2);
+    doc.paragraph(
+      'Con lo stesso gruppo si puo giocare un torneo che somma i punti di piu partite. I dati restano nel browser del dispositivo: nessun account e nessun server.',
+      { size: 8.8 }
+    );
+    doc.bullets([
+      { title: 'Crea il torneo', text: 'Sulla Home, o dalla sala d\'attesa, premi Torneo, scrivi un nome e scegli Inizia torneo. Puoi iniziarlo anche durante una partita: conta quando la partita finisce.' },
+      { title: 'Gioca le partite', text: 'Vanno bene sia TV + telefoni sia il Tavolo unico. Alla premiazione i punti si aggiungono ai giocatori o alle squadre con lo stesso nome (maiuscole e minuscole non contano).' },
+      { title: 'Classifica e storico', text: 'Il pannello Torneo mostra classifica, numero di partite giocate e le ultime 4 partite con i punteggi.' },
+      { title: 'Azzera o chiudi', text: 'Azzera punti svuota classifica e storico mantenendo il nome. Chiudi torneo elimina il torneo salvato sul dispositivo.' }
+    ]);
     doc.callout('Ruolo del conduttore', 'Se non c\'e un conduttore dedicato, lo schermo TV guida la partita e una persona della squadra di turno legge ad alta voce le istruzioni. La TV mostra sempre cosa fare nella fase corrente e la guida rapida (2 pagine) basta per iniziare in 5 minuti.');
   }
 
@@ -753,6 +764,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     });
     doc.heading('10.2 Il pannello Gestione Offline & Aggiornamenti', 2);
     stepList(ctx, [
+      { title: 'Prepara il gioco', text: 'Con un solo tocco scarica tutti i quiz mancanti o da aggiornare, uno dopo l\'altro, con l\'avanzamento visibile sul pulsante. Se il download si interrompe, premi di nuovo Prepara il gioco: riparte da dove era rimasto.' },
       { title: 'Controlla aggiornamenti', text: 'Confronta la versione del Motore installato con quella del catalogo e ogni pacchetto del catalogo con quello installato. Mostra i badge: Da scaricare, Aggiornabile, Installato.' },
       { title: 'Aggiorna il Motore di gioco', text: 'Compare solo se il catalogo annuncia una versione piu recente del Core. Dopo il download, il nuovo Service Worker prende il controllo e la pagina si ricarica; cache vecchie del Core vengono eliminate, i quiz restano.' },
       { title: 'Scarica, aggiorna o elimina i singoli quiz', text: 'Ogni pacchetto ha i suoi pulsanti. Eliminare un pacchetto libera spazio senza toccare gli altri. In alto il pannello mostra l\'uso di memoria (navigator.storage.estimate).' },
@@ -941,7 +953,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       ],
       rows: [
         ['La TV non trova i telefoni', 'Segui la prova rapida del paragrafo 13.1 e la tabella 13.2. In sintesi: stessa Wi-Fi, internet su TV e telefono per l\'abbinamento, codice giusto. Se la rete isola i dispositivi, usa il Tavolo unico.'],
-        ['TV: «Errore pagina» o il gioco non si apre', 'Il browser interno della TV e troppo vecchio (manca async/await o il collegamento HTTPS moderno). Samsung Tizen 2020+ e LG webOS 2020+ sono di solito compatibili; i modelli piu vecchi no. Usa un dispositivo HDMI recente (Fire TV Stick, Chromecast con Google TV, mini PC/portatile) o trasmetti lo schermo dal telefono/PC. Su Android TV aggiorna Chrome/WebView o installa Firefox.'],
+        ['TV: «Errore pagina» o il gioco non si apre', 'Il browser interno della TV e troppo vecchio (manca async/await o il collegamento HTTPS moderno). Samsung Tizen 2020+ e LG webOS 2020+ sono di solito compatibili; i modelli piu vecchi no. Usa un dispositivo HDMI recente (Fire TV Stick, Chromecast con Google TV, mini PC/portatile) o trasmetti lo schermo dal telefono/PC. Su Android TV aggiorna Chrome/WebView o installa Firefox. La pagina compatibilita.html, senza JavaScript, riporta tutte le soluzioni anche sui browser molto vecchi.'],
         ['Nessun suono', 'Tocca un pulsante qualsiasi per sbloccare l\'audio (i browser lo richiedono). Controlla il volume del dispositivo e il cursore Volume nella sezione Audio. I browser TV piu vecchi potrebbero non supportare Web Audio.'],
         ['Il telefono si blocca durante la partita', 'Lo schermo si spegne per il risparmio energia: il giocatore non vede la domanda e non risponde in tempo. Il gioco chiede al browser di tenere lo schermo acceso (Screen Wake Lock).', 'Se sul telefono compare "Schermo sempre acceso", e gia attivo. Se compare l\'avviso che il browser non lo permette, alza il tempo di blocco schermo nelle impostazioni del telefono o tocca lo schermo ogni tanto. Tieni la scheda del gioco in primo piano.'],
         ['L\'app non parte offline', 'Apri il gioco almeno una volta con internet attivo: il Service Worker precarica il Motore. Poi installa l\'app dalla schermata Home e riapri da li.'],
@@ -949,7 +961,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
         ['Un MP3 importato non si sente', 'Verifica che il file sia elencato in assets con lo stesso nome (es. audio/brano.mp3) e che il pacchetto superi la convalida. I formati supportati sono MP3, OGG, WAV, M4A, AAC, WEBM.'],
         ['Spazio esaurito sul dispositivo', 'In Gestione Offline elimina i pacchetti che non usi. I dati di gioco sono in IndexedDB e si possono rimuovere anche dalle impostazioni del browser.'],
         ['La guida PDF non si aggiorna', 'La guida si rigenera in automatico quando cambiano Motore o pacchetti. In alternativa premi Rigenera ora nel pannello Guida: controlla di avere almeno una piccola quantita di spazio libero.'],
-        ['Browser della TV molto vecchio', 'Usa un browser aggiornato (Chrome, Edge, Firefox, Safari recenti) oppure collega un PC/tablet via HDMI. ChromeCast: trasmetti la scheda dal browser.']
+        ['Browser della TV molto vecchio', 'Apri compatibilita.html (non usa JavaScript) oppure usa un browser aggiornato (Chrome, Edge, Firefox, Safari recenti), collega un Fire TV Stick o un Chromecast con Google TV via HDMI, oppure trasmetti la scheda dal browser.']
       ],
       fontSize: 8.3
     });
@@ -962,8 +974,8 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     stepList(ctx, [
       { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
       { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.11.7" e in Gestione Offline il Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.11.7.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.12.0" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.12.0.' },
       { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
       { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
@@ -973,9 +985,9 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Footer "Motore v1.11.7" e Gestione Offline con Motore 1.11.7 e Service Worker Attivo.'],
+        ['Versione', 'Footer "Motore v1.12.0" e Gestione Offline con Motore 1.12.0 e Service Worker Attivo.'],
         ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
-        ['Cache', 'Cache Storage: catena-doro-core-1.11.7 con index.html, js, icone, manifest e le due guide PDF.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.12.0 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
         ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
         ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
@@ -1064,7 +1076,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     doc.heading('1. Preparazione in 6 mosse', 2);
     stepList(ctx, [
       { title: 'Apri il gioco sulla TV', text: 'Apri l\'indirizzo del gioco sul browser della TV (o PC via HDMI) e installa la PWA se il browser lo propone. Se la TV mostra «Errore pagina» o resta ferma, il browser interno è troppo vecchio: usa Fire TV Stick o un dispositivo HDMI, oppure trasmetti lo schermo dal telefono o dal PC.' },
-      { title: 'Scarica i quiz offline', text: 'Apri Gestione Offline & Aggiornamenti, tocca Controlla aggiornamenti e scarica i pacchetti che vuoi usare (almeno il Pacchetto Base).' },
+      { title: 'Scarica i quiz offline', text: 'Nella Home tocca Prepara il gioco: scarica in un tocco tutti i quiz. In alternativa apri Gestione Offline & Aggiornamenti, tocca Controlla aggiornamenti e scegli i pacchetti uno per uno.' },
       { title: 'Scegli come giocare', text: 'Schermo TV + Telecomandi (HOST + CLIENT), Online con codice stanza a 4 lettere, oppure Tavolo unico con un solo dispositivo.' },
       { title: 'Forma le squadre', text: 'Da 2 a 6 squadre con un nome. Ogni squadra gioca a turno.' },
       { title: 'Sblocca l\'audio', text: 'Tocca un pulsante qualsiasi sullo schermo o sul telefono: i browser sbloccano i suoni solo dopo un tocco.' },
@@ -1094,7 +1106,9 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
       'Segnale di nuova domanda: quando arriva una nuova domanda del Giradischi d\'Oro il telefono vibra, suona un breve avviso e mostra il riquadro «Nuova domanda!». Offerte, scelte e turni senza domanda non vibrano.',
       'Schermata «Collegati» sulla TV: in sala d\'attesa un pulsante apre a tutto schermo codice stanza, QR, link e numero di giocatori collegati. Esc o Indietro per chiudere; si chiude da sola quando parte la partita.',
       'Pausa e timer regolabile: in partita la TV ha i pulsanti "Pausa"/"Riprendi" e "−10″"/"+10″" per il timer attivo. Prima della partita scegli la durata dei timer (Corto, Normale, Lungo, Doppio).',
-      'Ripresa automatica: se la TV o il telefono si ricaricano o si bloccano, il gioco riparte da solo dal punto salvato. La TV riusa lo stesso codice stanza; il telefono rientra da solo con lo stesso nome e riprova se la TV non risponde. Uscire dalla partita scarta il salvataggio; dopo 24 ore il salvataggio scade.'
+      'Ripresa automatica: se la TV o il telefono si ricaricano o si bloccano, il gioco riparte da solo dal punto salvato. La TV riusa lo stesso codice stanza; il telefono rientra da solo con lo stesso nome e riprova se la TV non risponde. Uscire dalla partita scarta il salvataggio; dopo 24 ore il salvataggio scade.',
+      'Torneo: dalla Home o dalla sala d\'attesa apri Torneo, scrivi un nome e gioca piu partite. Alla premiazione i punti si sommano ai giocatori o alle squadre con lo stesso nome; classifica e ultime partite restano salvate sul dispositivo.',
+      'Aiuto rapido: il pulsante Aiuto nella barra in alto apre la guida essenziale dentro il gioco, anche offline, con i collegamenti alle guide PDF e alla pagina compatibilita.html senza JavaScript.'
     ]);
     doc.heading('4. Classificazione per eta e sicurezza', 2);
     const badgeSize = kit.drawAgeBadge(doc, doc.margin.left, doc.y + 2, 58);
@@ -1125,7 +1139,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.11.7';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.12.0';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1470,7 +1484,7 @@ text: "Apri il browser della TV (Samsung Internet, LG Browser, Chrome su Android
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.11.7') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.12.0') + '.pdf';
   }
 
   function openGuide(variant) {

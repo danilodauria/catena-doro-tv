@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CATENA D'ORO · TV Party Edition</title>
-  <meta name="description" content="Quiz multiplayer da salotto offline: TV come conduttore, smartphone come telecomando. 5 fasi, 4 pacchetti quiz, guide PDF sempre aggiornate.">
+  <meta name="description" content="Quiz multiplayer da salotto offline: TV come conduttore, smartphone come telecomando. 5 fasi, 7 pacchetti quiz, torneo, guide PDF sempre aggiornate.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Catena d'Oro: TV Party Edition">
+  <meta property="og:title" content="Catena d'Oro · Quiz da salotto per TV e smartphone">
+  <meta property="og:description" content="Quiz multiplayer offline: la TV fa da conduttore, gli smartphone sono i pulsantiari. 5 fasi, 7 pacchetti quiz, torneo e guide PDF sempre aggiornate.">
+  <meta property="og:url" content="https://danilodauria.github.io/catena-doro/">
+  <meta property="og:image" content="https://danilodauria.github.io/catena-doro/icons/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo Catena d'Oro e scritta TV Party Edition">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catena d'Oro · Quiz da salotto per TV e smartphone">
+  <meta name="twitter:description" content="Quiz multiplayer offline: la TV fa da conduttore, gli smartphone sono i pulsantiari. 5 fasi, 7 pacchetti quiz, torneo e guide PDF sempre aggiornate.">
+  <meta name="twitter:image" content="https://danilodauria.github.io/catena-doro/icons/og-preview.png">
   <meta name="theme-color" content="#070b18">
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -45,6 +59,7 @@
       </button>
       <button class="pill pill--btn" id="btn-install" type="button" hidden>Installa app</button>
       <button class="pill pill--btn" id="pill-fullscreen" type="button" hidden>Schermo intero</button>
+      <button class="pill pill--btn" id="btn-help-open" type="button">Aiuto</button>
       <button class="pill pill--btn" id="btn-guide-open" type="button">Guida PDF</button>
       <button class="pill pill--btn" id="btn-offline-open" type="button">Gestione Offline</button>
     </div>
@@ -71,6 +86,7 @@
           <li>Su Android TV aggiorna <strong>Chrome / Android WebView</strong> oppure installa Firefox.</li>
         </ul>
         <p>Il gioco funziona anche sul telefono e sul computer in <strong>Tavolo unico</strong>.</p>
+        <p><a href="./compatibilita.html">Apri la pagina con tutte le soluzioni per la TV (funziona anche su browser vecchi)</a></p>
       </div>
     </section>
 
@@ -89,7 +105,7 @@
           <span class="badge">5 fasi di gioco</span>
           <span class="badge badge--green">Adatto a tutti · 3+</span>
           <span class="badge badge--blue">Nessun account</span>
-          <span class="badge badge--muted" id="home-core-version">Motore v1.11.7</span>
+          <span class="badge badge--muted" id="home-core-version">Motore v1.12.0</span>
         </div>
       </div>
 
@@ -126,8 +142,9 @@
 
       <div class="features" aria-label="Punti di forza">
         <span class="feature-chip"><strong>0</strong> server richiesti</span>
-        <span class="feature-chip"><strong>4</strong> pacchetti quiz pronti</span>
+        <span class="feature-chip"><strong>7</strong> pacchetti quiz pronti</span>
         <span class="feature-chip"><strong>5</strong> fasi di gioco</span>
+        <span class="feature-chip"><strong>Torneo</strong> punti su più serate</span>
         <span class="feature-chip"><strong>PDF</strong> guida auto-aggiornante</span>
         <span class="feature-chip"><strong>Neura</strong> conduttrice virtuale (opzionale)</span>
         <span class="feature-chip"><strong>Offline</strong> dopo il primo avvio</span>
@@ -135,6 +152,9 @@
 
       <div class="home-actions">
         <a class="btn btn--primary btn--big" id="btn-home-tv" href="?role=host">Apri la pagina TV (?role=host)</a>
+        <button class="btn btn--ghost" id="btn-home-prepare" data-prepare-packs type="button">Prepara il gioco</button>
+        <button class="btn btn--ghost" id="btn-home-torneo" data-open-torneo type="button">Torneo</button>
+        <button class="btn btn--ghost" id="btn-home-help" type="button">Aiuto rapido</button>
         <button class="btn btn--ghost" id="btn-home-guide" type="button">Apri il libretto PDF</button>
         <button class="btn btn--ghost" id="btn-home-offline" type="button">Pacchetti e aggiornamenti</button>
       </div>
@@ -155,6 +175,7 @@
           <h1 id="host-title">Sala d'attesa</h1>
         </div>
         <div class="row">
+          <button class="btn btn--ghost btn--sm" data-open-torneo type="button">Torneo</button>
           <button class="btn btn--ghost btn--sm" id="host-btn-guide" type="button">Libretto PDF</button>
           <button class="btn btn--ghost btn--sm" id="host-btn-offline" type="button">Gestione Offline</button>
           <button class="btn btn--ghost btn--sm" id="host-btn-home" type="button">Cambia ruolo</button>
@@ -165,7 +186,8 @@
         <div class="pack-alert" id="host-pack-alert" role="status" hidden>
           <p class="pack-alert__title">Promemoria: installa i pacchetti quiz prima di giocare</p>
           <p class="pack-alert__text">Apri <strong>Gestione Offline</strong> e scarica almeno il <strong>Pacchetto Base</strong>. I pacchetti restano salvati sul dispositivo e funzionano anche senza internet.</p>
-          <button class="btn btn--primary btn--sm" id="host-pack-alert-offline" type="button">Apri Gestione Offline</button>
+          <button class="btn btn--primary btn--sm" data-prepare-packs type="button">Prepara il gioco</button>
+          <button class="btn btn--ghost btn--sm" id="host-pack-alert-offline" type="button">Apri Gestione Offline</button>
         </div>
         <div class="neura-bar" data-neura hidden>
           <span class="neura-avatar" aria-hidden="true">N</span>
@@ -190,7 +212,7 @@
             <div class="row">
               <span class="badge badge--blue" id="host-net-status">Rete: preparazione…</span>
               <span class="badge badge--muted" id="host-room-badge">In attesa di giocatori</span>
-              <span class="badge badge--muted" id="host-core-badge">Motore v1.11.7</span>
+              <span class="badge badge--muted" id="host-core-badge">Motore v1.12.0</span>
             </div>
             <div class="row" style="margin-top: 10px;">
               <button class="btn btn--primary" id="host-btn-connect" type="button">Schermata «Collegati» a tutto schermo</button>
@@ -387,7 +409,8 @@
           <div class="pack-alert" id="table-pack-alert" role="status" hidden>
             <p class="pack-alert__title">Promemoria: installa i pacchetti quiz prima di giocare</p>
             <p class="pack-alert__text">Apri <strong>Gestione Offline</strong> e scarica almeno il <strong>Pacchetto Base</strong>. I pacchetti restano salvati sul dispositivo e funzionano anche senza internet.</p>
-            <button class="btn btn--primary btn--sm" id="table-pack-alert-offline" type="button">Apri Gestione Offline</button>
+            <button class="btn btn--primary btn--sm" data-prepare-packs type="button">Prepara il gioco</button>
+            <button class="btn btn--ghost btn--sm" id="table-pack-alert-offline" type="button">Apri Gestione Offline</button>
           </div>
           <div class="table-setup">
             <div class="controller-form">
@@ -412,6 +435,7 @@
           <p class="fineprint" style="margin: 0 0 12px;">Con il telecomando: frecce per scegliere un campo, <strong>OK</strong> apre la tastiera interna a grandi tasti, <strong>Indietro/Esc</strong> la chiude.</p>
           <div class="row">
             <button class="btn btn--primary btn--big" id="btn-table-start" type="button">Inizia la partita</button>
+            <button class="btn btn--ghost" data-open-torneo type="button">Torneo</button>
             <button class="btn btn--ghost" id="table-btn-offline" type="button">Installa i pacchetti quiz</button>
             <button class="btn btn--ghost" id="table-btn-guide" type="button">Leggi il libretto PDF</button>
           </div>
@@ -435,10 +459,11 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.11.7</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
+    <span id="footer-credit">CATENA D'ORO: TV Party Edition · <span id="footer-version">Motore v1.12.0</span> · di <span id="footer-author">Danilo D'Auria</span> · cod. MIT · quiz CC BY-SA 4.0</span>
     <span>
       <a href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto PDF</a> ·
       <a href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida</a> ·
+      <a href="./compatibilita.html">Compatibilità TV</a> ·
       <span>Adatto a tutti · 3+</span>
     </span>
   </footer>
@@ -491,6 +516,7 @@
           <div class="panel__head">
             <h2>Pacchetti quiz</h2>
             <span class="badge badge--muted" id="offline-packs-count">—</span>
+            <button class="btn btn--primary btn--sm" data-prepare-packs type="button">Prepara il gioco</button>
           </div>
           <div id="offline-packs" aria-live="polite"></div>
         </div>
@@ -567,6 +593,13 @@
           <span>Generata il <strong id="guide-generated">—</strong></span>
         </div>
 
+        <div class="panel panel--flat guide-news" id="guide-news">
+          <div class="panel__head">
+            <h3>Novità di questa versione <span class="badge badge--muted" id="news-version">—</span></h3>
+          </div>
+          <p class="panel__text" id="news-notes">—</p>
+        </div>
+
         <div class="guide-grid">
           <article class="guide-card" data-variant="completa">
             <div class="guide-card__head">
@@ -617,6 +650,96 @@
 
         <p class="fineprint">Suggerimento per la stampa: nel lettore PDF scegli A4, orientamento verticale e «Adatta alla pagina»; il libretto è impaginato con margini da 16 mm e numeri di pagina. La guida viene salvata in IndexedDB e rigenerata in automatico solo quando cambiano Motore o pacchetti.</p>
       </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale: Aiuto rapido (guida essenziale dentro il gioco)
+       ================================================================= -->
+  <div class="modal modal--help" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="modal__backdrop" data-close="help"></div>
+    <div class="modal__panel" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Guida essenziale · funziona offline</p>
+          <h2 id="help-title">Aiuto rapido</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="help" aria-label="Chiudi l'aiuto rapido">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="help-grid">
+          <section class="panel panel--flat">
+            <h3>Partire in 3 mosse</h3>
+            <ol class="help-steps">
+              <li>Premi <strong>Prepara il gioco</strong> nella Home: scarica i quiz e li salva sul dispositivo. Da quel momento funzionano anche senza internet.</li>
+              <li>Sulla TV scegli <strong>TV · Conduttore</strong> (oppure <strong>Apri la pagina TV</strong>). Sui telefoni scegli <strong>Smartphone · Telecomando</strong>. Per giocare su un solo dispositivo scegli <strong>Tavolo unico</strong>.</li>
+              <li>Inquadra con la fotocamera del telefono il QR che compare sulla TV: il codice stanza si compila da solo. Scrivi il nome e premi <strong>Collegati alla TV</strong>.</li>
+            </ol>
+          </section>
+
+          <section class="panel panel--flat">
+            <h3>Collegare TV e telefoni</h3>
+            <ul class="help-steps">
+              <li>TV e telefoni devono stare sulla stessa Wi-Fi e avere internet per pochi secondi, solo all'inizio.</li>
+              <li>Al posto del QR puoi copiare il link sotto il codice oppure scrivere il codice di 4 caratteri.</li>
+              <li>Se il telefono si scollega, riprova da solo per circa due minuti. Se la TV si ricarica, la partita riparte da sola.</li>
+            </ul>
+          </section>
+
+          <section class="panel panel--flat">
+            <h3>TV vecchia, Fire TV o Chromecast</h3>
+            <ul class="help-steps">
+              <li>Se il browser della TV non apre il gioco, collega un <strong>Fire TV Stick</strong> o un <strong>Chromecast con Google TV</strong> a una porta HDMI.</li>
+              <li>Sul Fire TV usa Silk o Firefox; sul Chromecast installa un browser da Google Play.</li>
+              <li>Lo smartphone fa solo il telecomando: non usare Cast o lo specchio schermo.</li>
+              <li>Le istruzioni complete sono nella <a href="./compatibilita.html" target="_blank" rel="noopener">pagina compatibilità TV</a>.</li>
+            </ul>
+          </section>
+
+          <section class="panel panel--flat">
+            <h3>Le 5 fasi in breve</h3>
+            <ul class="help-steps">
+              <li><strong>La Ruota degli Indizi</strong>: scegli lettere, compra vocali e risolvi la frase.</li>
+              <li><strong>L'Intesa a Catena</strong>: suggerisci 3 parole in 60 secondi senza dire quelle vietate.</li>
+              <li><strong>I Pacchi Imprevisto</strong>: apri i pacchi bonus o malus e vota le offerte.</li>
+              <li><strong>L'Ultima Ghigliottina</strong>: scegli Blu o Rosso, poi scrivi in segreto la Parola Finale.</li>
+              <li><strong>Il Giradischi d'Oro</strong>: indovina brano, artista o anno con i 4 pulsanti colorati.</li>
+            </ul>
+          </section>
+
+          <section class="panel panel--flat">
+            <h3>Torneo su più serate</h3>
+            <p class="panel__text">Apri <strong>Torneo</strong> dalla Home o dalla sala d'attesa, scrivi un nome e gioca. Alla fine di ogni partita i punti si sommano ai giocatori o alle squadre con lo stesso nome. I dati restano sul dispositivo: nessun account e nessun server.</p>
+          </section>
+
+          <section class="panel panel--flat">
+            <h3>Guide e novità</h3>
+            <p class="panel__text">Nel pannello <strong>Guida PDF</strong> trovi il riquadro «Novità di questa versione» e due guide pronte da leggere o stampare. Nel pannello <strong>Gestione Offline</strong> scegli quali pacchetti installare, aggiornare o rimuovere.</p>
+          </section>
+        </div>
+        <div class="row">
+          <a class="btn btn--ghost btn--sm" href="./compatibilita.html" target="_blank" rel="noopener">Pagina compatibilità TV</a>
+          <a class="btn btn--ghost btn--sm" href="./docs/guida-rapida.pdf" target="_blank" rel="noopener">Guida rapida PDF</a>
+          <a class="btn btn--ghost btn--sm" href="./docs/guida-catena-doro.pdf" target="_blank" rel="noopener">Libretto completo PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale: Torneo (punti cumulativi salvati sul dispositivo)
+       ================================================================= -->
+  <div class="modal modal--torneo" id="modal-torneo" role="dialog" aria-modal="true" aria-labelledby="torneo-title" hidden>
+    <div class="modal__backdrop" data-close="torneo"></div>
+    <div class="modal__panel" tabindex="-1">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Punti cumulativi su più partite</p>
+          <h2 id="torneo-title">Torneo</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close="torneo" aria-label="Chiudi il torneo">✕</button>
+      </div>
+      <div class="modal__body" id="torneo-body"></div>
     </div>
   </div>
 
